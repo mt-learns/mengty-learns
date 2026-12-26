@@ -21,8 +21,8 @@ function metaPages(dir: string): string[] {
 
 describe('learning map ordering', () => {
   it('ranks a page by its index in meta.json at every folder level', () => {
-    expect(metaRank(['english', 'g1', 'word-order'])).toEqual([3, 0]);
-    expect(metaRank(['english', 'g3', 'tense-review'])).toEqual([5, 11]);
+    expect(metaRank(['english', 'g1', 'word-order'])).toEqual([4, 0]);
+    expect(metaRank(['english', 'g3', 'tense-review'])).toEqual([6, 11]);
   });
 
   it('compares rank vectors lexicographically and sorts unlisted pages last', () => {
