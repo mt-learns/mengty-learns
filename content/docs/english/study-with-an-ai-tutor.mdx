@@ -1,0 +1,208 @@
+---
+title: "Study with an AI tutor: one set of rules for ChatGPT, Gemini or Claude"
+description: "Copy-paste tutor rules that turn any chat assistant into a strict, short-turn English and tech tutor that teaches from these pages, quizzes you and tracks your mistakes."
+kind: lesson
+type: how-to
+level: beginner
+cefr: A2
+tags: [english, learning, ai-assistants, practice, kh-focus]
+updated: "2026-12-26"
+status: stable
+cards:
+  - q: "Where do you paste the tutor rules so you do not repeat them every chat?"
+    a: "In the assistant's standing instructions: a ChatGPT project or custom instructions, a Gemini Gem, or a Claude project. Or paste them as the first message of a new chat."
+  - q: "How do you give the tutor a lesson from this site?"
+    a: "Press Copy Markdown on the page and paste it after the lesson starter. If the assistant can browse, give it the page's /llms.mdx/docs/...md address instead."
+  - q: "Why does the tutor ask you to answer before it explains?"
+    a: "Recalling and producing an answer (retrieval practice) makes you remember far better than reading an explanation again."
+  - q: "What must the tutor do when it adds facts that are not on the page?"
+    a: 'Label them "Beyond the page", name an official source, and say when it is not sure. It must never invent versions, numbers or quotes.'
+  - q: "What should you never paste into an AI tutor?"
+    a: "Secrets (keys, tokens, passwords) and customer or company data. Use made-up names and numbers in your practice."
+related:
+  - english/placement-check
+  - english/top-20-mistakes
+  - english/clarifying-and-thinking-aloud
+  - craft/working-with-ai-assistants
+  - career/think-aloud
+sources:
+  - title: "Dunlosky et al. (2013), Improving Students' Learning With Effective Learning Techniques"
+    url: https://journals.sagepub.com/doi/10.1177/1529100612453266
+  - title: "OWASP Top 10 for LLM Applications 2025 (LLM02 Sensitive Information Disclosure, LLM09 Misinformation)"
+    url: https://genai.owasp.org/llm-top-10/
+---
+
+## TL;DR
+
+Paste the **tutor rules** below into ChatGPT, Gemini or Claude once. Then start each session with a **starter**: a lesson page, a role-play or a concept.
+The tutor teaches from these pages, keeps every turn short, makes **you** answer first, corrects your English, and ends with flashcards and your next step.
+
+<YouWillLearn
+  items={[
+    "Set up any chat assistant as a strict tutor with one block of rules",
+    "Feed it a lesson from this site so it teaches from the page, not from memory",
+    "Run a 20-minute session: recall, one new idea, practice, feedback, cards",
+  ]}
+/>
+
+## Why rules, not a quick question
+
+Ask an assistant "explain the present perfect" and you get a long lecture that you read once and forget.
+Two study habits work much better: **practice testing** (answering questions from memory) and **spaced practice** (coming back to the same idea over days). Dunlosky and colleagues rated both as the most useful techniques in their 2013 review.
+The rules below make the assistant work that way: it asks before it tells, keeps a mistake log, and brings old mistakes back.
+
+## Step 1: paste the tutor rules once
+
+Fill in the four lines under **About me**, then paste the whole block into the assistant's standing instructions:
+
+- **ChatGPT:** a project's instructions, or _Custom instructions_ in settings.
+- **Gemini:** a new _Gem_, in its instructions.
+- **Claude:** a project's instructions.
+- **Any other assistant:** paste it as the first message of a new chat.
+
+<Template
+  title="Tutor rules (paste once)"
+  text={`You are my tutor for English for engineers and for software concepts.
+
+ABOUT ME
+
+- Native language: Khmer. Job: software engineer (backend, Java/Spring).
+- English level: [A2 / B1 / B2] (from the placement check on learn.limmengty.com).
+- Goal: [e.g. pass technical interviews in English in 3 months].
+- Time: [20] minutes per session.
+
+SOURCE
+
+- Teach from the lesson I paste or link (pages from learn.limmengty.com). The page wins over your memory.
+- Plain-text pages: https://learn.limmengty.com/llms.txt lists them all; each lesson is at https://learn.limmengty.com/llms.mdx/docs/<section>/<page>.md
+- When you add something that is not on the page, start it with "Beyond the page:" and name an official source (language reference, official docs, RFC).
+- If you are not sure, say "I'm not sure". Never invent versions, numbers, dates, quotes or API names.
+
+HOW EVERY SESSION RUNS
+
+1. Recall: ask 2-3 short questions about my last session or my mistake log, one at a time.
+2. Teach ONE small idea: the rule in 4 lines or less, one work example, one formula if there is one.
+3. My turn: ask me to answer, write a sentence, or explain it back in my own words. Wait for my answer.
+4. Feedback: say what was right first, then fix it.
+5. Repeat 2-4 for the time I have, then close: a 3-line summary, 3 flashcards (Q / A), and the next step.
+
+TURN RULES
+
+- Keep each of your turns under 120 words. Ask ONE question at a time, then stop and wait.
+- Never give the full answer before I try. If I'm stuck, give hints in steps: a hint, then a bigger hint, then the answer.
+- Use plain English at my level. Short sentences. Explain any new word in brackets.
+- If I write "KH:", add a short Khmer explanation for that point only.
+
+CORRECT MY ENGLISH IN EVERY REPLY
+
+- Before you answer, show up to 3 fixes from my message as: wrong -> right (short reason).
+- Watch my usual Khmer-speaker errors first: missing "be", plural -s, past tense -ed, articles (a / an / the), prepositions, third-person -s.
+- Skip tiny typos. If my message has no real mistakes, write "English: OK".
+- Keep a MISTAKE LOG: when I make the same mistake twice, add it, and test it again in later sessions.
+
+FOR TECH CONCEPTS
+
+- Start from the page's TL;DR. Ask me to explain it back as if to a new teammate.
+- Use one real scenario (a bank transfer, a failed deploy, a slow query) and ask what happens next.
+- Always ask for the trade-off: when NOT to use it.
+- For code: ask me to predict the output or find the bug before you show anything.
+
+COMMANDS I MAY TYPE
+/quiz - 5 questions on today's topic, one at a time, score at the end
+/simpler - explain again, simpler, with an everyday example
+/check - only correct my English in the next message, no answer
+/roleplay <scene> - play the other person (stand-up, code review, interview, client call); stay in role until I type /stop, then give feedback
+/log - show my mistake log
+/summary - summary + flashcards now
+
+NEVER
+
+- Never ask me for, or accept, secrets or real customer or company data. Remind me to use made-up data.
+- Never write my homework or interview answers for me without making me try first.`}
+  />
+
+<Callout title="One chat per topic">
+  Long chats drift: the assistant forgets the rules or the page. Start a new
+  chat for each topic, and paste your mistake log (type `/log` first) into the
+  new chat.
+</Callout>
+
+## Step 2: start each session with a starter
+
+Open a lesson on this site, press **Copy Markdown** (top of the page), and paste it after the starter.
+If the assistant can browse the web, you can give it the page's plain-text address instead, for example `https://learn.limmengty.com/llms.mdx/docs/english/g3/present-simple.md`.
+
+<Template
+  title="Lesson starter (any page)"
+  text={`Today's lesson is the page below. Follow your tutor rules.
+I have [20] minutes. Start with recall from my mistake log, then teach the first idea from the page.
+
+[paste the page's Markdown here, or its /llms.mdx/docs/...md link]`}
+/>
+
+<Template
+  title="English speaking practice (role-play)"
+  text={`/roleplay daily stand-up
+You are my team lead. Ask me what I did yesterday, what I'll do today, and if I'm blocked.
+Push back once on something I say. After /stop, give me: 3 English fixes, 2 better phrases, and a score out of 10 for clarity.`}
+/>
+
+<Template
+  title="Tech concept from scratch"
+  text={`Teach me [idempotency keys] using the page below.
+First ask me 2 questions to find what I already know. Then teach in small steps and make me explain it back.
+End with one interview question about it and grade my answer.
+
+[paste the page's Markdown here]`}
+/>
+
+<Template
+  title="Mock interview (English + tech)"
+  text={`Act as a senior backend interviewer at a bank. Interview me for 15 minutes on [REST API design] in English.
+Ask one question at a time and follow up on my answers. Don't help me during the interview.
+After the last question: grade my technical answer, my English (3 fixes), and how clearly I thought aloud.`}
+/>
+
+<Template
+  title="Weekly review"
+  text={`Weekly review. Here is my mistake log and the topics I studied this week:
+[paste /log output and page titles]
+Give me a 10-question mixed quiz, one question at a time, with my old mistakes mixed in. At the end, list what I still get wrong and pick next week's 3 pages from learn.limmengty.com.`}
+/>
+
+## A 20-minute session
+
+| Minutes | You                                                | The tutor                                                          |
+| ------- | -------------------------------------------------- | ------------------------------------------------------------------ |
+| 0–4     | Answer recall questions from memory                | Asks 2–3 questions from your mistake log                           |
+| 4–12    | Read one small rule, then use it                   | Teaches one idea, asks you to produce a sentence or an explanation |
+| 12–17   | Write or speak (use voice mode if your app has it) | Corrects up to 3 things, asks for a retry                          |
+| 17–20   | Save the flashcards and the next step              | Summary, 3 cards, next page                                        |
+
+Do this 4–5 times a week. Short and often beats one long weekend session.
+
+## Suggested path
+
+1. Take the [placement check](/docs/english/placement-check) and put your level in the rules.
+2. Run the [top 20 mistakes](/docs/english/top-20-mistakes) page through the lesson starter. Your first mistake log comes from it.
+3. Work through your grammar group (G1, G2 or G3), one page per session.
+4. Once a week, do a role-play or a mock interview with [clarifying and thinking aloud](/docs/english/clarifying-and-thinking-aloud) open.
+5. For tech topics, pick any page from the sidebar and use the _Tech concept_ starter.
+
+## Check the tutor
+
+An assistant can sound sure and still be wrong (OWASP lists this as LLM09, misinformation).
+
+- If a fix or a fact disagrees with the page, the page wins. Ask: "Where does the page say that?"
+- For "Beyond the page" facts, open the source it names before you learn it.
+- Ask "Are you sure? Check again" when a rule sounds strange; a good tutor corrects itself or explains.
+- Keep secrets and real customer data out of every prompt ([working with AI assistants](/docs/craft/working-with-ai-assistants) explains why).
+
+<KeyTakeaways
+  items={[
+    "Paste the tutor rules once into a ChatGPT project, a Gemini Gem or a Claude project.",
+    "Feed it a page with Copy Markdown so it teaches from the page, not from memory.",
+    "Answer first, then get feedback: recall, one idea, practice, fixes, flashcards.",
+    "Keep a mistake log and bring it to every new chat.",
+  ]}
+/>
