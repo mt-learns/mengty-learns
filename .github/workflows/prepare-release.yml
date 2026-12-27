@@ -1,0 +1,110 @@
+name: Prepare release
+
+# Step 1 of a release (AGENTS.md section 8). Run it from the Actions tab:
+#   Prepare release -> Run workflow -> bump: patch | minor | major
+# It bumps package.json "version" on a branch release/vX.Y.Z, commits
+# "chore(release): vX.Y.Z", starts CI and Quality Gates on it, and opens the
+# pull request (or prints the link to open it). Merging that pull request is
+# the release: Vercel deploys main, then release.yml tags vX.Y.Z and creates
+# the GitHub Release once production serves the new version.
+# Nothing here deploys. Never run `vercel --prod`.
+
+on:
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: "SemVer bump: patch = fixes only, minor = new pages or features, major = breaking URL or content structure change"
+        type: choice
+        options: [patch, minor, major]
+        default: minor
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # push the release branch
+      pull-requests: write # open the release pull request
+      actions: write # start CI and Quality Gates on the branch
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Work out the next version
+        id: version
+        env:
+          BUMP: ${{ inputs.bump }}
+        run: |
+          current="$(node -p "require('./package.json').version")"
+          next="$(node -e '
+            const [maj, min, pat] = process.argv[1].split(".").map(Number);
+            const bump = process.argv[2];
+            console.log(bump === "major" ? `${maj + 1}.0.0` : bump === "minor" ? `${maj}.${min + 1}.0` : `${maj}.${min}.${pat + 1}`);
+          ' "$current" "$BUMP")"
+          if git ls-remote --exit-code --tags origin "refs/tags/v$next" >/dev/null; then
+            echo "::error::Tag v$next already exists. Pick another bump."
+            exit 1
+          fi
+          if git ls-remote --exit-code --heads origin "release/v$next" >/dev/null; then
+            echo "::error::Branch release/v$next already exists. Finish or delete it first."
+            exit 1
+          fi
+          echo "current=$current" >> "$GITHUB_OUTPUT"
+          echo "next=$next" >> "$GITHUB_OUTPUT"
+
+      - name: Commit the version bump on release/vX.Y.Z
+        env:
+          NEXT: ${{ steps.version.outputs.next }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "release/v$NEXT"
+          npm version "$NEXT" --no-git-tag-version
+          git add package.json
+          git commit -m "chore(release): v$NEXT"
+          git push origin "release/v$NEXT"
+
+      # Runs started by GITHUB_TOKEN skip pull_request triggers, so start the
+      # checks on the branch directly; they report on the pull request's commit.
+      - name: Start CI and Quality Gates on the branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NEXT: ${{ steps.version.outputs.next }}
+        run: |
+          gh workflow run ci.yml --ref "release/v$NEXT"
+          gh workflow run quality.yml --ref "release/v$NEXT"
+
+      - name: Open the release pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CURRENT: ${{ steps.version.outputs.current }}
+          NEXT: ${{ steps.version.outputs.next }}
+          BUMP: ${{ inputs.bump }}
+        run: |
+          body="$(cat <<EOF
+          Release **v$NEXT** (from v$CURRENT, $BUMP).
+
+          Before merging:
+          - [ ] CI and Quality Gates are green on this branch
+          - [ ] The Vercel preview of this branch looks right
+
+          After merging, Vercel deploys \`main\` to production. Then \`release.yml\` waits for that deployment, checks that https://learn.limmengty.com/sw-manifest.json serves v$NEXT, and creates the tag and the GitHub Release v$NEXT.
+          EOF
+          )"
+          if url="$(gh pr create --base main --head "release/v$NEXT" --title "chore(release): v$NEXT" --body "$body" 2>&1)"; then
+            echo "Opened $url" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::warning::Actions may not open pull requests in this repository ($url)."
+            link="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...release/v$NEXT?expand=1&title=chore(release):%20v$NEXT"
+            echo "Open the release pull request: $link" >> "$GITHUB_STEP_SUMMARY"
+            echo "Open the release pull request: $link"
+          fi

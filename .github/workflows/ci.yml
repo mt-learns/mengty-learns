@@ -4,6 +4,7 @@ on:
   push:
     branches: [main, mengtylearns-mvp]
   pull_request:
+  workflow_dispatch: # prepare-release.yml starts it on release/vX.Y.Z
 
 permissions:
   contents: read
