@@ -40,17 +40,20 @@ Quality Gates (`quality.yml`) run the same Lighthouse and axe checks in CI again
 
 ## 5. Releases
 
-Rule: AGENTS.md section 8. Vercel already deployed `main`; the tag records the release.
+Rule: AGENTS.md section 8. Vercel deploys `main`; a release records what production serves.
+
+1. **Prepare:** GitHub → Actions → **Prepare release** → *Run workflow* → pick `patch`, `minor` or `major`. It pushes `release/vX.Y.Z` with the commit `chore(release): vX.Y.Z`, starts CI and Quality Gates on it, and opens the pull request. If Actions may not open pull requests in this repository, the run summary has a link to open it.
+2. **Review:** CI and Quality Gates are green on the branch, and its Vercel preview looks right.
+3. **Merge** the pull request. Vercel deploys `main` to production.
+4. **Release runs by itself** (`release.yml`): lint, typecheck, test and build on the merged commit, then it waits for the commit's `Vercel` status to be success, checks that `https://learn.limmengty.com/sw-manifest.json` serves `X.Y.Z`, and creates the tag `vX.Y.Z` and the GitHub Release with generated notes and the Vercel deployment link.
 
 ```bash
-# on main, after CI, Quality Gates and the Vercel deployment are green
-npm pkg set version=0.5.0                       # MAJOR.MINOR.PATCH, see AGENTS.md section 8
-git commit -am "chore(release): v0.5.0"
-git push origin main
-git tag -a v0.5.0 -m "v0.5.0"
-git push origin v0.5.0
+gh workflow run prepare-release.yml -f bump=minor      # same as step 1, from a terminal
 gh run watch $(gh run list --workflow release.yml --limit 1 --json databaseId -q '.[0].databaseId')
 gh release view v0.5.0
+curl -s https://learn.limmengty.com/sw-manifest.json | grep '"version"'
 ```
 
-The Release workflow checks that the tag equals `package.json` `version` and is on `main`, runs lint, typecheck, test and build, then creates the GitHub Release. Once a release exists, its tag is permanent.
+If the Release run fails at the Vercel or production step, fix the cause and re-run the failed jobs; the tag is only created at the end.
+Pushing a tag `vX.Y.Z` by hand still works (same checks). For an old tag without a GitHub Release, run **Release** from the Actions tab with that tag: it checks and builds that commit and creates the missing release, without the production checks.
+Once a release exists, its tag is permanent.

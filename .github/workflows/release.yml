@@ -1,17 +1,39 @@
 name: Release
 
 # Hosting is Vercel's Git integration: every push to main is built and
-# deployed by Vercel (project mengty199s-projects/mengty-learns), and pull
-# requests get Vercel preview URLs. Nothing here deploys.
-# RULE: a release is a SemVer tag vX.Y.Z on main (AGENTS.md section 8).
-#   push of a tag vX.Y.Z -> checks -> GitHub Release vX.Y.Z with generated notes
-# The tag must match package.json "version" and point at a commit on main.
+# deployed by Vercel (project mengty199s-projects/mengty-learns) to
+# https://learn.limmengty.com, and pull requests get preview URLs.
+# Nothing here deploys, and nobody runs `vercel --prod`.
+#
+# RULE: a release is a SemVer tag vX.Y.Z on main that matches package.json
+# "version" (AGENTS.md section 8). A release is created only for what Vercel
+# production really serves:
+#   1. check    : the tag/version is valid, the commit is on main, and
+#                 lint, typecheck, test and build pass on it
+#   2. vercel   : the commit's "Vercel" status is success (Vercel finished
+#                 the production deployment of that commit)
+#   3. live     : https://learn.limmengty.com/sw-manifest.json serves X.Y.Z
+#   4. release  : tag vX.Y.Z (if needed) + GitHub Release with generated notes
+#
+# Triggers:
+#   - push to main that changes package.json "version" (the merged
+#     "chore(release): vX.Y.Z" pull request from prepare-release.yml)
+#   - push of a tag vX.Y.Z (manual tagging still works)
+#   - workflow_dispatch with an existing tag: create a missing GitHub Release
+#     for an old tag (skips steps 2-3, that deployment is history)
 # Rollback: Vercel dashboard -> Deployments -> "Promote to Production" on an
-# earlier deployment. See docs/deploy/RUNBOOK.md.
+# earlier deployment, then ship the next PATCH. See docs/deploy/RUNBOOK.md.
 
 on:
   push:
-    tags: ['v[0-9]+.[0-9]+.[0-9]+']
+    branches: [main]
+    paths: [package.json]
+    tags: ["v[0-9]+.[0-9]+.[0-9]+"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing tag to create a missing GitHub Release for, e.g. v0.4.1"
+        required: true
 
 permissions:
   contents: read
@@ -20,57 +42,172 @@ concurrency:
   group: release
   cancel-in-progress: false
 
+env:
+  PRODUCTION_URL: https://learn.limmengty.com
+
 jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    outputs:
+      release: ${{ steps.plan.outputs.release }}
+      tag: ${{ steps.plan.outputs.tag }}
+      sha: ${{ steps.plan.outputs.sha }}
+      backfill: ${{ steps.plan.outputs.backfill }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           fetch-depth: 0
+          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.sha }}
 
-      - name: Check release tag
+      - name: Decide what to release
+        id: plan
+        env:
+          EVENT: ${{ github.event_name }}
+          REF_TYPE: ${{ github.ref_type }}
+          REF_NAME: ${{ github.ref_name }}
+          INPUT_TAG: ${{ inputs.tag }}
+          BEFORE: ${{ github.event.before }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          version="v$(node -p "require('./package.json').version")"
-          if [ "$version" != "$GITHUB_REF_NAME" ]; then
-            echo "::error::Tag $GITHUB_REF_NAME does not match package.json version $version"
-            exit 1
-          fi
+          version="$(node -p "require('./package.json').version")"
+          tag="v$version"
+          sha="$(git rev-parse HEAD)"
+          backfill=false
+
+          case "$EVENT/$REF_TYPE" in
+            push/branch)
+              # Only a commit that changes the version is a release.
+              before_version="$(git show "$BEFORE:package.json" 2>/dev/null | node -p "JSON.parse(require('fs').readFileSync(0)).version" 2>/dev/null || echo none)"
+              if [ "$before_version" = "$version" ]; then
+                echo "package.json changed but the version is still $version: not a release."
+                echo "release=false" >> "$GITHUB_OUTPUT"
+                exit 0
+              fi
+              if git ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null; then
+                echo "::error::Tag $tag already exists. Bump to a new version."
+                exit 1
+              fi
+              ;;
+            push/tag)
+              [ "$REF_NAME" = "$tag" ] || { echo "::error::Tag $REF_NAME does not match package.json version $version"; exit 1; }
+              ;;
+            workflow_dispatch/*)
+              [ "$INPUT_TAG" = "$tag" ] || { echo "::error::Tag $INPUT_TAG does not match its package.json version $version"; exit 1; }
+              if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+                echo "::error::GitHub Release $tag already exists."
+                exit 1
+              fi
+              backfill=true
+              ;;
+          esac
+
           git fetch --no-tags origin main
-          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
-            echo "::error::Tag $GITHUB_REF_NAME points at a commit that is not on main"
+          if ! git merge-base --is-ancestor "$sha" origin/main; then
+            echo "::error::$tag points at ${sha::7}, which is not on main"
             exit 1
           fi
+
+          echo "Releasing $tag at ${sha::7} (backfill: $backfill)"
+          {
+            echo "release=true"
+            echo "tag=$tag"
+            echo "sha=$sha"
+            echo "backfill=$backfill"
+          } >> "$GITHUB_OUTPUT"
 
       # pnpm version comes from package.json "packageManager"
-      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - if: steps.plan.outputs.release == 'true'
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - if: steps.plan.outputs.release == 'true'
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
           cache: pnpm
 
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm lint
-      - run: pnpm typecheck
-      - run: pnpm test
-      - run: pnpm build
+      - if: steps.plan.outputs.release == 'true'
+        run: pnpm install --frozen-lockfile
+      - if: steps.plan.outputs.release == 'true'
+        run: pnpm lint
+      - if: steps.plan.outputs.release == 'true'
+        run: pnpm typecheck
+      - if: steps.plan.outputs.release == 'true'
+        run: pnpm test
+      - if: steps.plan.outputs.release == 'true'
+        run: pnpm build
+
+  live:
+    needs: check
+    if: needs.check.outputs.release == 'true' && needs.check.outputs.backfill != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    outputs:
+      deployment: ${{ steps.vercel.outputs.deployment }}
+    steps:
+      - name: Wait for Vercel's production deployment of this commit
+        id: vercel
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ needs.check.outputs.sha }}
+        run: |
+          # Vercel reports each commit as a commit status named "Vercel".
+          for i in $(seq 1 60); do
+            line="$(gh api "repos/$GITHUB_REPOSITORY/commits/$SHA/statuses" \
+              --jq '[.[] | select(.context == "Vercel")][0] | "\(.state) \(.target_url)"' 2>/dev/null || true)"
+            state="${line%% *}"
+            echo "Vercel status: ${state:-none} (try $i)"
+            case "$state" in
+              success) echo "deployment=${line#* }" >> "$GITHUB_OUTPUT"; exit 0 ;;
+              failure|error) echo "::error::Vercel deployment failed: ${line#* }"; exit 1 ;;
+            esac
+            sleep 30
+          done
+          echo "::error::No successful Vercel deployment for ${SHA::7} after 30 minutes"
+          exit 1
+
+      - name: Check production serves this version
+        env:
+          TAG: ${{ needs.check.outputs.tag }}
+        run: |
+          want="${TAG#v}-"
+          for i in $(seq 1 20); do
+            got="$(curl -fsS -H 'cache-control: no-cache' "$PRODUCTION_URL/sw-manifest.json?release=$GITHUB_RUN_ID" | node -p "JSON.parse(require('fs').readFileSync(0)).version" 2>/dev/null || true)"
+            echo "Production version: ${got:-unreachable} (try $i)"
+            case "$got" in "$want"*) exit 0 ;; esac
+            sleep 30
+          done
+          echo "::error::$PRODUCTION_URL does not serve ${TAG} after 10 minutes"
+          exit 1
 
   release:
-    needs: check
+    needs: [check, live]
+    # live is skipped for a backfill; it must have succeeded otherwise
+    if: always() && needs.check.result == 'success' && needs.check.outputs.release == 'true' && (needs.live.result == 'success' || (needs.live.result == 'skipped' && needs.check.outputs.backfill == 'true'))
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
       contents: write
     steps:
-      - name: Create GitHub Release
+      - name: Create the tag and the GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.check.outputs.tag }}
+          SHA: ${{ needs.check.outputs.sha }}
+          DEPLOYMENT: ${{ needs.live.outputs.deployment }}
+          BACKFILL: ${{ needs.check.outputs.backfill }}
         run: |
-          gh release create "$GITHUB_REF_NAME" \
+          if [ "$BACKFILL" = "true" ]; then
+            notes="Released from ${SHA::7}. GitHub Release created afterwards for an existing tag."
+          else
+            notes="Released from ${SHA::7}, live on $PRODUCTION_URL. Vercel deployment: $DEPLOYMENT. Rollback: docs/deploy/RUNBOOK.md."
+          fi
+          # --target creates the tag on that commit when it does not exist yet
+          gh release create "$TAG" \
             --repo "$GITHUB_REPOSITORY" \
-            --verify-tag \
-            --title "$GITHUB_REF_NAME" \
+            --target "$SHA" \
+            --title "$TAG" \
             --generate-notes \
-            --notes "Released from ${GITHUB_SHA::7}. Vercel deployed this commit when it reached main. Rollback: docs/deploy/RUNBOOK.md."
+            --notes "$notes"
+          echo "Released $TAG: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/tag/$TAG" >> "$GITHUB_STEP_SUMMARY"
