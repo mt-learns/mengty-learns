@@ -56,4 +56,5 @@ curl -s https://learn.limmengty.com/sw-manifest.json | grep '"version"'
 
 If the Release run fails at the Vercel or production step, fix the cause and re-run the failed jobs; the tag is only created at the end.
 Pushing a tag `vX.Y.Z` by hand still works (same checks). For an old tag without a GitHub Release, run **Release** from the Actions tab with that tag: it checks and builds that commit and creates the missing release, without the production checks.
+If the last step fails with `HTTP 403: Resource not accessible by integration`, the released commit itself changes a file in `.github/workflows/`, and the Actions token may not create a release there. The checks already passed, so the lead creates it with their own login: `gh release create vX.Y.Z --verify-tag --title vX.Y.Z --generate-notes` (this happened for `v0.4.1`).
 Once a release exists, its tag is permanent.
