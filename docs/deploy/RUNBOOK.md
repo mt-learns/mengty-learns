@@ -11,7 +11,7 @@ History: the site ran on Cloudflare Workers with OpenNext until 2026-12-16 (`CLO
 | O1 | The Vercel project is connected to `mt-learns/mengty-learns`, production branch `main` | Framework preset Next.js; build command from `package.json` (`pnpm build`) |
 | O2 | Add `learn.limmengty.com` in Vercel → Project → Settings → Domains | Vercel shows the DNS record to create |
 | O3 | Point DNS for `learn.limmengty.com` at Vercel, as the dashboard says | While the name still points at the old Cloudflare Worker, production stays on the old site |
-| O4 | After the domain works on Vercel, remove the Worker `mengty-learns` and its custom domain in Cloudflare, then delete the `CLOUDFLARE_*` GitHub secrets | They are no longer used by any workflow |
+| O4 | ✅ Done 2026-12-27: Worker `mengty-learns` deleted (its custom domain and DNS record went with it) and the `CLOUDFLARE_*` GitHub secrets deleted | `learn.limmengty.com` has no DNS record until O2/O3 point it at Vercel |
 
 ## 2. Check the domain and headers
 
