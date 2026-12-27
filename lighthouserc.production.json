@@ -2,10 +2,10 @@
   "ci": {
     "collect": {
       "url": [
-        "https://mengty-learns.vercel.app/",
-        "https://mengty-learns.vercel.app/docs/",
-        "https://mengty-learns.vercel.app/docs/design/bridge/",
-        "https://mengty-learns.vercel.app/review/"
+        "https://learn.limmengty.com/",
+        "https://learn.limmengty.com/docs/",
+        "https://learn.limmengty.com/docs/design/bridge/",
+        "https://learn.limmengty.com/review/"
       ],
       "numberOfRuns": 5,
       "settings": {
