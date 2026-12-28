@@ -177,7 +177,7 @@ ScoreResponse score(String transferId, long amountCents) {
     {
       question: "Why not retry a call that failed with DEADLINE_EXCEEDED?",
       options: [
-        { label: "The caller's time budget has already run out, so a retry wastes work and adds load", description: "Retry UNAVAILABLE only while time remains.", correct: true },
+        { label: "The caller's time budget has already run out", description: "The caller's time budget has already run out, so a retry wastes work and adds load. Retry UNAVAILABLE only while time remains.", correct: true },
         { label: "Protobuf deletes the message on timeout", description: "The call is simply cancelled." },
         { label: "gRPC only supports retries on HTTP/1.1", description: "gRPC runs on HTTP/2 and has built-in retry policies." },
       ],
@@ -185,16 +185,16 @@ ScoreResponse score(String transferId, long amountCents) {
     {
       question: "All gRPC traffic lands on one of six pods behind a TCP load balancer. Why?",
       options: [
-        { label: "HTTP/2 sends all calls over one long-lived connection, and L4 balances per connection", description: "Use L7 balancing or client-side round_robin.", correct: true },
-        { label: "Protobuf messages are too large", description: "Message size doesn't decide which pod gets a connection." },
+        { label: "All calls share one long-lived connection", description: "HTTP/2 sends all calls over one long-lived connection, and L4 balances per connection. Use L7 balancing or client-side round_robin.", correct: true },
+        { label: "Protobuf messages are too large to spread out", description: "Message size doesn't decide which pod gets a connection." },
         { label: "gRPC needs sticky sessions", description: "gRPC calls are independent; the pinning is a side effect of the connection." },
       ],
     },
     {
       question: "(Earlier topic: API design) A partner needs to integrate with your fraud check. What do you expose?",
       options: [
-        { label: "A REST + OpenAPI endpoint at the edge that calls gRPC inside", description: "Partners expect REST; gRPC stays an internal detail.", correct: true },
-        { label: "The internal gRPC port directly", description: "That exposes an internal contract and needs gRPC tooling on their side." },
+        { label: "A REST + OpenAPI endpoint at the edge", description: "A REST + OpenAPI endpoint at the edge that calls gRPC inside. Partners expect REST; gRPC stays an internal detail.", correct: true },
+        { label: "The internal gRPC port, opened to the partner", description: "That exposes an internal contract and needs gRPC tooling on their side." },
         { label: "A GraphQL schema of the fraud service", description: "A single fixed call gains nothing from field selection." },
       ],
     },

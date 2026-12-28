@@ -177,7 +177,7 @@ You do not need a spreadsheet for every ticket. Write a **6-row RACI table once*
   {
     question: "In Mengty Learns' workflow, why does a Worker Agent write needed lib/home-data.ts changes in BLOCKERS.md instead of editing lib/ directly?",
     options: [
-      { label: "The Worker is Consulted (C) on shared code, while the Lead/Owner holds A/R for shared app code", description: "Clear RACI boundaries stop parallel workers from conflicting on shared files.", correct: true },
+      { label: "The Lead owns shared code; the Worker is Consulted", description: "The Worker is Consulted (C) on shared code, while the Lead/Owner holds A/R for shared app code. Clear RACI boundaries stop parallel workers from conflicting on shared files.", correct: true },
       { label: "Because TypeScript files cannot be edited in git worktrees", description: "Worktrees can edit any file; the restriction is a deliberate process boundary." },
       { label: "Because CI automatically edits lib/home-data.ts", description: "CI only verifies builds and tests; it does not write application code." }
     ]
@@ -193,7 +193,7 @@ You do not need a spreadsheet for every ticket. Write a **6-row RACI table once*
   {
     question: "A postmortem action says 'Team to improve fee testing'. Using RACI and incident practice, what is wrong?",
     options: [
-      { label: "It has no single owner; it needs one named role (A/R), a deliverable and a due date", description: "Shared ownership of an action usually means nobody does it.", correct: true },
+      { label: "It has no single owner and no due date", description: "It has no single owner; it needs one named role (A/R), a deliverable and a due date. Shared ownership of an action usually means nobody does it.", correct: true },
       { label: "Nothing; 'team' is the right owner for quality", description: "A team cannot be a single Accountable owner." },
       { label: "Fee testing belongs to the CAB", description: "The CAB approves changes; it does not own test design." }
     ]

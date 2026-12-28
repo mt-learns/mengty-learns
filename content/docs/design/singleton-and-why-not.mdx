@@ -208,15 +208,15 @@ final class AuditLog {
     {
       question: "Why do unit tests suffer when services call DatabasePool.getInstance() directly?",
       options: [
-        { label: "TypeScript does not allow static methods", description: "TypeScript supports static methods." },
-        { label: "Callers hide their dependency on global state, making it hard to inject an in-memory fake or reset state between tests", description: "Global getInstance() calls couple callers to a concrete shared instance across tests.", correct: true },
+        { label: "TypeScript does not allow static methods in tests", description: "TypeScript supports static methods." },
+        { label: "Callers hide a dependency that tests can't replace", description: "Callers hide their dependency on global state, making it hard to inject an in-memory fake or reset state between tests. Global getInstance() calls couple callers to a concrete shared instance across tests.", correct: true },
         { label: "Singletons cannot be garbage collected during build", description: "The main pain is test coupling and hidden dependencies, not build-time GC." },
       ],
     },
     {
       question: "How should you share a single database connection pool across multiple services in production?",
       options: [
-        { label: "Instantiate the pool once at the composition root and pass it via constructor injection", description: "Constructor injection gives you a single shared instance without global coupling.", correct: true },
+        { label: "Create it once and pass it in constructors", description: "Instantiate the pool once at the composition root and pass it via constructor injection. Constructor injection gives you a single shared instance without global coupling.", correct: true },
         { label: "Open a new connection pool inside every HTTP request", description: "Creating pools per request exhausts database connections." },
         { label: "Store the pool on window.globalPool", description: "Attaching resources to global objects creates brittle implicit state." },
       ],
@@ -224,15 +224,15 @@ final class AuditLog {
     {
       question: "In Java double-checked locking, why must the instance field be volatile?",
       options: [
-        { label: "So no thread can see a reference to a half-built object", description: "Right. volatile stops reordering, so the constructor finishes before other threads see the reference.", correct: true },
-        { label: "So the class loads faster", description: "No. volatile is about memory visibility between threads, not class loading speed." },
+        { label: "So no thread sees a half-built object", description: "Right. volatile stops reordering, so the constructor finishes before other threads see the reference.", correct: true },
+        { label: "So the class loads faster on startup", description: "No. volatile is about memory visibility between threads, not class loading speed." },
         { label: "So the constructor can stay private", description: "No. The constructor can be private with or without volatile." },
       ],
     },
     {
       question: "How is a Spring singleton-scoped bean different from a GoF Singleton?",
       options: [
-        { label: "Spring keeps one instance per container and injects it, so tests can pass a fake", description: "Right. Lifetime is managed by the container, and callers still declare the dependency in the constructor.", correct: true },
+        { label: "The container injects it, so tests can pass a fake", description: "Right. Spring keeps one instance per container and injects it, so tests can pass a fake. Lifetime is managed by the container, and callers still declare the dependency in the constructor.", correct: true },
         { label: "There is no difference; both use a static getInstance()", description: "No. Spring beans have no getInstance(); the container injects them." },
         { label: "A Spring singleton bean is created again for every request", description: "No. That describes request scope, not singleton scope." },
       ],

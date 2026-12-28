@@ -164,7 +164,7 @@ export function FilterBar() {
   {
     question: "What is the main advantage of filters in the URL?",
     options: [
-      { label: "Shareable, reloadable, and Back works", description: "The view is described by its address.", correct: true },
+      { label: "You can share and reload the view", description: "Shareable, reloadable, and Back works. The view is described by its address.", correct: true },
       { label: "It uses less memory", description: "Memory is not the point." },
       { label: "Database queries get faster", description: "URL state is a frontend choice." }
     ]
@@ -172,17 +172,17 @@ export function FilterBar() {
   {
     question: "When do you set shallow: false?",
     options: [
-      { label: "When Server Components read the search params", description: "The server must render again with new values.", correct: true },
+      { label: "When the server must render again", description: "When Server Components read the search params. The server must render again with new values.", correct: true },
       { label: "Never", description: "Server-rendered lists need it." },
-      { label: "Only when offline", description: "Unrelated to network state." }
+      { label: "Only when the browser is offline", description: "Unrelated to network state." }
     ]
   },
   {
     question: "Interleaving: filters changed but the list shows old rows from cache. What is wrong?",
     options: [
-      { label: "The query key doesn't include the filters", description: "Each filter combination needs its own cache entry.", correct: true },
+      { label: "The query key misses the filters", description: "Each filter combination needs its own cache entry.", correct: true },
       { label: "staleTime is too short", description: "A short staleTime refetches more, not less." },
-      { label: "The URL is too long", description: "Length doesn't affect caching here." }
+      { label: "The URL is too long for a cache key", description: "Length doesn't affect caching here." }
     ]
   }
 ]} />

@@ -299,7 +299,7 @@ export function logRequest(entry: {
   {
     question: "Why should paging alerts trigger on user-facing symptoms (such as 5xx error-budget burn) rather than CPU > 80%?",
     options: [
-      { label: "High CPU with normal latency and zero errors does not affect users, whereas symptom alerts catch real user impact", description: "Keep cause metrics (CPU, disk) on dashboards for debugging, and page on user-facing symptoms.", correct: true },
+      { label: "High CPU alone may not hurt any user", description: "High CPU with normal latency and zero errors does not affect users, whereas symptom alerts catch real user impact. Keep cause metrics (CPU, disk) on dashboards for debugging, and page on user-facing symptoms.", correct: true },
       { label: "CPU metrics cannot be collected by OpenTelemetry", description: "OTel collects host and runtime CPU metrics via hostmetrics/USE." },
       { label: "5xx errors never occur when CPU is below 80%", description: "5xx errors often happen at low CPU (for example, DB deadlocks or bad deploys)." }
     ]
@@ -307,7 +307,7 @@ export function logRequest(entry: {
   {
     question: "Why is adding user_id as a label on a Prometheus HTTP request counter dangerous?",
     options: [
-      { label: "Every unique user_id creates a new time series (cardinality explosion), exhausting memory and slowing queries", description: "Keep high-cardinality IDs like user_id and trace_id in logs and traces, not metric labels.", correct: true },
+      { label: "Each user_id creates a new time series", description: "Every unique user_id creates a new time series (cardinality explosion), exhausting memory and slowing queries. Keep high-cardinality IDs like user_id and trace_id in logs and traces, not metric labels.", correct: true },
       { label: "Prometheus only accepts integer label values", description: "Prometheus labels are strings; the problem is unbounded unique series count." },
       { label: "user_id prevents HTTP 200 responses", description: "Metric labels do not affect HTTP responses." }
     ]

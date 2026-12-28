@@ -124,7 +124,7 @@ server: add_header Strict-Transport-Security ... always;
   {
     question: "You add `add_header Cache-Control \"no-store\" always;` inside `location /api/` when `Strict-Transport-Security` is defined in the parent `server` block. What happens on `/api/` responses?",
     options: [
-      { label: "Strict-Transport-Security is dropped on /api/ because child add_header directives replace parent ones", description: "Nginx does not merge add_header across blocks; include your shared security headers snippet inside the location too.", correct: true },
+      { label: "The parent's header is dropped on /api/", description: "Strict-Transport-Security is dropped on /api/ because child add_header directives replace parent ones. Nginx does not merge add_header across blocks; include your shared security headers snippet inside the location too.", correct: true },
       { label: "Both headers are merged automatically", description: "add_header in a child block overrides all inherited add_header directives." },
       { label: "nginx -t rejects the configuration as invalid", description: "This is valid Nginx syntax, which is why it silently surprises operators." }
     ]
@@ -132,7 +132,7 @@ server: add_header Strict-Transport-Security ... always;
   {
     question: "Access logs show a spike in HTTP 499 status codes. What happened?",
     options: [
-      { label: "Clients closed the connection before Nginx finished sending the response", description: "499 is Nginx's non-standard code for client-initiated disconnect, often caused by slow upstreams or mismatched client timeouts.", correct: true },
+      { label: "Clients closed the connection too early", description: "Clients closed the connection before Nginx finished sending the response. 499 is Nginx's non-standard code for client-initiated disconnect, often caused by slow upstreams or mismatched client timeouts.", correct: true },
       { label: "The upstream returned an invalid HTTP header", description: "Invalid upstream responses produce 502 Bad Gateway." },
       { label: "The client hit the limit_req rate limit", description: "Rate-limited requests return 429 (or 503 by default)." }
     ]
@@ -140,7 +140,7 @@ server: add_header Strict-Transport-Security ... always;
   {
     question: "MiniBank's POST /transfers sometimes runs twice when one backend is slow. Which Nginx setting is the usual cause?",
     options: [
-      { label: "proxy_next_upstream with the non_idempotent flag, which lets Nginx resend a POST to another server", description: "By default Nginx does not resend POST once it reached an upstream; non_idempotent turns that on. A timeout does not prove the first server did nothing, so keep it off and use idempotency keys.", correct: true },
+      { label: "proxy_next_upstream with non_idempotent", description: "proxy_next_upstream with the non_idempotent flag, which lets Nginx resend a POST to another server. By default Nginx does not resend POST once it reached an upstream; non_idempotent turns that on. A timeout does not prove the first server did nothing, so keep it off and use idempotency keys.", correct: true },
       { label: "keepalive 64 in the upstream block", description: "Keepalive reuses connections; it does not resend requests." },
       { label: "server_tokens off", description: "It only hides the version string." }
     ]

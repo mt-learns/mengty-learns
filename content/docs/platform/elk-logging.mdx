@@ -89,7 +89,7 @@ For a bank, the practical question is which features you use: many features (sec
   {
     question: "Why should Elasticsearch data streams roll over based on shard size (e.g. 30–50 GB) rather than strictly creating a new index every hour or day for every service?",
     options: [
-      { label: "Time-only rollovers on low-traffic services create thousands of tiny shards that waste JVM heap and cluster-state memory", description: "ILM size-based rollover keeps shard sizes balanced regardless of traffic volume.", correct: true },
+      { label: "Time-only rollover creates many tiny shards", description: "Time-only rollovers on low-traffic services create thousands of tiny shards that waste JVM heap and cluster-state memory. ILM size-based rollover keeps shard sizes balanced regardless of traffic volume.", correct: true },
       { label: "Elasticsearch cannot query indices older than 24 hours", description: "Elasticsearch queries indices of any age; the issue is shard overhead." },
       { label: "KQL only works on indices larger than 50 GB", description: "KQL works on indices of any size." }
     ]
@@ -97,7 +97,7 @@ For a bank, the practical question is which features you use: many features (sec
   {
     question: "What causes an Elasticsearch mapping explosion?",
     options: [
-      { label: "Indexing unbounded dynamic JSON keys (such as user IDs or arbitrary payloads as field names)", description: "Each unique field name updates the cluster-wide mapping state; use strict schemas or flattened fields.", correct: true },
+      { label: "Field names that come from unbounded data", description: "Indexing unbounded dynamic JSON keys (such as user IDs or arbitrary payloads as field names). Each unique field name updates the cluster-wide mapping state; use strict schemas or flattened fields.", correct: true },
       { label: "Using Kibana Query Language (KQL) with wildcards", description: "Wildcard queries affect search latency, not index field mappings." },
       { label: "Enabling ILM delete phases", description: "ILM delete removes old indices and reduces cluster state." }
     ]
@@ -105,8 +105,8 @@ For a bank, the practical question is which features you use: many features (sec
   {
     question: "MiniBank must keep audit events (who approved a transfer) for years and prove nobody edited them. Where do they go?",
     options: [
-      { label: "A separate append-only stream with its own ILM retention, restricted write access and snapshots", description: "Audit logs have different retention and integrity needs than debug logs.", correct: true },
-      { label: "The same app-logs stream, deleted after 7 days", description: "Debug retention is far too short for audit evidence." },
+      { label: "A separate append-only stream with its own retention", description: "A separate append-only stream with its own ILM retention, restricted write access and snapshots. Audit logs have different retention and integrity needs than debug logs.", correct: true },
+      { label: "The same app-logs stream, which is deleted in 7 days", description: "Debug retention is far too short for audit evidence." },
       { label: "Only in Kibana dashboards", description: "Dashboards show data; they are not a storage or integrity control." }
     ]
   }

@@ -192,15 +192,15 @@ The static block starts the container once per JVM; every class that extends `Ba
   {
     question: "A lock-order bug only appears on PostgreSQL. Your tests use H2. What do you change?",
     options: [
-      { label: "Run those tests on PostgreSQL with Testcontainers", description: "Test locking on the engine you run.", correct: true },
-      { label: "Add more H2 tests", description: "H2's locking differs, so they can't find the bug." },
+      { label: "Test on PostgreSQL with Testcontainers", description: "Test locking on the engine you run.", correct: true },
+      { label: "Add more H2 tests with parallel threads", description: "H2's locking differs, so they can't find the bug." },
       { label: "Mock the repository", description: "A mock has no locks at all." }
     ]
   },
   {
     question: "Spot the bug: a concurrency test class has @Transactional, and the 100 parallel transfers all fail with 'account not found'. Why?",
     options: [
-      { label: "The test data is inside the test's uncommitted transaction, so worker threads can't see it", description: "Commit the setup data and clean up by truncating instead.", correct: true },
+      { label: "Other threads can't see uncommitted data", description: "The test data is inside the test's uncommitted transaction, so worker threads can't see it. Commit the setup data and clean up by truncating instead.", correct: true },
       { label: "Testcontainers can't run parallel threads", description: "The database handles many connections; the problem is visibility." },
       { label: "The pool is too small", description: "That would cause timeouts, not 'not found'." }
     ]

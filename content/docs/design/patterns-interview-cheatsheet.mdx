@@ -578,7 +578,7 @@ The same ideas appear at system level. Seniors connect them.
   {
     question: "Spring's @Transactional does nothing when you call the method from another method in the same class. Why?",
     options: [
-      { label: "The call doesn't go through the Spring proxy, so no transaction code runs", description: "@Transactional works through the Proxy pattern. this.method() calls the real object directly and skips the proxy.", correct: true },
+      { label: "The call doesn't go through the proxy", description: "The call doesn't go through the Spring proxy, so no transaction code runs. @Transactional works through the Proxy pattern. this.method() calls the real object directly and skips the proxy.", correct: true },
       { label: "@Transactional only works on private methods", description: "Proxy-based advice applies to public methods called through the proxy." },
       { label: "Transactions need the Observer pattern", description: "Observer is for events, not transaction boundaries." }
     ]
@@ -594,9 +594,9 @@ The same ideas appear at system level. Seniors connect them.
   {
     question: "JdbcTemplate opens the connection, runs your SQL, maps rows with your RowMapper and always closes the connection. Which pattern is this closest to?",
     options: [
-      { label: "Template Method (with a callback)", description: "Spring fixes the steps and you supply the part that varies.", correct: true },
-      { label: "Singleton", description: "Singleton is about having one instance, not about fixed steps." },
-      { label: "Composite", description: "Composite is about trees of items and groups." }
+      { label: "Template Method", description: "Spring fixes the steps and you supply the part that varies.", correct: true },
+      { label: "Singleton bean", description: "Singleton is about having one instance, not about fixed steps." },
+      { label: "Composite tree", description: "Composite is about trees of items and groups." }
     ]
   }
 ]} />

@@ -243,7 +243,7 @@ Each step links to a tested page: [safe money transfer](/docs/banking/safe-money
   {
     question: "You have 15 minutes left. What is the best use of the time?",
     options: [
-      { label: "Deep dive one risky component and then summarize risks", description: "Depth and a clear close give the interviewer stronger evidence.", correct: true },
+      { label: "Go deep on one risky part, then sum up", description: "Deep dive one risky component and then summarize risks. Depth and a clear close give the interviewer stronger evidence.", correct: true },
       { label: "Draw every component you can think of", description: "Breadth without depth is hard to score." },
       { label: "Start a second design in parallel", description: "Splits attention and leaves both designs unfinished." }
     ]
@@ -259,7 +259,7 @@ Each step links to a tested page: [safe money transfer](/docs/banking/safe-money
   {
     question: "A call to another bank times out during a transfer. Which status do you record?",
     options: [
-      { label: "UNKNOWN, then check the status with the partner before doing anything else", description: "The partner may have booked it; a resend could pay twice.", correct: true },
+      { label: "UNKNOWN, then check with the partner", description: "UNKNOWN, then check the status with the partner before doing anything else. The partner may have booked it; a resend could pay twice.", correct: true },
       { label: "FAILED, and refund the customer at once", description: "If the partner did book it, the money has now left twice from the bank's books." },
       { label: "Retry the same call until it succeeds", description: "Without the partner supporting idempotent requests, each retry can create a new payment." }
     ]

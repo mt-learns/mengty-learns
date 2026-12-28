@@ -298,8 +298,8 @@ When a Service returns `502` or `503` behind an Ingress, my first command is alw
   {
     question: "A Deployment scales from 2 Pods to 3, and the new Pod's readinessProbe is failing. What does the Service do?",
     options: [
-      { label: "Marks the new Pod not ready in its EndpointSlice, so it gets no traffic until readiness passes", description: "The endpoint stays listed with ready=false; kube-proxy routes only to ready endpoints.", correct: true },
-      { label: "Terminates the Pod immediately", description: "Failing a readinessProbe removes the Pod from Service endpoints; livenessProbe triggers container restarts." },
+      { label: "Sends it no traffic until readiness passes", description: "Marks the new Pod not ready in its EndpointSlice, so it gets no traffic until readiness passes. The endpoint stays listed with ready=false; kube-proxy routes only to ready endpoints.", correct: true },
+      { label: "Terminates the new Pod and starts another", description: "Failing a readinessProbe removes the Pod from Service endpoints; livenessProbe triggers container restarts." },
       { label: "Buffers requests in the Service until the Pod becomes ready", description: "ClusterIP Services do not buffer HTTP requests; traffic is only routed to ready endpoints." }
     ]
   },

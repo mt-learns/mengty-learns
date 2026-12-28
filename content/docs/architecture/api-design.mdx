@@ -218,32 +218,32 @@ More in [Choosing REST vs GraphQL vs gRPC](/docs/architecture/rest-graphql-grpc-
   {
     question: "A retry with the same Idempotency-Key arrives while the first request is still inside its transaction. With the insert-first design, what happens?",
     options: [
-      { label: "The second insert waits on the unique index, then finds the key and returns 409 or the stored result", description: "The database serialises the two inserts, so only one request does the work.", correct: true },
-      { label: "Both requests run because neither has committed yet", description: "That is the check-then-act bug; a unique constraint prevents it." },
+      { label: "The second insert waits, then finds the stored key", description: "The second insert waits on the unique index, then finds the key and returns 409 or the stored result. The database serialises the two inserts, so only one request does the work.", correct: true },
+      { label: "Both requests run because neither has committed yet, so both do the work", description: "That is the check-then-act bug; a unique constraint prevents it." },
       { label: "The second request gets 404", description: "404 hides whether the payment happened and breaks client retry logic." }
     ]
   },
   {
     question: "Why does RFC 9457 beat ad-hoc { error: '...' } objects?",
     options: [
-      { label: "It gives every endpoint the same machine-readable fields: type, title, status, detail, instance", description: "Clients and gateways can branch on type and status without custom parsers.", correct: true },
-      { label: "It encrypts error details", description: "It is only a JSON shape; you still strip secrets yourself." },
+      { label: "It gives every endpoint the same machine-readable fields", description: "It gives every endpoint the same machine-readable fields: type, title, status, detail, instance. Clients and gateways can branch on type and status without custom parsers.", correct: true },
+      { label: "It encrypts the error details so clients can't read them", description: "It is only a JSON shape; you still strip secrets yourself." },
       { label: "It lets you always return 200 OK", description: "Problem details go with the real 4xx/5xx status." }
     ]
   },
   {
     question: "A statement endpoint uses OFFSET paging. New transactions arrive while a user scrolls. What goes wrong, and what fixes it?",
     options: [
-      { label: "Rows shift, so items repeat or are skipped; cursor (keyset) pagination fixes it", description: "A cursor anchors on the last seen key, not a moving row number.", correct: true },
-      { label: "Nothing; OFFSET is stable under inserts", description: "Each insert at the top pushes every later row down by one position." },
+      { label: "Rows shift, so items repeat or are skipped; use cursor paging", description: "Rows shift, so items repeat or are skipped; cursor (keyset) pagination fixes it. A cursor anchors on the last seen key, not a moving row number.", correct: true },
+      { label: "Nothing goes wrong; OFFSET stays stable when rows are inserted", description: "Each insert at the top pushes every later row down by one position." },
       { label: "Return all rows in one response", description: "Unbounded responses time out and exhaust memory as history grows." }
     ]
   },
   {
     question: "(Earlier topic: transactions) Why must the key insert and the transfer be in ONE database transaction?",
     options: [
-      { label: "So a crash leaves either both or neither, never a key without a transfer or a transfer without a key", description: "Atomicity is what makes the key trustworthy.", correct: true },
-      { label: "To make the request faster", description: "One transaction is about correctness, not speed." },
+      { label: "So a crash leaves either both of them or neither", description: "So a crash leaves either both or neither, never a key without a transfer or a transfer without a key. Atomicity is what makes the key trustworthy.", correct: true },
+      { label: "To make the request faster, with one round trip", description: "One transaction is about correctness, not speed." },
       { label: "Because HTTP requires it", description: "HTTP says nothing about your storage; this is a database guarantee." }
     ]
   }

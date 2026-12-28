@@ -325,7 +325,7 @@ export class PostgresOrderRepository implements OrderRepository {
   {
     question: "In Onion Architecture, where should the OrderRepository interface be defined?",
     options: [
-      { label: "Inside the core (Domain Services ring), so Infrastructure implements it", description: "Defining the interface inside the core keeps dependencies pointing inward.", correct: true },
+      { label: "Inside the core, in the Domain Services ring", description: "Defining the interface inside the core keeps dependencies pointing inward.", correct: true },
       { label: "Inside the PostgreSQL Infrastructure package", description: "If the interface lived in Infrastructure, Application Services would depend outward on Infrastructure." },
       { label: "Inside the HTTP Controller", description: "Controllers sit in the outermost UI ring and should not own persistence contracts." }
     ]
@@ -333,7 +333,7 @@ export class PostgresOrderRepository implements OrderRepository {
   {
     question: "What is allowed to import what under the Onion dependency rule?",
     options: [
-      { label: "Application Services can import the Domain Model, but the Domain Model cannot import Application Services", description: "Dependencies only point inward toward the center.", correct: true },
+      { label: "Application Services can import the Domain Model", description: "Dependencies only point inward toward the center.", correct: true },
       { label: "The Domain Model can import ORM models for convenience", description: "Importing ORM packages in the Domain Model violates the inward dependency rule." },
       { label: "Infrastructure and Domain Model can mutually import each other", description: "Circular dependencies break the isolation of the core." }
     ]

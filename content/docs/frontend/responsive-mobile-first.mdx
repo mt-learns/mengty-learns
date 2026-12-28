@@ -148,7 +148,7 @@ export function TxnRow({ t }: { t: Txn }) {
   {
     question: "What is the WCAG 2.2 Level AA target size?",
     options: [
-      { label: "24 x 24 CSS px, or enough spacing (2.5.8)", description: "The AA minimum added in WCAG 2.2.", correct: true },
+      { label: "24 x 24 CSS px", description: "The AA minimum added in WCAG 2.2.", correct: true },
       { label: "44 x 44 CSS px", description: "That is 2.5.5, Level AAA." },
       { label: "No size rule exists", description: "2.5.8 and 2.5.5 set target sizes." }
     ]
@@ -164,7 +164,7 @@ export function TxnRow({ t }: { t: Txn }) {
   {
     question: "A balance card is used in a sidebar and in the main area. How should it adapt?",
     options: [
-      { label: "A container query on its own box", description: "It responds to its space, wherever it is.", correct: true },
+      { label: "A container query on its box", description: "It responds to its space, wherever it is.", correct: true },
       { label: "A viewport media query", description: "The viewport is the same in both places, but the space isn't." },
       { label: "Two separate components", description: "Duplicates code that a container query handles." }
     ]

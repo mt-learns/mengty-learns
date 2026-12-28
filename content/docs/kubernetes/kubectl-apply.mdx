@@ -224,7 +224,7 @@ kubectl apply --server-side -f deployment.yaml
     question: "A Pod is stuck in Pending with an event saying '0/3 nodes are available: Insufficient memory'. Which component emitted that?",
     options: [
       { label: "kube-scheduler", description: "kube-scheduler filters nodes by resource requests and reports why no node fits.", correct: true },
-      { label: "kubelet", description: "kubelet only acts after a Pod has been bound to a specific node." },
+      { label: "kubelet on the node", description: "kubelet only acts after a Pod has been bound to a specific node." },
       { label: "etcd", description: "etcd is a key-value store and does not evaluate scheduling constraints." }
     ]
   },
@@ -239,8 +239,8 @@ kubectl apply --server-side -f deployment.yaml
   {
     question: "Which component actually pulls the MiniBank image and starts the container?",
     options: [
-      { label: "The kubelet on the chosen node, through the CRI runtime (containerd)", description: "The kubelet watches Pods bound to its node.", correct: true },
-      { label: "kube-scheduler", description: "It only chooses the node." },
+      { label: "The kubelet on the chosen node", description: "The kubelet on the chosen node, through the CRI runtime (containerd). The kubelet watches Pods bound to its node.", correct: true },
+      { label: "The kube-scheduler, after binding", description: "It only chooses the node." },
       { label: "kube-apiserver", description: "It stores state; it never runs containers." }
     ]
   }

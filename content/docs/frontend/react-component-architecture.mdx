@@ -206,23 +206,23 @@ Named exports, not `Transactions.Header`: a Server Component can't dot into a cl
   {
     question: "You add 'use client' to page.tsx. What happens to its imports?",
     options: [
-      { label: "They all become client code and ship to the browser", description: "The directive marks a boundary in the module graph.", correct: true },
-      { label: "Only that file ships", description: "Imports below a client boundary run on the client too." },
+      { label: "They all ship to the browser", description: "They all become client code and ship to the browser. The directive marks a boundary in the module graph.", correct: true },
+      { label: "Nothing; it's only a hint", description: "Imports below a client boundary run on the client too." },
       { label: "Nothing; it's a hint", description: "It changes where the modules run." }
     ]
   },
   {
     question: "Which value can a Server Component NOT pass to a Client Component?",
     options: [
-      { label: "A class instance like new Money(25, 'USD')", description: "Only serializable values cross; send plain data.", correct: true },
-      { label: "A Date", description: "Date is serializable." },
+      { label: "A class instance", description: "A class instance like new Money(25, 'USD'). Only serializable values cross; send plain data.", correct: true },
+      { label: "A plain Date value", description: "Date is serializable." },
       { label: "A Promise", description: "React supports passing Promises." }
     ]
   },
   {
     question: "One widget throws during render. There is one error boundary at the page root. What does the user see?",
     options: [
-      { label: "The page fallback; all working widgets disappear", description: "One boundary, one fate. Scope boundaries per region.", correct: true },
+      { label: "The page fallback, for everything", description: "The page fallback; all working widgets disappear. One boundary, one fate. Scope boundaries per region.", correct: true },
       { label: "Only the failing widget is replaced", description: "That needs a boundary around that widget." },
       { label: "Nothing changes", description: "Uncaught render errors remove the subtree up to the nearest boundary." }
     ]

@@ -176,8 +176,8 @@ Static KHQR has no per-payment id to check by MD5. The guide says the bank check
   {
     question: "Two minutes after showing a dynamic KHQR with a 5-minute expiry, the status check says 'not found'. What do you do?",
     options: [
-      { label: "Keep checking: it is not paid yet, and not failed", description: "Only after expiry does it become a timeout.", correct: true },
-      { label: "Cancel the order", description: "The customer may be paying right now." },
+      { label: "Keep checking: it is not paid yet", description: "Only after expiry does it become a timeout.", correct: true },
+      { label: "Cancel the order and tell the customer", description: "The customer may be paying right now." },
       { label: "Make a new QR at once", description: "The customer could then pay both QRs." }
     ]
   },
@@ -192,7 +192,7 @@ Static KHQR has no per-payment id to check by MD5. The guide says the bank check
   {
     question: "Why can't you check a static KHQR payment by MD5?",
     options: [
-      { label: "A static QR is the same for every payment, so its hash doesn't identify one payment", description: "The guide says the MD5 check is for dynamic KHQR only.", correct: true },
+      { label: "Its hash is the same for every payment", description: "A static QR is the same for every payment, so its hash doesn't identify one payment. The guide says the MD5 check is for dynamic KHQR only.", correct: true },
       { label: "Static QRs are not allowed in Cambodia", description: "They are common for small shops." },
       { label: "MD5 is too slow", description: "Speed isn't the issue; identity is." }
     ]

@@ -155,15 +155,15 @@ The token must also carry `aud: ledger-api`, and mTLS (at the mesh or the server
     {
       question: "Why is 'internal services only talk inside our VPC' an insufficient security control?",
       options: [
-        { label: "VPCs do not support HTTP/2", description: "VPCs support HTTP/2 normally." },
-        { label: "If an attacker compromises one internet-facing pod, they inherit network access to all unauthenticated internal services", description: "Zero Trust requires cryptographic identity and authorization on every hop, even inside the VPC.", correct: true },
+        { label: "VPCs do not support HTTP/2 between services", description: "VPCs support HTTP/2 normally." },
+        { label: "One hacked pod can then reach every service", description: "If an attacker compromises one internet-facing pod, they inherit network access to all unauthenticated internal services. Zero Trust requires cryptographic identity and authorization on every hop, even inside the VPC.", correct: true },
         { label: "Firewalls cannot block port 80", description: "Firewalls can block ports, but allowed service ports are still open to lateral movement from a compromised peer." },
       ],
     },
     {
       question: "What does a gateway OAuth scope check (e.g. orders:read) NOT protect against on its own?",
       options: [
-        { label: "Broken Object Level Authorization (BOLA), where Partner A requests Partner B's order ID", description: "The target service must enforce tenant/ownership predicates in its data query.", correct: true },
+        { label: "Partner A reading Partner B's order", description: "Broken Object Level Authorization (BOLA), where Partner A requests Partner B's order ID. The target service must enforce tenant/ownership predicates in its data query.", correct: true },
         { label: "Missing TLS on the public edge", description: "The gateway terminates public TLS." },
         { label: "Expired JWT signatures", description: "The gateway validates token signature and expiration." },
       ],

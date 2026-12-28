@@ -306,7 +306,7 @@ Explain each symptom and fix it.
   {
     question: "A consumer processes a record, writes to PostgreSQL, then crashes before committing the offset. What happens?",
     options: [
-      { label: "The record is delivered again; the database write must be deduped", description: "At-least-once: the committed offset is still before this record.", correct: true },
+      { label: "The record is delivered again", description: "The record is delivered again; the database write must be deduped. At-least-once: the committed offset is still before this record.", correct: true },
       { label: "Nothing: Kafka knows it was processed", description: "Kafka only knows committed offsets." },
       { label: "The record is lost", description: "That happens only if the offset was committed before processing." }
     ]
@@ -314,7 +314,7 @@ Explain each symptom and fix it.
   {
     question: "Producer retries a batch after a lost acknowledgement. With enable.idempotence=true, what does the broker do?",
     options: [
-      { label: "Detects the same producer id and sequence number and drops the duplicate", description: "That is the idempotent producer.", correct: true },
+      { label: "Detects the repeated sequence and drops the batch", description: "Detects the same producer id and sequence number and drops the duplicate. That is the idempotent producer.", correct: true },
       { label: "Writes it again at a new offset", description: "That is what happens without idempotence." },
       { label: "Rejects the whole topic until an admin fixes it", description: "Retries are expected; dedupe handles them." }
     ]
@@ -322,8 +322,8 @@ Explain each symptom and fix it.
   {
     question: "Earlier topic (outbox): why not call kafkaProducer.send() inside the @Transactional transfer method?",
     options: [
-      { label: "Kafka doesn't join the database transaction: the event can go out and the transfer still roll back", description: "Use an outbox row in the same transaction instead.", correct: true },
-      { label: "send() is blocking and too slow", description: "It is asynchronous; the problem is two separate writes." },
+      { label: "The event can go out and the transfer still roll back", description: "Kafka doesn't join the database transaction: the event can go out and the transfer still roll back. Use an outbox row in the same transaction instead.", correct: true },
+      { label: "send() is blocking and makes every transfer far too slow", description: "It is asynchronous; the problem is two separate writes." },
       { label: "Kafka transactions make it safe", description: "A Kafka transaction doesn't include PostgreSQL." }
     ]
   }

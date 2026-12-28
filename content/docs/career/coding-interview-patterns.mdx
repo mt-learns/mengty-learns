@@ -283,7 +283,7 @@ public final class PairFinder {
   {
     question: "A problem asks for the shortest path in an unweighted grid. Why is BFS the right choice?",
     options: [
-      { label: "BFS visits cells in distance order, so the first arrival is shortest", description: "That is the defining property of BFS on unweighted edges.", correct: true },
+      { label: "It visits cells in order of distance", description: "BFS visits cells in distance order, so the first arrival is shortest. That is the defining property of BFS on unweighted edges.", correct: true },
       { label: "BFS uses less memory than DFS in every case", description: "BFS can use more memory because it stores a frontier." },
       { label: "BFS sorts the grid first", description: "BFS does not sort anything." }
     ]
@@ -291,7 +291,7 @@ public final class PairFinder {
   {
     question: "Find two unsorted transaction amounts that add up to a reconciliation difference. Which approach fits best?",
     options: [
-      { label: "One pass with a hash map of amounts seen so far: O(n) time", description: "Looks up each complement in average O(1) and keeps the original ids.", correct: true },
+      { label: "One pass with a hash map of amounts", description: "One pass with a hash map of amounts seen so far: O(n) time. Looks up each complement in average O(1) and keeps the original ids.", correct: true },
       { label: "Two pointers on the unsorted list", description: "Two pointers need sorted input; on unsorted data it misses pairs." },
       { label: "Check every pair with two nested loops", description: "Correct, but O(n squared); say it as the brute force, then improve." }
     ]

@@ -428,7 +428,7 @@ When I use Hexagonal Architecture, I skip creating an inbound port interface if 
   {
     question: "In the Test (InMemory) variant, what acts as the Driving adapter?",
     options: [
-      { label: "The Vitest test runner calling PlaceOrderPort directly", description: "Tests drive the application core through the same inbound port as REST or CLI adapters.", correct: true },
+      { label: "The Vitest test runner", description: "The Vitest test runner calling PlaceOrderPort directly. Tests drive the application core through the same inbound port as REST or CLI adapters.", correct: true },
       { label: "InMemoryOrderRepo", description: "InMemoryOrderRepo is a Driven (secondary) adapter implementing the outbound port." },
       { label: "PostgresOrderRepo", description: "PostgresOrderRepo is a Driven adapter and is swapped out in the InMemory test." }
     ]
@@ -436,8 +436,8 @@ When I use Hexagonal Architecture, I skip creating an inbound port interface if 
   {
     question: "TransferCore calls a TransferNotifier port, and SmsNotifier implements it. Which way does the source-code dependency point?",
     options: [
-      { label: "SmsNotifier depends on the core's TransferNotifier interface", description: "Right. The adapter imports the port; the core never imports the adapter. That is dependency inversion.", correct: true },
-      { label: "TransferCore depends on SmsNotifier", description: "Wrong. That is the layered shape; the core would then need the SMS library to compile." },
+      { label: "SmsNotifier depends on TransferNotifier", description: "Right. The adapter imports the port; the core never imports the adapter. That is dependency inversion.", correct: true },
+      { label: "TransferCore depends directly on SmsNotifier", description: "Wrong. That is the layered shape; the core would then need the SMS library to compile." },
       { label: "Both depend on a shared utils package", description: "Wrong. A shared package hides the problem; the port must belong to the core." }
     ]
   }

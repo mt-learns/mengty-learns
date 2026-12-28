@@ -103,7 +103,7 @@ The rule is the same as the lab's PostgreSQL [exercise 10](/docs/sql/ten-banking
   {
     question: "A column allows NULL. You insert '' in Oracle and query WHERE name = ''. How many rows come back?",
     options: [
-      { label: "None: '' became NULL, and = never matches NULL", description: "Use IS NULL in Oracle.", correct: true },
+      { label: "None", description: "None: '' became NULL, and = never matches NULL. Use IS NULL in Oracle.", correct: true },
       { label: "One", description: "That is PostgreSQL's behaviour ('' IS NULL is false there)." },
       { label: "An error", description: "Oracle accepts the query; it just matches nothing." }
     ]
@@ -119,7 +119,7 @@ The rule is the same as the lab's PostgreSQL [exercise 10](/docs/sql/ten-banking
   {
     question: "A bank's core runs Oracle 19c. Can you use a BOOLEAN column in a new table?",
     options: [
-      { label: "No: the SQL BOOLEAN type arrived in 23ai; use NUMBER(1) or CHAR(1) with a CHECK", description: "Check the target version before using new syntax.", correct: true },
+      { label: "No: that type arrived in version 23ai", description: "No: the SQL BOOLEAN type arrived in 23ai; use NUMBER(1) or CHAR(1) with a CHECK. Check the target version before using new syntax.", correct: true },
       { label: "Yes, Oracle always had BOOLEAN columns", description: "PL/SQL had BOOLEAN; SQL tables did not before 23ai." },
       { label: "Yes, but only with FROM DUAL", description: "DUAL is about SELECT without a table, not column types." }
     ]

@@ -490,8 +490,8 @@ MiniBank uses this on purpose: `TransferUseCase` (no transaction) calls `Transfe
   {
     question: "A private method is marked @Transactional and called from a public method of the same class. Does it run in a transaction?",
     options: [
-      { label: "Only if the public method already started one; its own annotation is ignored", description: "Private methods and self-calls bypass the proxy, so the annotation on the private method never takes effect.", correct: true },
-      { label: "Yes, always", description: "The proxy never sees the call, so it can't start a transaction for it." },
+      { label: "Only if the public method started one", description: "Only if the public method already started one; its own annotation is ignored. Private methods and self-calls bypass the proxy, so the annotation on the private method never takes effect.", correct: true },
+      { label: "Yes, always, because it's annotated", description: "The proxy never sees the call, so it can't start a transaction for it." },
       { label: "Yes, but only with a JDK dynamic proxy", description: "Neither proxy type can intercept a private self-call." }
     ]
   },
@@ -515,7 +515,7 @@ MiniBank uses this on purpose: `TransferUseCase` (no transaction) calls `Transfe
     question: "Which pattern pair best describes how Spring runs several advices around one method?",
     options: [
       { label: "Proxy + Chain of Responsibility", description: "The proxy controls access, and each interceptor calls proceed() to pass to the next.", correct: true },
-      { label: "Singleton + Factory", description: "These create objects; they don't describe the call chain." },
+      { label: "Singleton + Factory Method pattern", description: "These create objects; they don't describe the call chain." },
       { label: "Observer + Mediator", description: "Advice is not a broadcast event; it wraps the call in order." }
     ]
   }

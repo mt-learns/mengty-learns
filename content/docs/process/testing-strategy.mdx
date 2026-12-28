@@ -400,7 +400,7 @@ This site runs Vitest for layout invariants and Playwright with axe and Lighthou
   {
     question: "A team enforces 95% line coverage, and tests start calling methods with no assertions. What did they miss?",
     options: [
-      { label: "Coverage is a signal to find blind spots, not a quality goal", description: "Lines that run without strong assertions give false confidence.", correct: true },
+      { label: "Coverage is a signal, not a quality goal", description: "Coverage is a signal to find blind spots, not a quality goal. Lines that run without strong assertions give false confidence.", correct: true },
       { label: "The gate should be 100%", description: "A higher number only increases gaming." },
       { label: "Unit tests should be replaced with E2E tests", description: "E2E tests are too slow and coarse to replace them." }
     ]
@@ -416,7 +416,7 @@ This site runs Vitest for layout invariants and Playwright with axe and Lighthou
   {
     question: "Which statement about the test pyramid and the testing trophy is correct?",
     options: [
-      { label: "Both keep E2E tests few; they differ on whether unit or integration tests carry most weight", description: "The pyramid favours unit tests, the trophy favours integration tests.", correct: true },
+      { label: "Both keep the number of E2E tests small", description: "Both keep E2E tests few; they differ on whether unit or integration tests carry most weight. The pyramid favours unit tests, the trophy favours integration tests.", correct: true },
       { label: "The trophy says to drop unit tests", description: "The trophy keeps unit tests, just a smaller share." },
       { label: "The pyramid says most tests should be E2E", description: "The pyramid puts E2E at the narrow top." }
     ]

@@ -149,7 +149,7 @@ And in the schema: `CHECK (decided_by <> requested_by)`.
   {
     question: "Sokha holds both LIMIT_MAKER and LIMIT_CHECKER and requests a change. Can she approve it?",
     options: [
-      { label: "No: the service compares requester and approver, and the database refuses too", description: "Roles alone would allow it.", correct: true },
+      { label: "No: the requester can't be the approver", description: "No: the service compares requester and approver, and the database refuses too. Roles alone would allow it.", correct: true },
       { label: "Yes: she has the checker role", description: "The role says what kind of action, not whose request." },
       { label: "Yes, if she logs in again with MFA", description: "Stronger login proves who she is, not that a second person checked." }
     ]
@@ -157,16 +157,16 @@ And in the schema: `CHECK (decided_by <> requested_by)`.
   {
     question: "Why does approve() use SELECT ... FOR UPDATE on the request row?",
     options: [
-      { label: "So two checkers approving at once can't both apply it", description: "The second waits, then sees 'already decided'.", correct: true },
+      { label: "So two checkers can't both apply it", description: "The second waits, then sees 'already decided'.", correct: true },
       { label: "To make approve() faster", description: "A lock adds waiting; it is for correctness." },
-      { label: "Because @PreAuthorize needs it", description: "Method security is unrelated to row locks." }
+      { label: "Because @PreAuthorize needs a locked row", description: "Method security is unrelated to row locks." }
     ]
   },
   {
     question: "A direct SQL insert sets requested_by and decided_by to the same person. What stops it?",
     options: [
-      { label: "The CHECK (decided_by <> requested_by) constraint", description: "The database is the last layer, even for code that skips the service.", correct: true },
-      { label: "@PreAuthorize", description: "It only runs when the Java method is called." },
+      { label: "A CHECK constraint on the table", description: "The database is the last layer, even for code that skips the service.", correct: true },
+      { label: "@PreAuthorize on the approve() method", description: "It only runs when the Java method is called." },
       { label: "Nothing", description: "MiniBank's schema has the constraint, and a test proves it." }
     ]
   }

@@ -165,7 +165,7 @@ A one-off image you build once (a throwaway test) doesn't need careful ordering.
   {
     question: "A RUN step downloads a 300 MB archive; the next RUN deletes it. How big is the image?",
     options: [
-      { label: "About 300 MB bigger than without the download", description: "The first layer keeps the file; the delete only adds a whiteout.", correct: true },
+      { label: "About 300 MB bigger", description: "About 300 MB bigger than without the download. The first layer keeps the file; the delete only adds a whiteout.", correct: true },
       { label: "The same as without the download", description: "Layers are immutable; later steps can't shrink them." },
       { label: "Docker removes it at push time", description: "Push sends layers as they are." }
     ]
@@ -173,8 +173,8 @@ A one-off image you build once (a throwaway test) doesn't need careful ordering.
   {
     question: "Why does .dockerignore matter even if you only COPY specific files?",
     options: [
-      { label: "It keeps .git, target/ and node_modules out of the build context", description: "The context is sent before any step runs; a smaller one is faster and steadier.", correct: true },
-      { label: "It prunes old images after the build", description: "It only filters the build context." },
+      { label: "It keeps .git and target/ out of the context", description: "It keeps .git, target/ and node_modules out of the build context. The context is sent before any step runs; a smaller one is faster and steadier.", correct: true },
+      { label: "It prunes old images after each build ends", description: "It only filters the build context." },
       { label: "It encrypts files in the image", description: ".dockerignore does not encrypt anything." }
     ]
   },

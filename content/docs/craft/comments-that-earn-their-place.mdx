@@ -187,8 +187,8 @@ A stale comment is worse than none. Someone changes the condition, forgets the c
   {
     question: "Which inline comment adds real value?",
     options: [
-      { label: "// Retry 429 and 503 only; other 4xx means a bad request that will fail again.", description: "Explains the reasoning behind the condition.", correct: true },
-      { label: "// Check if status is 429", description: "Repeats the if statement below it." },
+      { label: "// Retry only 429 and 503; others will fail again", description: "// Retry 429 and 503 only; other 4xx means a bad request that will fail again. Explains the reasoning behind the condition.", correct: true },
+      { label: "// Check if the status is 429 or if it is 503", description: "Repeats the if statement below it." },
       { label: "// Increment counter by 1", description: "Narrates basic syntax." }
     ]
   },
@@ -203,8 +203,8 @@ A stale comment is worse than none. Someone changes the condition, forgets the c
   {
     question: "Which Javadoc line is most useful on public BigDecimal fee(BigDecimal amount)?",
     options: [
-      { label: "@param amount transfer amount in the account currency, must be positive", description: "States the unit and the allowed range.", correct: true },
-      { label: "@param amount the amount", description: "Repeats the parameter name." },
+      { label: "@param amount in account currency, positive", description: "States the unit and the allowed range.", correct: true },
+      { label: "@param amount the amount to use for the fee", description: "Repeats the parameter name." },
       { label: "@param amount BigDecimal", description: "Repeats the type the signature already shows." }
     ]
   }

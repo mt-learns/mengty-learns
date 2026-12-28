@@ -185,7 +185,7 @@ In Next.js, `loading.tsx` is a Suspense fallback and `error.tsx` is an error bou
   {
     question: "Why should a skeleton match the final content size?",
     options: [
-      { label: "So the layout doesn't shift when data arrives", description: "Layout shift is measured as CLS and annoys users.", correct: true },
+      { label: "So the layout doesn't shift", description: "So the layout doesn't shift when data arrives. Layout shift is measured as CLS and annoys users.", correct: true },
       { label: "So loading feels slower", description: "It should feel faster, not slower." },
       { label: "Because Tailwind requires it", description: "It's a UX and Web Vitals rule, not a CSS-library rule." }
     ]
@@ -193,8 +193,8 @@ In Next.js, `loading.tsx` is a Suspense fallback and `error.tsx` is an error bou
   {
     question: "The API returns 200 with an empty list. Which state?",
     options: [
-      { label: "Empty: a valid answer with a next step", description: "Zero items is normal.", correct: true },
-      { label: "Error", description: "Nothing failed." },
+      { label: "Empty state", description: "Empty: a valid answer with a next step. Zero items is normal.", correct: true },
+      { label: "Error state", description: "Nothing failed." },
       { label: "Loading forever", description: "The answer has arrived." }
     ]
   },

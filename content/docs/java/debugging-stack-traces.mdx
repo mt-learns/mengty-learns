@@ -183,15 +183,15 @@ jcmd <pid> GC.heap_dump /tmp/h.hprof # open in a heap analyser to find what hold
   {
     question: "Under load, requests fail with 'Connection is not available, request timed out after 30000ms'. What is the most likely cause?",
     options: [
-      { label: "Transactions hold connections too long, for example while calling a slow outside API", description: "Right. The pool runs dry and new requests wait.", correct: true },
-      { label: "The database password is wrong", description: "Wrong. That fails at once with an authentication error." },
+      { label: "Transactions hold connections too long", description: "Right. Transactions hold connections too long, for example while calling a slow outside API. The pool runs dry and new requests wait.", correct: true },
+      { label: "The database password is wrong or expired", description: "Wrong. That fails at once with an authentication error." },
       { label: "The JVM heap is full", description: "Wrong. A full heap shows up as GC pauses or OutOfMemoryError, not a pool timeout." }
     ]
   },
   {
     question: "Spot the bug: catch (SQLException e) { throw new IllegalStateException(e.getMessage()); }",
     options: [
-      { label: "The original exception is not passed as the cause, so its stack trace is lost", description: "Right. Use new IllegalStateException(\"save failed\", e).", correct: true },
+      { label: "The original stack trace is lost", description: "Right. The original exception is not passed as the cause, so its stack trace is lost. Use new IllegalStateException(\"save failed\", e).", correct: true },
       { label: "IllegalStateException can't wrap a checked exception", description: "Wrong. Any exception can be a cause." },
       { label: "Nothing; the message is enough", description: "Wrong. Without the cause, you lose where in the driver the error came from." }
     ]
@@ -199,7 +199,7 @@ jcmd <pid> GC.heap_dump /tmp/h.hprof # open in a heap analyser to find what hold
   {
     question: "A trace has three Caused by: blocks. Where do you start?",
     options: [
-      { label: "The last Caused by:, at the first frame from your own package", description: "Right. The last cause is the deepest, original error.", correct: true },
+      { label: "The last Caused by: block", description: "Right. The last Caused by:, at the first frame from your own package. The last cause is the deepest, original error.", correct: true },
       { label: "The first line at the top", description: "Wrong. The top is usually the outermost wrapper, added by a framework." },
       { label: "The frame with the highest line number", description: "Wrong. Line numbers say nothing about which error came first." }
     ]
@@ -207,8 +207,8 @@ jcmd <pid> GC.heap_dump /tmp/h.hprof # open in a heap analyser to find what hold
   {
     question: "The service hangs with no error and CPU near 0%. Which tool first?",
     options: [
-      { label: "Two or three thread dumps a few seconds apart", description: "Right. They show threads stuck BLOCKED or WAITING, such as a deadlock or a pool wait.", correct: true },
-      { label: "A heap dump", description: "Wrong. A heap dump is for memory growth; it is large and slow to take." },
+      { label: "Two or three thread dumps", description: "Right. Two or three thread dumps a few seconds apart. They show threads stuck BLOCKED or WAITING, such as a deadlock or a pool wait.", correct: true },
+      { label: "A heap dump of the service", description: "Wrong. A heap dump is for memory growth; it is large and slow to take." },
       { label: "Restart the service and watch", description: "Wrong. A restart destroys the evidence; take dumps first." }
     ]
   }

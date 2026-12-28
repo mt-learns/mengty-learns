@@ -183,7 +183,7 @@ Source: [dora.dev, DORA's software delivery metrics](https://dora.dev/guides/dor
   {
     question: "Why does the lifecycle connect Monitor and Retro back to Discover?",
     options: [
-      { label: "Production behaviour and team learnings show what to fix or build next", description: "Delivery is a feedback loop, not a one-shot pipeline.", correct: true },
+      { label: "What you learn shows what to build next", description: "Production behaviour and team learnings show what to fix or build next. Delivery is a feedback loop, not a one-shot pipeline.", correct: true },
       { label: "Every feature must be rewritten after monitoring", description: "Monitoring informs the next idea; it doesn't mean a rewrite." },
       { label: "To skip CI/CD on the next release", description: "Every change still goes through CI/CD." }
     ]
@@ -200,8 +200,8 @@ Source: [dora.dev, DORA's software delivery metrics](https://dora.dev/guides/dor
     question: "Mixed topic: which stage must never be skipped for an interbank transfer feature, but can be skipped for a typo fix?",
     options: [
       { label: "Threat modelling", description: "A new partner connection is a new trust boundary; a typo is not.", correct: true },
-      { label: "CI build", description: "Every change, even a typo, still passes CI." },
-      { label: "Release", description: "A typo fix still has to be released to reach users." }
+      { label: "The CI build", description: "Every change, even a typo, still passes CI." },
+      { label: "The release step", description: "A typo fix still has to be released to reach users." }
     ]
   }
 ]} />

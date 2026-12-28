@@ -169,7 +169,7 @@ Use them when **two or more roles** have different needs, for example a customer
   {
     question: "Why should a lean PRD include a Non-goals section?",
     options: [
-      { label: "It draws a boundary so nobody builds out-of-scope features", description: "Explicit exclusions stop silent scope creep.", correct: true },
+      { label: "It stops people building extra features", description: "It draws a boundary so nobody builds out-of-scope features. Explicit exclusions stop silent scope creep.", correct: true },
       { label: "It replaces acceptance criteria", description: "Non-goals bound scope; acceptance criteria verify behaviour." },
       { label: "The Scrum Guide 2020 requires it", description: "The Scrum Guide does not prescribe PRDs at all." }
     ]
@@ -177,7 +177,7 @@ Use them when **two or more roles** have different needs, for example a customer
   {
     question: "Which story best follows INVEST?",
     options: [
-      { label: "As a customer, I can send USD to a partner bank and see it as pending (with Gherkin criteria)", description: "Small, valuable, testable and a vertical slice.", correct: true },
+      { label: "As a customer, I can send USD to a partner bank", description: "As a customer, I can send USD to a partner bank and see it as pending (with Gherkin criteria). Small, valuable, testable and a vertical slice.", correct: true },
       { label: "Create the database tables for all future payment types", description: "A horizontal layer with no direct value and unclear size." },
       { label: "Rebuild the whole mobile app", description: "Not small, not testable." }
     ]
@@ -185,15 +185,15 @@ Use them when **two or more roles** have different needs, for example a customer
   {
     question: "Which acceptance criterion is testable?",
     options: [
-      { label: "Given key k-1 was used, When the same request is retried, Then only one transfer exists", description: "Every step is a checkable fact.", correct: true },
-      { label: "Transfers must be fast and reliable", description: "No threshold, so nobody can say it passed." },
+      { label: "Given key k-1 is reused, only one transfer exists", description: "Given key k-1 was used, When the same request is retried, Then only one transfer exists. Every step is a checkable fact.", correct: true },
+      { label: "Transfers must always be fast, safe and reliable", description: "No threshold, so nobody can say it passed." },
       { label: "The code must be clean", description: "That is a review opinion, not a behaviour." }
     ]
   },
   {
     question: "Mixed topic: where does 'no FX in phase 1' help later in the lifecycle?",
     options: [
-      { label: "It keeps the release small, so test evidence and change approval are simpler", description: "Smaller scope means less to test, review and approve.", correct: true },
+      { label: "A small release is easier to test and approve", description: "It keeps the release small, so test evidence and change approval are simpler. Smaller scope means less to test, review and approve.", correct: true },
       { label: "It removes the need for a threat model", description: "A new partner connection still needs one." },
       { label: "It lets the team skip code review", description: "Review is required regardless of scope." }
     ]

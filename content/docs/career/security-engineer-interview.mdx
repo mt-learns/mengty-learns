@@ -174,7 +174,7 @@ Pages: [object-level authorization](/docs/spring/object-level-authorization), [s
   {
     question: "A user changes the fromAccount id in a transfer request to someone else's account, and it works. Which STRIDE letter and fix?",
     options: [
-      { label: "Tampering / elevation: check on the server that the account belongs to the caller", description: "This is broken object-level authorization; only a server-side check fixes it.", correct: true },
+      { label: "Tampering: check on the server who owns the account", description: "Tampering / elevation: check on the server that the account belongs to the caller. This is broken object-level authorization; only a server-side check fixes it.", correct: true },
       { label: "Denial of service: add a rate limit", description: "A rate limit slows the attack but still lets it succeed." },
       { label: "Information disclosure: encrypt the request body", description: "The attacker is the sender; encryption doesn't stop them editing their own request." }
     ]

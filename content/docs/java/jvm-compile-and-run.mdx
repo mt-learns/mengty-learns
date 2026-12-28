@@ -229,8 +229,8 @@ Day to day you rarely tune the JVM. Leave GC settings at their defaults until a 
   {
     question: "A service runs out of memory every three days. The heap dump shows millions of entries in one HashMap. What is the likely cause?",
     options: [
-      { label: "An unbounded cache keeps references, so the GC can't free them", description: "Reachable objects are never collected.", correct: true },
-      { label: "The GC is switched off", description: "The JVM always runs a collector." },
+      { label: "A cache that never removes entries", description: "An unbounded cache keeps references, so the GC can't free them. Reachable objects are never collected.", correct: true },
+      { label: "The garbage collector is switched off", description: "The JVM always runs a collector." },
       { label: "A StackOverflowError", description: "That comes from deep recursion, not from heap growth." }
     ]
   },
@@ -253,8 +253,8 @@ Day to day you rarely tune the JVM. Leave GC settings at their defaults until a 
   {
     question: "Spot the cause: OutOfMemoryError: unable to create native thread, while the heap is half empty.",
     options: [
-      { label: "The OS refused another thread: a process limit or native memory", description: "Use a bounded pool or virtual threads instead of a thread per task.", correct: true },
-      { label: "The heap is too small", description: "The heap is half empty. Threads need OS resources, not heap." },
+      { label: "The OS refused another thread", description: "The OS refused another thread: a process limit or native memory. Use a bounded pool or virtual threads instead of a thread per task.", correct: true },
+      { label: "The heap is too small for it", description: "The heap is half empty. Threads need OS resources, not heap." },
       { label: "Metaspace is full", description: "That gives a different message: Metaspace." }
     ]
   }

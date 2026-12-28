@@ -286,7 +286,7 @@ If both accounts live in one database, a saga is pure cost: use one transaction 
   {
     question: "The 2PC coordinator crashes after all participants voted yes. What happens?",
     options: [
-      { label: "Participants stay prepared, holding locks, until the coordinator returns", description: "They promised to commit if told, so they can't decide alone.", correct: true },
+      { label: "They stay prepared and keep their locks", description: "Participants stay prepared, holding locks, until the coordinator returns. They promised to commit if told, so they can't decide alone.", correct: true },
       { label: "Each participant commits after a timeout", description: "That could break atomicity if the coordinator had decided to abort." },
       { label: "Each participant rolls back after a timeout", description: "Same problem: another participant may already have committed." }
     ]
@@ -294,9 +294,9 @@ If both accounts live in one database, a saga is pure cost: use one transaction 
   {
     question: "Step 2 of a saga (credit wallet) times out. What does the orchestrator do?",
     options: [
-      { label: "Keep the hold and check the wallet's status with the same saga id", description: "A timeout is UNKNOWN; compensating could lose the customer's money.", correct: true },
+      { label: "Keep the hold and check the wallet's status", description: "Keep the hold and check the wallet's status with the same saga id. A timeout is UNKNOWN; compensating could lose the customer's money.", correct: true },
       { label: "Release the hold at once", description: "If the wallet did credit, the bank paid out without debiting." },
-      { label: "Send the credit again with a new id", description: "A new id defeats deduplication and can credit twice." }
+      { label: "Send the credit again with a new saga id", description: "A new id defeats deduplication and can credit twice." }
     ]
   },
   {

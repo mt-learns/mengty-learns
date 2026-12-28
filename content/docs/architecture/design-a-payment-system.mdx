@@ -298,24 +298,24 @@ A transfer between two accounts in one database needs no saga, no Kafka and no h
   {
     question: "At 230 transfers per second, what is the main design risk?",
     options: [
-      { label: "Hot accounts and correctness (double payment, half-done transfers)", description: "One PostgreSQL primary can take this rate; one busy row can't.", correct: true },
-      { label: "Total traffic, so shard from day one", description: "Sharding adds cross-shard transfers and isn't needed at this rate." },
+      { label: "Hot accounts and correct transfers", description: "Hot accounts and correctness (double payment, half-done transfers). One PostgreSQL primary can take this rate; one busy row can't.", correct: true },
+      { label: "Total traffic, so shard the database from day one", description: "Sharding adds cross-shard transfers and isn't needed at this rate." },
       { label: "Cache misses on the balance", description: "Balances for money movement are read with a lock, not from a cache." }
     ]
   },
   {
     question: "Why is the internal transfer path kept off Kafka?",
     options: [
-      { label: "Both accounts are in one database, so one ACID transaction gives a final answer at once", description: "Kafka adds eventual consistency where none is needed.", correct: true },
-      { label: "Kafka can't carry money amounts", description: "It carries any bytes; the problem is the extra async step." },
+      { label: "One ACID transaction already gives a final answer", description: "Both accounts are in one database, so one ACID transaction gives a final answer at once. Kafka adds eventual consistency where none is needed.", correct: true },
+      { label: "Kafka can't carry money amounts without losing precision", description: "It carries any bytes; the problem is the extra async step." },
       { label: "Kafka loses messages", description: "With acks=all and replication it is durable; it's just not needed here." }
     ]
   },
   {
     question: "Earlier topic (idempotency): the hub adapter gets the same event twice from Kafka. What stops a double send?",
     options: [
-      { label: "UPDATE ... SET status = 'SENT' WHERE status = 'CREATED' returns 0 rows the second time", description: "A conditional state change makes the consumer idempotent.", correct: true },
-      { label: "Kafka exactly-once", description: "It covers Kafka-to-Kafka only, not the HTTP call to the hub." },
+      { label: "A conditional UPDATE that changes 0 rows the second time", description: "UPDATE ... SET status = 'SENT' WHERE status = 'CREATED' returns 0 rows the second time. A conditional state change makes the consumer idempotent.", correct: true },
+      { label: "Kafka's exactly-once setting on the hub adapter's consumer", description: "It covers Kafka-to-Kafka only, not the HTTP call to the hub." },
       { label: "The idempotency key from the app", description: "That guards the API request, not the event redelivery." }
     ]
   }

@@ -156,7 +156,7 @@ Run `tofu init`, then plan again: it must show "has moved to" and `0 to destroy`
   {
     question: "You extract an existing aws_sqs_queue.orders resource into module.orders_queue. How do you prevent OpenTofu from destroying and recreating the live queue?",
     options: [
-      { label: "Add a moved { from = aws_sqs_queue.orders to = module.orders_queue.aws_sqs_queue.this } block", description: "moved blocks update state addresses cleanly during plan/apply without destroying the resource.", correct: true },
+      { label: "Add a moved block from the old address to the new", description: "Add a moved { from = aws_sqs_queue.orders to = module.orders_queue.aws_sqs_queue.this } block. moved blocks update state addresses cleanly during plan/apply without destroying the resource.", correct: true },
       { label: "Delete terraform.tfstate and re-run tofu apply", description: "Deleting state causes OpenTofu to attempt creating duplicate resources or fail on existing names." },
       { label: "Set lifecycle { prevent_destroy = true } and ignore the error", description: "prevent_destroy only blocks the apply; it does not remap the address in state." }
     ]
@@ -164,7 +164,7 @@ Run `tofu init`, then plan again: it must show "has moved to" and `0 to destroy`
   {
     question: "Why should a reusable child module declare required_providers in versions.tf instead of a provider {} block?",
     options: [
-      { label: "Root modules own credentials and regions; child modules with provider blocks cannot be used with count/for_each", description: "Child modules inherit provider configurations from the root caller.", correct: true },
+      { label: "The root module should configure providers", description: "Root modules own credentials and regions; child modules with provider blocks cannot be used with count/for_each. Child modules inherit provider configurations from the root caller.", correct: true },
       { label: "Child modules are not allowed to use cloud providers", description: "Child modules create cloud resources using the root's provider configuration." },
       { label: "required_providers automatically authenticates to AWS", description: "required_providers only declares version and source constraints." }
     ]

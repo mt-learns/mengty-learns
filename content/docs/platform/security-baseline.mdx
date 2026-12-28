@@ -153,7 +153,7 @@ Egress is blocked, including DNS. Add an egress rule to the `kube-system` CoreDN
   {
     question: "What happens if you apply a default-deny-all NetworkPolicy (covering both Ingress and Egress) to a namespace without adding a DNS rule?",
     options: [
-      { label: "Pods cannot resolve Kubernetes Service names because egress to CoreDNS on port 53 is blocked", description: "Default-deny Egress blocks all outbound traffic, including UDP/TCP port 53 to kube-dns.", correct: true },
+      { label: "Pods can't resolve names, because DNS is blocked", description: "Pods cannot resolve Kubernetes Service names because egress to CoreDNS on port 53 is blocked. Default-deny Egress blocks all outbound traffic, including UDP/TCP port 53 to kube-dns.", correct: true },
       { label: "Kubernetes automatically exempts port 53 from NetworkPolicies", description: "NetworkPolicy has no automatic DNS exemption; you must explicitly allow egress to kube-dns." },
       { label: "Only inbound Ingress traffic is affected", description: "When policyTypes includes Egress, outbound traffic is also denied." }
     ]
@@ -161,7 +161,7 @@ Egress is blocked, including DNS. Add an egress rule to the `kube-system` CoreDN
   {
     question: "Why should sshd_config templates in Ansible include `validate: 'sshd -t -f %s'`?",
     options: [
-      { label: "To syntax-check the rendered config before overwriting /etc/ssh/sshd_config and restarting sshd", description: "Catching syntax errors before reload prevents locking out SSH access.", correct: true },
+      { label: "To check the syntax before replacing the file", description: "To syntax-check the rendered config before overwriting /etc/ssh/sshd_config and restarting sshd. Catching syntax errors before reload prevents locking out SSH access.", correct: true },
       { label: "To automatically generate new SSH host keys", description: "sshd -t only tests configuration syntax and does not generate keys." },
       { label: "To test firewalld port rules", description: "sshd -t validates the SSH daemon configuration file only." }
     ]
@@ -169,7 +169,7 @@ Egress is blocked, including DNS. Add an egress rule to the `kube-system` CoreDN
   {
     question: "A CIS waiver in MiniBank's Ansible repo has expires: \"2026-03-31\". What should happen on 2026-04-01?",
     options: [
-      { label: "The baseline run fails until the waiver is renewed with a reason or the control is fixed", description: "Expiry dates only work if a tool enforces them.", correct: true },
+      { label: "The run fails until the waiver is renewed", description: "The baseline run fails until the waiver is renewed with a reason or the control is fixed. Expiry dates only work if a tool enforces them.", correct: true },
       { label: "Nothing: waivers are documentation", description: "Then waivers become permanent holes." },
       { label: "Ansible re-applies the control silently", description: "It could break the system that needed the waiver; a human must decide." }
     ]

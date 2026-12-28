@@ -105,7 +105,7 @@ More detail: [probes](/docs/kubernetes/probes), [requests and limits](/docs/kube
   {
     question: "Why should you prefer `kubectl exec -it <pod> -- sh` over `/bin/bash` by default?",
     options: [
-      { label: "Many minimal container images (such as Alpine) include sh but not bash", description: "Using sh avoids 'executable file not found' errors on minimal images.", correct: true },
+      { label: "Many small images have sh but not bash", description: "Many minimal container images (such as Alpine) include sh but not bash. Using sh avoids 'executable file not found' errors on minimal images.", correct: true },
       { label: "kubectl blocks /bin/bash for security reasons", description: "kubectl runs whatever binary exists in the container; Alpine images simply lack bash." },
       { label: "sh automatically restarts crashed containers", description: "kubectl exec only runs a command in an already-running container." }
     ]

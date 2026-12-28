@@ -213,7 +213,7 @@ Non-money counters (likes, stock in a demo app) don't need double entry. Anythin
   {
     question: "A transfer of 25.00 was posted to the wrong account. How do you fix it?",
     options: [
-      { label: "Post a reversal of the wrong posting, then post the correct one", description: "History stays complete and balanced.", correct: true },
+      { label: "Post a reversal, then post the correct one", description: "History stays complete and balanced.", correct: true },
       { label: "UPDATE the entry's account_id", description: "History is lost, and the append-only trigger refuses it anyway." },
       { label: "DELETE both entries and insert new ones", description: "Deleting removes evidence that auditors need, and the trigger refuses it." }
     ]
@@ -229,17 +229,17 @@ Non-money counters (likes, stock in a demo app) don't need double entry. Anythin
   {
     question: "A posting has DEBIT 25.00 and CREDIT 24.99. What is the most likely cause?",
     options: [
-      { label: "A rounding or scale bug, such as double arithmetic or a lost cent in a split", description: "Postings must balance exactly; never tolerate a 'small' difference.", correct: true },
-      { label: "Normal: small differences are allowed", description: "There is no tolerance in a ledger. Any difference is a break." },
+      { label: "A rounding bug, such as double arithmetic", description: "A rounding or scale bug, such as double arithmetic or a lost cent in a split. Postings must balance exactly; never tolerate a 'small' difference.", correct: true },
+      { label: "Normal: very small differences are allowed", description: "There is no tolerance in a ledger. Any difference is a break." },
       { label: "The partner charged a fee", description: "A fee is its own entry to a fee account; it doesn't unbalance the posting." }
     ]
   },
   {
     question: "Earlier topic: why must both entries be written in one database transaction?",
     options: [
-      { label: "A crash between them would leave a one-sided posting", description: "All or nothing: see @Transactional.", correct: true },
+      { label: "A crash could leave a one-sided posting", description: "A crash between them would leave a one-sided posting. All or nothing: see @Transactional.", correct: true },
       { label: "For speed only", description: "One transaction is about atomicity, not speed." },
-      { label: "So both rows get the same id", description: "They share posting_id by design, not because of the transaction." }
+      { label: "So that both rows get the same entry id", description: "They share posting_id by design, not because of the transaction." }
     ]
   }
 ]} />

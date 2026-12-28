@@ -152,7 +152,7 @@ Spoken: "I give the definition, then why it exists, then where I used it. I alwa
   {
     question: "Spot the bug: Integer limit = 1000; Integer amount = 1000; if (amount == limit) approve();",
     options: [
-      { label: "== compares Integer objects; 1000 is outside the guaranteed cache, so it may be false", description: "Right. Use amount.equals(limit), or compare int values.", correct: true },
+      { label: "== compares objects here, not values", description: "Right. == compares Integer objects; 1000 is outside the guaranteed cache, so it may be false. Use amount.equals(limit), or compare int values.", correct: true },
       { label: "Nothing; == on Integer compares values", description: "Wrong. Only primitives compare by value with ==." },
       { label: "A compile error", description: "Wrong. It compiles, which is why the bug is easy to miss." }
     ]
@@ -160,7 +160,7 @@ Spoken: "I give the definition, then why it exists, then where I used it. I alwa
   {
     question: "Your answer to 'What is a HashMap?' has a definition, a reason and an example. What is missing?",
     options: [
-      { label: "The trade-off: no order, not thread-safe, keys must be immutable", description: "Right. D-W-E-T ends with the cost and when not to use it.", correct: true },
+      { label: "The trade-off", description: "Right. The trade-off: no order, not thread-safe, keys must be immutable. D-W-E-T ends with the cost and when not to use it.", correct: true },
       { label: "A longer definition", description: "Wrong. One sentence is enough; length is not depth." },
       { label: "A list of every Map class", description: "Wrong. Name one alternative only when it helps the trade-off." }
     ]

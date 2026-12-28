@@ -237,7 +237,7 @@ interface LoanRepository extends JpaRepository<Loan, UUID> {
   {
     question: "A page lists 50 transfers and shows each sender's name. Logs show 51 SELECTs. What is the fix?",
     options: [
-      { label: "Fetch the sender in the list query (join fetch, entity graph or projection)", description: "One query instead of 51.", correct: true },
+      { label: "Fetch the sender in the list query", description: "Fetch the sender in the list query (join fetch, entity graph or projection). One query instead of 51.", correct: true },
       { label: "Make the relation EAGER", description: "After a JPQL list, Hibernate still loads eager relations one by one, and now every query loads senders." },
       { label: "Add a database index on sender_id", description: "Each query gets faster, but there are still 51 round trips." }
     ]
@@ -245,7 +245,7 @@ interface LoanRepository extends JpaRepository<Loan, UUID> {
   {
     question: "Spot the bug: a repository method returns Page<Owner> from the query 'select o from Owner o join fetch o.accounts'. What goes wrong with 100,000 owners?",
     options: [
-      { label: "Hibernate loads every owner and account, then pages in memory", description: "LIMIT can't apply to a collection fetch. Page the ids first.", correct: true },
+      { label: "Hibernate loads everything into memory", description: "Hibernate loads every owner and account, then pages in memory. LIMIT can't apply to a collection fetch. Page the ids first.", correct: true },
       { label: "It throws MultipleBagFetchException", description: "That needs two bag collections in one fetch; here there is one." },
       { label: "Nothing: Spring Data adds LIMIT correctly", description: "The LIMIT would cut accounts of an owner, so Hibernate doesn't apply it in SQL." }
     ]
@@ -253,7 +253,7 @@ interface LoanRepository extends JpaRepository<Loan, UUID> {
   {
     question: "Many screens touch account owners in different ways. You can't tune each query now. What is the best first step?",
     options: [
-      { label: "Set hibernate.default_batch_fetch_size (for example 16) as a safety net", description: "Measured: 6 queries became 2. Then fix the hottest screens with fetch joins.", correct: true },
+      { label: "Set a default batch fetch size", description: "Set hibernate.default_batch_fetch_size (for example 16) as a safety net. Measured: 6 queries became 2. Then fix the hottest screens with fetch joins.", correct: true },
       { label: "Switch every relation to EAGER", description: "It loads relations even when no screen needs them, and still per row after list queries." },
       { label: "Turn open-in-view on", description: "It hides LazyInitializationException but keeps every N+1 query." }
     ]

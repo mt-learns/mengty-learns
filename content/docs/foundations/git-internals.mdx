@@ -258,7 +258,7 @@ Commits are immutable objects. `reset` only moved the branch pointer; the object
   {
     question: "After running git rebase main on a 3-commit feature branch, what happens to the original 3 commits?",
     options: [
-      { label: "Three new commits with new hashes are created on top of main; the old ones remain in reflog until GC", description: "Commits are immutable, so rebase creates new commits and moves the branch ref.", correct: true },
+      { label: "New commits are made; the old ones stay in reflog", description: "Three new commits with new hashes are created on top of main; the old ones remain in reflog until GC. Commits are immutable, so rebase creates new commits and moves the branch ref.", correct: true },
       { label: "The original 3 commits have their parent pointer edited in place", description: "Changing a parent changes the commit's hash; Git never mutates existing objects." },
       { label: "Git creates a single merge commit combining main and feature", description: "That describes git merge, not git rebase." }
     ]

@@ -300,14 +300,14 @@ Give the `RestClient` short connect and read timeouts, and keep the client secre
       question: "What happens if an internal service validates JWT signatures locally with a cached JWKS and the IdP goes down for 3 minutes?",
       options: [
         { label: "All active API requests immediately fail", description: "Cached JWKS lets resource servers continue verifying valid tokens locally." },
-        { label: "Existing valid access tokens keep working until expiry, while new logins and token refreshes fail", description: "Local JWKS validation decouples API request verification from live IdP availability.", correct: true },
+        { label: "Valid tokens still work, but new logins fail", description: "Existing valid access tokens keep working until expiry, while new logins and token refreshes fail. Local JWKS validation decouples API request verification from live IdP availability.", correct: true },
         { label: "Users are automatically logged in as admins", description: "Signatures and claims are still strictly verified against the cached public keys." },
       ],
     },
     {
       question: "Why prefer RFC 8693 Token Exchange over Client Credentials when Service A calls Service B on a user's behalf?",
       options: [
-        { label: "Token Exchange preserves the user's identity (sub) in the audit trail while narrowing audience and scope", description: "Client Credentials loses user attribution, whereas Token Exchange keeps the user identity with minimal permissions.", correct: true },
+        { label: "It keeps the user's identity in the audit trail", description: "Token Exchange preserves the user's identity (sub) in the audit trail while narrowing audience and scope. Client Credentials loses user attribution, whereas Token Exchange keeps the user identity with minimal permissions.", correct: true },
         { label: "Token Exchange eliminates HTTPS", description: "Token Exchange still requires TLS." },
         { label: "Client Credentials cannot be used by backend services", description: "Client Credentials is meant for user-less machine-to-machine batch jobs." },
       ],

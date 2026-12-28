@@ -238,7 +238,7 @@ Small tables (a few thousand rows) are fast with a sequential scan. Every index 
   {
     question: "Without a matching index, the planner chose Index Scan Backward on the primary key for ORDER BY id DESC LIMIT 20. When does that plan become slow?",
     options: [
-      { label: "When the account has few rows, so the scan walks far before finding 20", description: "It stops after 20 matches; rare accounts make it read much of the index.", correct: true },
+      { label: "When the account has only a few rows", description: "When the account has few rows, so the scan walks far before finding 20. It stops after 20 matches; rare accounts make it read much of the index.", correct: true },
       { label: "Never; primary-key scans are always fast", description: "It filters on account_id row by row, so cost depends on how rare the account is." },
       { label: "Only when the table is vacuumed", description: "Vacuum doesn't change this trade-off." }
     ]

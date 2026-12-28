@@ -158,7 +158,7 @@ If you are starting a new repo today, set up just **three gates**:
   {
     question: "Why should a team's Definition of Done (DoD) be backed by automated CI gates wherever possible?",
     options: [
-      { label: "Automated gates catch lint, type, build, and a11y regressions consistently without relying on human memory", description: "Manual checklists are easily skipped under time pressure; CI enforces repeatable checks on every PR.", correct: true },
+      { label: "They catch problems without relying on memory", description: "Automated gates catch lint, type, build, and a11y regressions consistently without relying on human memory. Manual checklists are easily skipped under time pressure; CI enforces repeatable checks on every PR.", correct: true },
       { label: "Automated gates eliminate the need for human code review", description: "CI cannot judge business logic, architecture, or whether a PR solves the right problem." },
       { label: "CI gates replace Definition of Ready", description: "DoR happens before work starts; CI runs after code is written." }
     ]
@@ -174,7 +174,7 @@ If you are starting a new repo today, set up just **three gates**:
   {
     question: "An interviewer asks: 'Where is the Definition of Ready defined in Scrum?' What is the accurate answer?",
     options: [
-      { label: "It is not in the 2020 Scrum Guide; it is an optional team practice", description: "The Scrum Guide defines the DoD as the Increment's commitment, but has no DoR.", correct: true },
+      { label: "It isn't there; it's an optional team practice", description: "The Scrum Guide defines the DoD as the Increment's commitment, but has no DoR.", correct: true },
       { label: "It is the commitment of the Sprint Backlog", description: "The Sprint Backlog's commitment is the Sprint Goal." },
       { label: "It is the commitment of the Product Backlog", description: "The Product Backlog's commitment is the Product Goal." }
     ]
@@ -182,7 +182,7 @@ If you are starting a new repo today, set up just **three gates**:
   {
     question: "A MiniBank story meets all its acceptance criteria, but there is no rollback plan, and the DoD requires one. Is it done?",
     options: [
-      { label: "No: the DoD applies to every Increment, on top of the story's criteria", description: "Acceptance criteria are per story; the DoD is the shared minimum for all work.", correct: true },
+      { label: "No: the DoD applies to every Increment", description: "Acceptance criteria are per story; the DoD is the shared minimum for all work.", correct: true },
       { label: "Yes: acceptance criteria replace the DoD", description: "They add to the DoD; they do not replace it." },
       { label: "Yes, if the CAB approves anyway", description: "A CAB approval does not change the team's DoD; the CAB expects it to be met." }
     ]

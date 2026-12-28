@@ -315,7 +315,7 @@ The page is a Thymeleaf template using `th:utext="${device}"`.
   {
     question: "Spot the bug: a Spring controller returns \"<input value=\" + HtmlUtils.htmlEscape(name) + \">\" (no quotes around the value). Is it safe?",
     options: [
-      { label: "No: an unquoted attribute is a different context; a space can start a new attribute", description: "Quote attributes and encode for the attribute context, or use a template engine.", correct: true },
+      { label: "No: a space can start a new attribute", description: "Quote attributes and encode for the attribute context, or use a template engine.", correct: true },
       { label: "Yes: htmlEscape handles every context", description: "It encodes < > & and quotes, but a space in an unquoted attribute still breaks out." },
       { label: "Yes, if the page has an HSTS header", description: "HSTS forces HTTPS; it does nothing against XSS." }
     ]
@@ -331,7 +331,7 @@ The page is a Thymeleaf template using `th:utext="${device}"`.
   {
     question: "What does 'strict-dynamic' do in a nonce-based Content Security Policy?",
     options: [
-      { label: "Allows scripts loaded by an already-trusted nonced script to execute without listing every CDN host", description: "It propagates trust from a nonced bootstrap script to its dynamic imports while blocking injected scripts.", correct: true },
+      { label: "Lets a trusted script load other scripts", description: "Allows scripts loaded by an already-trusted nonced script to execute without listing every CDN host. It propagates trust from a nonced bootstrap script to its dynamic imports while blocking injected scripts.", correct: true },
       { label: "Allows all inline <script> tags on the page to run", description: "That is 'unsafe-inline', which 'strict-dynamic' avoids." },
       { label: "Encrypts cookies sent over HTTP", description: "CSP controls script/resource loading, not cookie transport encryption." }
     ]

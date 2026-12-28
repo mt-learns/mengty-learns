@@ -386,7 +386,7 @@ A tester registers `http://169.254.169.254/latest/meta-data/` and later `https:/
   {
     question: "A bank's mobile API authenticates only with a bearer token in the Authorization header, and sets no cookies. Must it use CSRF tokens?",
     options: [
-      { label: "Usually no: browsers don't attach that header to cross-site requests", description: "CSRF needs a credential the browser sends by itself, like a cookie.", correct: true },
+      { label: "Usually no: browsers don't send it alone", description: "Usually no: browsers don't attach that header to cross-site requests. CSRF needs a credential the browser sends by itself, like a cookie.", correct: true },
       { label: "Yes: every POST needs a CSRF token", description: "The token protects cookie sessions; with no cookie there is nothing to forge." },
       { label: "Yes, but only for GET requests", description: "GET should never change state; the question is about how the request is authenticated." }
     ]
@@ -394,7 +394,7 @@ A tester registers `http://169.254.169.254/latest/meta-data/` and later `https:/
   {
     question: "Why is CORS not a sufficient defense against CSRF?",
     options: [
-      { label: "HTML <form> POSTs and simple requests are sent by the browser without a CORS preflight", description: "CORS blocks reading the response cross-origin, not sending the state-changing request.", correct: true },
+      { label: "Simple form POSTs are sent without a preflight", description: "HTML <form> POSTs and simple requests are sent by the browser without a CORS preflight. CORS blocks reading the response cross-origin, not sending the state-changing request.", correct: true },
       { label: "CORS only works over HTTP, not HTTPS", description: "CORS works over both HTTP and HTTPS." },
       { label: "CORS disables HttpOnly cookies", description: "CORS does not disable HttpOnly." }
     ]
@@ -402,9 +402,9 @@ A tester registers `http://169.254.169.254/latest/meta-data/` and later `https:/
   {
     question: "An SSRF validator checks that a hostname is not '169.254.169.254', then calls fetch(url) with redirects enabled. How can an attacker bypass this?",
     options: [
-      { label: "Return a 302 redirect to http://169.254.169.254/ or use DNS resolving to 169.254.169.254", description: "Validating only the initial hostname string fails against redirects, alternative IP notations, and DNS resolution.", correct: true },
+      { label: "Redirect or resolve a name to that address", description: "Return a 302 redirect to http://169.254.169.254/ or use DNS resolving to 169.254.169.254. Validating only the initial hostname string fails against redirects, alternative IP notations, and DNS resolution.", correct: true },
       { label: "Send a SameSite=Lax cookie", description: "SameSite cookies apply to browser requests, not server-side fetches." },
-      { label: "Use Content-Disposition: attachment", description: "Content-Disposition controls browser download behavior, not SSRF." }
+      { label: "Send a Content-Disposition: attachment header", description: "Content-Disposition controls browser download behavior, not SSRF." }
     ]
   }
 ]} />

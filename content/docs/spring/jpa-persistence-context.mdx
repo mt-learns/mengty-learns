@@ -313,7 +313,7 @@ Read-only screens that don't decide anything based on the value can read without
   {
     question: "Spot the bug: in one transaction, the code calls em.merge(p) and ignores the result, then calls p.rename(...). Why is the new name never saved?",
     options: [
-      { label: "merge returned a different managed instance; p stays detached, so its changes are not tracked", description: "Use the instance that merge returns.", correct: true },
+      { label: "p is still detached; use what merge returned", description: "merge returned a different managed instance; p stays detached, so its changes are not tracked. Use the instance that merge returns.", correct: true },
       { label: "rename needs save() afterwards", description: "A managed instance would be saved by dirty checking; the problem is that p is not managed." },
       { label: "merge always rolls back the transaction", description: "merge does not affect the transaction outcome." }
     ]

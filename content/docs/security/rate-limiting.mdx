@@ -262,7 +262,7 @@ Inject the `Clock` so tests can move time forward instead of sleeping.
   {
     question: "Why should an application never trust X-Forwarded-For directly without configuring trusted proxy hops?",
     options: [
-      { label: "An attacker can send a fake X-Forwarded-For IP on every request to bypass IP-based rate limits", description: "Only the IP appended by your trusted edge/reverse proxy is authentic.", correct: true },
+      { label: "An attacker can send a fake IP each time", description: "An attacker can send a fake X-Forwarded-For IP on every request to bypass IP-based rate limits. Only the IP appended by your trusted edge/reverse proxy is authentic.", correct: true },
       { label: "X-Forwarded-For is only supported in HTTP/1.0", description: "It is widely used across HTTP versions, just spoofable if untrusted." },
       { label: "X-Forwarded-For encrypts the client IP", description: "It is a plain-text HTTP header." }
     ]
@@ -278,8 +278,8 @@ Inject the `Clock` so tests can move time forward instead of sleeping.
   {
     question: "Earlier topic: a customer fails login 10 times. Per NIST SP 800-63B-4 and good practice, what should happen?",
     options: [
-      { label: "Slow further tries (rate limit, growing delay) and alert; don't lock the account forever", description: "NIST caps consecutive failures at 100; below that, delays beat hard lockouts.", correct: true },
-      { label: "Delete the account", description: "That punishes the real customer for an attacker's actions." },
+      { label: "Slow down further tries and alert", description: "Slow further tries (rate limit, growing delay) and alert; don't lock the account forever. NIST caps consecutive failures at 100; below that, delays beat hard lockouts.", correct: true },
+      { label: "Delete the account after a warning", description: "That punishes the real customer for an attacker's actions." },
       { label: "Nothing, because passwords are hashed with Argon2id", description: "Hashing protects stored passwords, not online guessing." }
     ]
   }

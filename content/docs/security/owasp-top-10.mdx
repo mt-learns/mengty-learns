@@ -167,15 +167,15 @@ In a real Spring app you rarely write this by hand: let the exception reach the 
   {
     question: "A catch block returns isAuthorized = true during a database hiccup. Which categories does this break?",
     options: [
-      { label: "A01 Broken Access Control and A10 Mishandling of Exceptional Conditions", description: "Failing open is both an access bypass and an error-handling flaw.", correct: true },
+      { label: "A01 Access Control and A10 Exceptional Conditions", description: "Failing open is both an access bypass and an error-handling flaw.", correct: true },
       { label: "A04 Cryptographic Failures", description: "No cryptography is involved." },
-      { label: "A03 Software Supply Chain Failures", description: "Supply chain is about dependencies, builds and distribution." }
+      { label: "A03 Software Supply Chain Failures and A04 Crypto", description: "Supply chain is about dependencies, builds and distribution." }
     ]
   },
   {
     question: "Your manager asks: 'Are we OWASP Top 10 compliant?' What is the best reply?",
     options: [
-      { label: "The Top 10 is an awareness list; we verify against ASVS 5.0.0 at a chosen level", description: "ASVS has testable requirements; the Top 10 does not.", correct: true },
+      { label: "It's an awareness list; we verify with ASVS", description: "The Top 10 is an awareness list; we verify against ASVS 5.0.0 at a chosen level. ASVS has testable requirements; the Top 10 does not.", correct: true },
       { label: "Yes, because we have no SQL injection", description: "Injection is one of ten categories, and the list is not a test standard." },
       { label: "Yes, because we use Spring Security", description: "A framework helps, but it can't check ownership or design for you." }
     ]

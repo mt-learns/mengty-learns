@@ -267,7 +267,7 @@ export class PlaceOrder {
   {
     question: "In a Modular Monolith, the Billing module needs a customer's shipping country from the Orders module. What is the right way to get it?",
     options: [
-      { label: "Call OrdersApi.getOrderSummary(orderId) or read a cached projection updated by OrderPlaced events", description: "Modules only communicate via public APIs or events, never by querying another module's private tables.", correct: true },
+      { label: "Call OrdersApi, or read a projection built from its events", description: "Call OrdersApi.getOrderSummary(orderId) or read a cached projection updated by OrderPlaced events. Modules only communicate via public APIs or events, never by querying another module's private tables.", correct: true },
       { label: "Run a SQL JOIN directly against the orders table from Billing", description: "Cross-module SQL joins couple database schemas and break module encapsulation." },
       { label: "Import OrdersRepository directly from src/modules/orders/internal/", description: "Importing internal repositories bypasses the module's public boundary." }
     ]
@@ -275,7 +275,7 @@ export class PlaceOrder {
   {
     question: "How can a TypeScript team enforce module boundaries automatically in CI?",
     options: [
-      { label: "Lint rules (no-restricted-imports / eslint-plugin-boundaries) blocking imports outside each module's index.ts", description: "Automated lint/compiler checks prevent accidental boundary erosion under deadline pressure.", correct: true },
+      { label: "Lint rules that block imports of a module's internals", description: "Lint rules (no-restricted-imports / eslint-plugin-boundaries) blocking imports outside each module's index.ts. Automated lint/compiler checks prevent accidental boundary erosion under deadline pressure.", correct: true },
       { label: "Relying on code review memory alone", description: "Manual review misses deep imports over time." },
       { label: "Splitting every module into its own Kubernetes cluster", description: "That turns the modular monolith into distributed microservices." }
     ]
@@ -283,7 +283,7 @@ export class PlaceOrder {
   {
     question: "Which Java tool checks module boundaries in a Spring Boot app as part of the test suite?",
     options: [
-      { label: "Spring Modulith's ApplicationModules.verify(), or an ArchUnit rule", description: "Right. Both run as tests and fail the build when one module reaches into another's internals.", correct: true },
+      { label: "Spring Modulith or an ArchUnit rule", description: "Right. Both run as tests and fail the build when one module reaches into another's internals.", correct: true },
       { label: "@Transactional on every module API", description: "Wrong. Transactions control commit and rollback; they do not check imports." },
       { label: "A separate Git repository per module", description: "Wrong. That is a deployment and ownership choice, not a boundary check inside one app." }
     ]

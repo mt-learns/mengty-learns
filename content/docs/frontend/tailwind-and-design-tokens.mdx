@@ -227,7 +227,7 @@ PASS dark: text on primary: 8.16:1
   {
     question: "A colour must change when .dark is active. Which mapping works without new classes?",
     options: [
-      { label: "@theme inline { --color-primary: var(--primary) } plus a .dark override of --primary", description: "The utility reads the variable at runtime.", correct: true },
+      { label: "@theme inline that reads a --primary variable", description: "@theme inline { --color-primary: var(--primary) } plus a .dark override of --primary. The utility reads the variable at runtime.", correct: true },
       { label: "@theme { --color-primary: #1e7a5f } only", description: "A fixed value; .dark can't swap it through the utility." },
       { label: "dark:bg-[#63c6a4] in each component", description: "Works but spreads theme decisions across files." }
     ]
@@ -235,8 +235,8 @@ PASS dark: text on primary: 8.16:1
   {
     question: "Interleaving: muted text measures 3.8:1 on its background at 16 px. What is the right step?",
     options: [
-      { label: "Change the token until it reaches 4.5:1, then re-run the check", description: "Normal-size text needs 4.5:1 at AA (1.4.3).", correct: true },
-      { label: "Ship it; 3:1 is enough", description: "3:1 is for large text and UI parts." },
+      { label: "Change the token until it reaches 4.5:1", description: "Change the token until it reaches 4.5:1, then re-run the check. Normal-size text needs 4.5:1 at AA (1.4.3).", correct: true },
+      { label: "Ship it; 3:1 is enough at this text size", description: "3:1 is for large text and UI parts." },
       { label: "Make the text bold only", description: "Bold 16 px is not large text; large starts at 14 pt bold or 18 pt." }
     ]
   }

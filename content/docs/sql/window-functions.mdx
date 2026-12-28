@@ -217,7 +217,7 @@ ORDER BY account_id, id;
   {
     question: "Spot the bug: SUM(signed_amount) OVER (ORDER BY id) AS running_balance over the whole ledger_entry table.",
     options: [
-      { label: "No PARTITION BY account_id, so the total runs across all accounts", description: "Each account needs its own running sum.", correct: true },
+      { label: "The total runs across all accounts", description: "Each account needs its own running sum.", correct: true },
       { label: "ORDER BY id is not allowed in a window", description: "It is allowed and is a good unique order." },
       { label: "SUM can't be a window function", description: "Any aggregate can be used with OVER." }
     ]

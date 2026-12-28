@@ -300,8 +300,8 @@ Value objects such as `Money` and entities such as `Account` are not beans. Crea
   {
     question: "Spot the bug: OrderService has '@Autowired private FeeService fees;' and a unit test calls new OrderService().charge(). What happens?",
     options: [
-      { label: "NullPointerException: no container ran, so the field was never set", description: "Constructor injection would make the dependency required and visible in the test.", correct: true },
-      { label: "Spring injects FeeService anyway", description: "Injection happens only when the container creates the bean, not with new." },
+      { label: "NullPointerException: it was never set", description: "NullPointerException: no container ran, so the field was never set. Constructor injection would make the dependency required and visible in the test.", correct: true },
+      { label: "Spring injects the FeeService anyway", description: "Injection happens only when the container creates the bean, not with new." },
       { label: "The compiler refuses the test", description: "It compiles fine; the problem appears only at runtime." }
     ]
   },

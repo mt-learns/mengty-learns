@@ -199,7 +199,7 @@ In GitHub Actions, fail the build on fixable `HIGH` or `CRITICAL` vulnerabilitie
   {
     question: "Why does Kubernetes reject a container with USER appuser when runAsNonRoot: true is set?",
     options: [
-      { label: "kubelet requires a numeric UID to verify the user is non-zero without reading /etc/passwd", description: "Setting USER 1001:1001 in the Dockerfile or runAsUser: 1001 in Pod securityContext satisfies runAsNonRoot.", correct: true },
+      { label: "kubelet can only verify a numeric user ID", description: "kubelet requires a numeric UID to verify the user is non-zero without reading /etc/passwd. Setting USER 1001:1001 in the Dockerfile or runAsUser: 1001 in Pod securityContext satisfies runAsNonRoot.", correct: true },
       { label: "Kubernetes does not support the Dockerfile USER instruction", description: "Kubernetes honours numeric USER directives from the image config." },
       { label: "appuser is a reserved root alias in Alpine Linux", description: "Only UID 0 is root; the issue is that a name cannot be verified as non-zero statically." }
     ]
@@ -207,7 +207,7 @@ In GitHub Actions, fail the build on fixable `HIGH` or `CRITICAL` vulnerabilitie
   {
     question: "Why add --ignore-unfixed when gating a CI pipeline with trivy image --exit-code 1?",
     options: [
-      { label: "To avoid failing builds on CVEs that have no upstream patch available yet", description: "Unfixed CVEs cannot be resolved by rebuilding; tracking them in SARIF while gating on fixable HIGH/CRITICAL CVEs keeps deploys moving.", correct: true },
+      { label: "To ignore CVEs that have no patch yet", description: "To avoid failing builds on CVEs that have no upstream patch available yet. Unfixed CVEs cannot be resolved by rebuilding; tracking them in SARIF while gating on fixable HIGH/CRITICAL CVEs keeps deploys moving.", correct: true },
       { label: "To skip scanning node_modules dependencies", description: "--ignore-unfixed applies to all scanners based on fix availability, not just OS packages." },
       { label: "To disable Trivy's secret scanner", description: "Use --scanners vuln to disable secret scanning; --ignore-unfixed filters vulnerabilities without a fixed version." }
     ]

@@ -127,7 +127,7 @@ Argo CD, because app teams need a UI and SSO.
   {
     question: "How do Argo CD and Flux handle Helm charts?",
     options: [
-      { label: "Argo CD renders the chart and applies manifests; Flux runs real Helm releases", description: "This matters for hooks, rollback and release Secrets.", correct: true },
+      { label: "Only Flux runs real Helm releases", description: "Argo CD renders the chart and applies manifests; Flux runs real Helm releases. This matters for hooks, rollback and release Secrets.", correct: true },
       { label: "Neither supports Helm without converting to Kustomize", description: "Both support Helm directly." },
       { label: "Only Argo CD supports Helm", description: "Flux has a dedicated helm-controller." }
     ]

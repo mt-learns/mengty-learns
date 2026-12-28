@@ -118,7 +118,7 @@ groups:
   {
     question: "You want to compute the p95 latency across 10 replicas of an API service. Which metric type and PromQL pattern works?",
     options: [
-      { label: "A Histogram metric queried with histogram_quantile(0.95, sum by (le) (rate(duration_seconds_bucket[5m])))", description: "Histogram buckets are cumulative counters that can be summed across pods before computing the quantile.", correct: true },
+      { label: "A Histogram, with histogram_quantile over summed buckets", description: "A Histogram metric queried with histogram_quantile(0.95, sum by (le) (rate(duration_seconds_bucket[5m]))). Histogram buckets are cumulative counters that can be summed across pods before computing the quantile.", correct: true },
       { label: "A Summary metric averaged with avg(duration_seconds{quantile=\"0.95\"})", description: "Averaging client-side quantiles across replicas is mathematically invalid." },
       { label: "A Counter metric divided by request count", description: "Dividing sum by count gives the mean, not the p95." }
     ]
@@ -127,15 +127,15 @@ groups:
     question: "Which relabeling stage drops an unwanted high-cardinality metric name after Prometheus scrapes a target?",
     options: [
       { label: "metric_relabel_configs", description: "metric_relabel_configs runs after the scrape and before ingestion into the TSDB.", correct: true },
-      { label: "relabel_configs", description: "relabel_configs runs before scraping on target discovery metadata, not scraped metric names." },
+      { label: "relabel_configs on the job", description: "relabel_configs runs before scraping on target discovery metadata, not scraped metric names." },
       { label: "remote_write", description: "remote_write forwards samples to long-term storage after ingestion." }
     ]
   },
   {
     question: "A developer adds an account_number label to the transfer counter to debug one customer. What is the risk?",
     options: [
-      { label: "One new time series per account: memory grows until Prometheus is OOM-killed, and account numbers leak into a tool with broad read access", description: "Unbounded labels are the classic cardinality failure; per-customer detail belongs in logs or traces.", correct: true },
-      { label: "None: labels are free", description: "Every unique label set is a separate series held in memory." },
+      { label: "One new time series for each account", description: "One new time series per account: memory grows until Prometheus is OOM-killed, and account numbers leak into a tool with broad read access. Unbounded labels are the classic cardinality failure; per-customer detail belongs in logs or traces.", correct: true },
+      { label: "None: labels are free in Prometheus", description: "Every unique label set is a separate series held in memory." },
       { label: "PromQL cannot filter by that label", description: "It can; the problem is cost and data exposure, not query syntax." }
     ]
   }

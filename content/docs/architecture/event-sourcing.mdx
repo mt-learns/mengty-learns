@@ -198,7 +198,7 @@ Most systems I have seen are better served by a normal database plus an audit ta
   {
     question: "In event sourcing, what is the purpose of a snapshot?",
     options: [
-      { label: "To save an aggregate's state at version N so loads don't replay every event from version 1", description: "Right. Snapshots are a performance optimization; the event store stays the source of truth.", correct: true },
+      { label: "To load an aggregate without replaying every event", description: "Right. To save an aggregate's state at version N so loads don't replay every event from version 1. Snapshots are a performance optimization; the event store stays the source of truth.", correct: true },
       { label: "To replace the event store and delete old events", description: "Wrong. Snapshots speed up reads; the event stream stays intact." },
       { label: "To serve SQL JOIN queries for the UI", description: "Wrong. UI queries are served by read projections, not aggregate snapshots." }
     ]
@@ -214,7 +214,7 @@ Most systems I have seen are better served by a normal database plus an audit ta
   {
     question: "Two requests withdraw from the same event-sourced account at the same time, both based on version 3. What should happen?",
     options: [
-      { label: "The store accepts only one append at version 4; the other fails and retries on fresh state", description: "Right. Optimistic concurrency on (stream, version) stops lost updates and overdrafts.", correct: true },
+      { label: "One append wins; the other fails and retries", description: "Right. The store accepts only one append at version 4; the other fails and retries on fresh state. Optimistic concurrency on (stream, version) stops lost updates and overdrafts.", correct: true },
       { label: "Both append, and a nightly job fixes the balance", description: "Wrong. The account could go overdrawn, and a later fix does not undo money already paid out." },
       { label: "The second event overwrites the first", description: "Wrong. Events are never overwritten in an append-only store." }
     ]

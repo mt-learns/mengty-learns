@@ -177,7 +177,7 @@ Result: `P-1 MATCH`, `P-2 MATCH: mark SUCCEEDED`, `P-3 WAIT`, `P-4 BREAK: amount
   {
     question: "The nightly job finds a stored balance 0.50 higher than the ledger. What should it do?",
     options: [
-      { label: "Raise an alert with the account and both numbers", description: "Someone finds the cause and corrects it with a reviewed posting.", correct: true },
+      { label: "Raise an alert with both numbers", description: "Someone finds the cause and corrects it with a reviewed posting.", correct: true },
       { label: "Set the balance to the ledger value", description: "The cause stays hidden, and money changed without review." },
       { label: "Ignore it: 0.50 is within tolerance", description: "There is no tolerance for money; a difference is a bug." }
     ]
@@ -185,17 +185,17 @@ Result: `P-1 MATCH`, `P-2 MATCH: mark SUCCEEDED`, `P-3 WAIT`, `P-4 BREAK: amount
   {
     question: "A payment sent at 23:59 is UNKNOWN and missing from today's partner report. What now?",
     options: [
-      { label: "Wait for the next report and check status; refund only after a confirmed failure", description: "It may sit in tomorrow's report.", correct: true },
-      { label: "Mark it FAILED and refund", description: "If it appears tomorrow, the bank pays twice." },
+      { label: "Wait for the next report and check its status", description: "Wait for the next report and check status; refund only after a confirmed failure. It may sit in tomorrow's report.", correct: true },
+      { label: "Mark it FAILED and refund the customer today", description: "If it appears tomorrow, the bank pays twice." },
       { label: "Resend it", description: "If the first one succeeded, the recipient is paid twice." }
     ]
   },
   {
     question: "Spot the bug: the matching query uses payment INNER JOIN partner_report. Which break can it never find?",
     options: [
-      { label: "A payment the partner settled that we have no record of", description: "Only a FULL (or RIGHT) join keeps rows that exist on the partner side only.", correct: true },
+      { label: "A payment that only the partner has", description: "A payment the partner settled that we have no record of. Only a FULL (or RIGHT) join keeps rows that exist on the partner side only.", correct: true },
       { label: "An amount mismatch", description: "Both rows exist, so the inner join finds it." },
-      { label: "An UNKNOWN payment that succeeded", description: "Both rows exist, so the inner join finds it." }
+      { label: "An UNKNOWN payment that really succeeded", description: "Both rows exist, so the inner join finds it." }
     ]
   }
 ]} />

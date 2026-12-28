@@ -217,8 +217,8 @@ public double balance(@PathVariable String accountNo) {
   {
     question: "Which review comment is most useful?",
     options: [
-      { label: "'This query runs inside a loop (N+1). Loading all ids with one IN query avoids the extra round trips.'", description: "About the code, states the impact, offers a fix.", correct: true },
-      { label: "'You always write slow queries.'", description: "About the person, not the code." },
+      { label: "'This query runs in a loop. One IN query would do.'", description: "'This query runs inside a loop (N+1). Loading all ids with one IN query avoids the extra round trips.' About the code, states the impact, offers a fix.", correct: true },
+      { label: "'You always write slow queries. Please stop that.'", description: "About the person, not the code." },
       { label: "'Bad code.'", description: "Nothing the author can act on." }
     ]
   },
@@ -233,7 +233,7 @@ public double balance(@PathVariable String accountNo) {
   {
     question: "The PR's service method throws a checked exception after a debit, with plain @Transactional. What do you flag? (error handling)",
     options: [
-      { label: "The debit commits, because checked exceptions don't roll back by default", description: "Ask for an unchecked exception or rollbackFor.", correct: true },
+      { label: "The debit commits despite the exception", description: "The debit commits, because checked exceptions don't roll back by default. Ask for an unchecked exception or rollbackFor.", correct: true },
       { label: "Nothing; @Transactional rolls back on any exception", description: "Only unchecked exceptions and Error roll back by default." },
       { label: "Only the exception name", description: "Naming is a nit next to a money bug." }
     ]

@@ -254,7 +254,7 @@ Operations say "some days the totals don't match, and the logs say nothing". Lis
   {
     question: "Why pass the original exception when you throw a new one in a catch block?",
     options: [
-      { label: "The stack trace keeps the root error under 'Caused by'", description: "You add context without losing the real reason.", correct: true },
+      { label: "The stack trace keeps the root error", description: "You add context without losing the real reason.", correct: true },
       { label: "Java retries the original call", description: "A cause is only data; nothing is retried." },
       { label: "It hides the error from production logs", description: "It adds information; it hides nothing." }
     ]
@@ -278,7 +278,7 @@ Operations say "some days the totals don't match, and the logs say nothing". Lis
   {
     question: "You catch InterruptedException in a worker thread. What else must you do?",
     options: [
-      { label: "Call Thread.currentThread().interrupt() before stopping or rethrowing", description: "Catching clears the flag; restoring it lets shutdown work.", correct: true },
+      { label: "Set the thread's interrupt flag again", description: "Call Thread.currentThread().interrupt() before stopping or rethrowing. Catching clears the flag; restoring it lets shutdown work.", correct: true },
       { label: "Nothing; it is just a checked exception", description: "Swallowing it can stop the app from shutting down cleanly." },
       { label: "Call System.exit(1)", description: "Killing the JVM is never the job of a business method." }
     ]

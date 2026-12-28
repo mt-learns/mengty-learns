@@ -240,7 +240,7 @@ Source: [dora.dev](https://dora.dev/guides/dora-metrics/). Older material lists 
   {
     question: "Why does ci.yml pass --frozen-lockfile to pnpm install?",
     options: [
-      { label: "To fail if pnpm-lock.yaml doesn't match package.json, so installs are repeatable", description: "CI must never silently change the lockfile.", correct: true },
+      { label: "To fail if the lockfile is out of date", description: "To fail if pnpm-lock.yaml doesn't match package.json, so installs are repeatable. CI must never silently change the lockfile.", correct: true },
       { label: "To skip downloading packages", description: "Packages are still installed from cache or registry." },
       { label: "To upload node_modules as an artifact", description: "It only controls lockfile checking." }
     ]
@@ -248,7 +248,7 @@ Source: [dora.dev](https://dora.dev/guides/dora-metrics/). Older material lists 
   {
     question: "When do you use an artifact instead of a cache?",
     options: [
-      { label: "To pass this run's build output (image digest, test report) to a later job", description: "Artifacts belong to one run; caches speed up future runs.", correct: true },
+      { label: "To pass this run's output to a later job", description: "To pass this run's build output (image digest, test report) to a later job. Artifacts belong to one run; caches speed up future runs.", correct: true },
       { label: "To keep the Maven repository between unrelated PRs", description: "That is a cache." },
       { label: "To store production API keys", description: "Secrets go in encrypted secrets or OIDC, never artifacts." }
     ]
@@ -264,8 +264,8 @@ Source: [dora.dev](https://dora.dev/guides/dora-metrics/). Older material lists 
   {
     question: "Earlier topic: why copy pom.xml before src in the Dockerfile that this pipeline builds?",
     options: [
-      { label: "So code-only commits reuse the cached dependency layer", description: "Faster builds in CI and locally.", correct: true },
-      { label: "Maven requires it", description: "Maven doesn't care about Docker layer order." },
+      { label: "So code-only commits reuse the cached layer", description: "Faster builds in CI and locally.", correct: true },
+      { label: "Maven requires the pom.xml to be copied first", description: "Maven doesn't care about Docker layer order." },
       { label: "It makes the image non-root", description: "Copy order has nothing to do with the user." }
     ]
   }

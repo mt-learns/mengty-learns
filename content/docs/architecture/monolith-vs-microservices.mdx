@@ -138,7 +138,7 @@ I default to a modular monolith on every new system. When one module hits a real
   {
     question: "A 5-person startup splits their new SaaS into 8 microservices so the code stays clean. What is the most likely outcome?",
     options: [
-      { label: "High operational overhead and slow cross-service refactoring while domain boundaries are still shifting", description: "Small teams pay the full distributed-systems cost without needing multi-team deployment independence.", correct: true },
+      { label: "High operational cost and slow refactoring", description: "High operational overhead and slow cross-service refactoring while domain boundaries are still shifting. Small teams pay the full distributed-systems cost without needing multi-team deployment independence.", correct: true },
       { label: "Zero network latency because services run in Kubernetes", description: "Network serialization and hops still add latency and partial-failure modes." },
       { label: "Guaranteed ACID transactions across all 8 services", description: "ACID transactions do not span separate service databases." }
     ]
@@ -146,7 +146,7 @@ I default to a modular monolith on every new system. When one module hits a real
   {
     question: "What is a 'distributed monolith'?",
     options: [
-      { label: "Separately deployed services so tightly coupled that they must deploy together and call each other in synchronous chains", description: "It combines the coupling of a bad monolith with the operational cost of microservices.", correct: true },
+      { label: "Separately deployed services that must be released together", description: "Separately deployed services so tightly coupled that they must deploy together and call each other in synchronous chains. It combines the coupling of a bad monolith with the operational cost of microservices.", correct: true },
       { label: "A single Spring Boot app deployed to several servers", description: "Running copies of one app behind a load balancer is still a monolith, scaled horizontally." },
       { label: "A modular monolith with ArchUnit boundary rules", description: "A modular monolith is a single deployment with enforced internal boundaries." }
     ]
@@ -154,7 +154,7 @@ I default to a modular monolith on every new system. When one module hits a real
   {
     question: "Across two microservices, the debit succeeds but the credit times out. What is the standard fix?",
     options: [
-      { label: "A saga: retry the credit with an idempotency key, and run a compensating credit back if it finally fails", description: "Right. Each step is a local transaction; consistency comes from retries and compensations.", correct: true },
+      { label: "A saga: retry the credit, or compensate the debit", description: "Right. A saga: retry the credit with an idempotency key, and run a compensating credit back if it finally fails. Each step is a local transaction; consistency comes from retries and compensations.", correct: true },
       { label: "Wrap both HTTP calls in @Transactional", description: "Wrong. @Transactional covers one database connection; it cannot roll back another service's commit." },
       { label: "Ignore it; the nightly batch will fix it", description: "Wrong. Money is missing until then, and nothing defines how the batch fixes it. Reconciliation is a safety net, not the design." }
     ]

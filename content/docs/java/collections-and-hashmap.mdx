@@ -268,7 +268,7 @@ For ten items, any collection is fine. Optimise lookups when a profiler or a tes
   {
     question: "Spot the bug: for (String id : ids) { if (id.startsWith(\"CLOSED-\")) ids.remove(id); } on an ArrayList. What usually happens?",
     options: [
-      { label: "ConcurrentModificationException from the fail-fast iterator", description: "Right. The list changed outside the iterator. Use ids.removeIf(...) instead.", correct: true },
+      { label: "It throws ConcurrentModificationException", description: "Right. ConcurrentModificationException from the fail-fast iterator. The list changed outside the iterator. Use ids.removeIf(...) instead.", correct: true },
       { label: "All closed ids are removed correctly", description: "Wrong. The hidden iterator detects the change and throws, or skips an element." },
       { label: "A compile error", description: "Wrong. It compiles; that is why the bug is easy to write." }
     ]

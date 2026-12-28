@@ -131,7 +131,7 @@ Default to **DB-less Kong** for internal platform APIs—zero database to back u
   {
     question: "A web app works with `curl` through Kong, but browser requests fail on `OPTIONS` preflight with HTTP 401. What is the usual cause?",
     options: [
-      { label: "Authentication runs before the CORS plugin, rejecting unauthenticated preflight requests", description: "Browsers omit Authorization headers on CORS preflight; CORS must execute at a higher priority than auth.", correct: true },
+      { label: "Authentication runs before the CORS plugin", description: "Authentication runs before the CORS plugin, rejecting unauthenticated preflight requests. Browsers omit Authorization headers on CORS preflight; CORS must execute at a higher priority than auth.", correct: true },
       { label: "Kong does not support HTTP OPTIONS requests", description: "Kong supports OPTIONS; the issue is plugin execution priority." },
       { label: "DB-less mode disables CORS headers", description: "DB-less mode supports CORS plugins normally." }
     ]
@@ -139,7 +139,7 @@ Default to **DB-less Kong** for internal platform APIs—zero database to back u
   {
     question: "Why should you set `retries: 0` on a payment creation route in Kong?",
     options: [
-      { label: "A timeout does not prove the backend failed to process the request, so automatic retries risk double-charging", description: "Non-idempotent endpoints should rely on application idempotency keys rather than gateway retries.", correct: true },
+      { label: "A retry after a timeout could charge twice", description: "A timeout does not prove the backend failed to process the request, so automatic retries risk double-charging. Non-idempotent endpoints should rely on application idempotency keys rather than gateway retries.", correct: true },
       { label: "Kong DB-less mode crashes if retries is non-zero", description: "Kong allows retries in DB-less mode; the risk is duplicate side effects." },
       { label: "retries: 0 disables upstream health checks", description: "Upstream active/passive health checks are configured independently of request retries." }
     ]
@@ -147,8 +147,8 @@ Default to **DB-less Kong** for internal platform APIs—zero database to back u
   {
     question: "The gateway checks a partner's token. Does the transfer service still need to check that the source account belongs to that partner's customer?",
     options: [
-      { label: "Yes: the gateway proves who is calling; only the service knows who owns account 123", description: "Object-level authorization (BOLA) stays in the service.", correct: true },
-      { label: "No: a valid token is enough", description: "That is exactly the BOLA bug." },
+      { label: "Yes: only the service knows who owns it", description: "Yes: the gateway proves who is calling; only the service knows who owns account 123. Object-level authorization (BOLA) stays in the service.", correct: true },
+      { label: "No: a valid token from the gateway is enough", description: "That is exactly the BOLA bug." },
       { label: "Only for GET requests", description: "Writes are even more sensitive." }
     ]
   }

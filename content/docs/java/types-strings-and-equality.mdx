@@ -168,7 +168,7 @@ final class PassByValue {
   {
     question: "Account numbers read from two different requests are compared with ==. Both are \"000-001\". What is the result?",
     options: [
-      { label: "Usually false: they are two different String objects", description: "Right. Values built at runtime are new objects. Use equals.", correct: true },
+      { label: "Usually false: they are two objects", description: "Right. Values built at runtime are new objects. Use equals.", correct: true },
       { label: "Always true: the text is the same", description: "Wrong. == doesn't look at the text." },
       { label: "A compile error", description: "Wrong. == on objects compiles; that is why the bug is easy to write." }
     ]
@@ -192,8 +192,8 @@ final class PassByValue {
   {
     question: "You represent currency as an enum instead of a String. What is the trade-off?",
     options: [
-      { label: "Safe == and compile-time checks, but a new currency needs a code change and a deploy", description: "Right. For a small fixed set this is usually worth it.", correct: true },
-      { label: "Enums are slower to compare than strings", description: "Wrong. Enum == is a reference check, faster than String.equals." },
+      { label: "Safe checks, but a new currency needs a deploy", description: "Right. Safe == and compile-time checks, but a new currency needs a code change and a deploy. For a small fixed set this is usually worth it.", correct: true },
+      { label: "Enums are slower to compare than strings are", description: "Wrong. Enum == is a reference check, faster than String.equals." },
       { label: "Enums can't be stored in a database", description: "Wrong. JPA maps them with @Enumerated(EnumType.STRING)." }
     ]
   }

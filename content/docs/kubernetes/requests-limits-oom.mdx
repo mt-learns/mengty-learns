@@ -189,7 +189,7 @@ kubectl top pod minibank-7d9f8c-abc12 --containers
   {
     question: "A container goes above its limits.cpu while the node has spare CPU. What happens?",
     options: [
-      { label: "It is throttled until the next CFS period, not killed", description: "CPU is compressible: you get latency, not OOMKilled.", correct: true },
+      { label: "It is throttled, not killed", description: "It is throttled until the next CFS period, not killed. CPU is compressible: you get latency, not OOMKilled.", correct: true },
       { label: "It is OOMKilled with exit 137", description: "Only memory over the limit triggers the OOM killer." },
       { label: "The scheduler moves it to a bigger node", description: "The scheduler never moves running Pods." }
     ]
@@ -197,7 +197,7 @@ kubectl top pod minibank-7d9f8c-abc12 --containers
   {
     question: "Under node memory pressure, which Pod is evicted first?",
     options: [
-      { label: "A BestEffort Pod using memory (its request is 0, so it is over its request)", description: "The kubelet ranks by usage above requests, then priority.", correct: true },
+      { label: "A BestEffort Pod that uses memory", description: "A BestEffort Pod using memory (its request is 0, so it is over its request). The kubelet ranks by usage above requests, then priority.", correct: true },
       { label: "A Guaranteed Pod using exactly its request", description: "It is within its request, so it is ranked last." },
       { label: "The Pod with the newest image", description: "Image age plays no role in eviction." }
     ]
@@ -213,7 +213,7 @@ kubectl top pod minibank-7d9f8c-abc12 --containers
   {
     question: "Earlier topic: the liveness probe calls /actuator/health, which includes the database. What happens when the DB is down for 30 seconds?",
     options: [
-      { label: "Every Pod fails liveness and restarts, making the outage longer", description: "Liveness should check only the process: /actuator/health/liveness.", correct: true },
+      { label: "Every Pod restarts, which makes it worse", description: "Every Pod fails liveness and restarts, making the outage longer. Liveness should check only the process: /actuator/health/liveness.", correct: true },
       { label: "Pods are only removed from the Service", description: "That is what readiness does, not liveness." },
       { label: "Nothing, probes ignore the database", description: "The general health endpoint includes the db indicator." }
     ]

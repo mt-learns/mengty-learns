@@ -190,7 +190,7 @@ Internal transfers inside one database commit or roll back at once; there is no 
   {
     question: "A payment is UNKNOWN and the customer asks for their money back. What do you do first?",
     options: [
-      { label: "Check its status with the partner, or wait for reconciliation", description: "Refund only once it is known to have failed.", correct: true },
+      { label: "Check its status with the partner", description: "Check its status with the partner, or wait for reconciliation. Refund only once it is known to have failed.", correct: true },
       { label: "Refund now and fix it later", description: "If it succeeded, the bank has paid twice." },
       { label: "Resend the payment to be sure", description: "If the first send succeeded, the recipient is paid twice." }
     ]
@@ -206,7 +206,7 @@ Internal transfers inside one database commit or roll back at once; there is no 
   {
     question: "Earlier topic: why is the payment written with an outbox row and not sent inside the @Transactional method?",
     options: [
-      { label: "So it is sent only if the transaction commits, and no remote call holds the connection", description: "See the transactional outbox.", correct: true },
+      { label: "So it is sent only if the transaction commits", description: "So it is sent only if the transaction commits, and no remote call holds the connection. See the transactional outbox.", correct: true },
       { label: "Because Spring forbids HTTP calls in transactions", description: "It doesn't forbid them; it is just a bad idea." },
       { label: "To make delivery exactly-once", description: "The outbox is at-least-once; the receiver must deduplicate." }
     ]

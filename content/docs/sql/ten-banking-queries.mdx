@@ -204,8 +204,8 @@ WHERE id = 'a0000000-0000-0000-0000-000000000002' AND status = 'ACTIVE' AND bala
   {
     question: "Exercise 4 without generate_series returns only 2 rows. Why?",
     options: [
-      { label: "GROUP BY on transfer only produces days that have transfers", description: "Generate the days first, then LEFT JOIN.", correct: true },
-      { label: "The time zone is wrong", description: "That shifts days; it doesn't remove empty ones." },
+      { label: "Days without transfers have no group", description: "GROUP BY on transfer only produces days that have transfers. Generate the days first, then LEFT JOIN.", correct: true },
+      { label: "The time zone of the server is wrong", description: "That shifts days; it doesn't remove empty ones." },
       { label: "COALESCE is missing", description: "COALESCE turns a NULL sum into 0, but it can't create rows for days that aren't there." }
     ]
   },
@@ -220,7 +220,7 @@ WHERE id = 'a0000000-0000-0000-0000-000000000002' AND status = 'ACTIVE' AND bala
   {
     question: "Exercise 10 must refuse a debit when the balance is too low. Why one UPDATE with the rule in WHERE, not SELECT then UPDATE?",
     options: [
-      { label: "The database re-checks the rule after any row lock, so two debits can't both pass", description: "A separate SELECT is a read-then-write race (a lost update).", correct: true },
+      { label: "The database checks the rule again after a lock", description: "The database re-checks the rule after any row lock, so two debits can't both pass. A separate SELECT is a read-then-write race (a lost update).", correct: true },
       { label: "It is shorter, nothing more", description: "The real reason is concurrency safety." },
       { label: "SELECT can't read the balance inside a transaction", description: "It can; the problem is the gap between the read and the write." }
     ]

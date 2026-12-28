@@ -171,7 +171,7 @@ Walk STRIDE and name the two most serious threats with fixes.
   {
     question: "Pay-by-phone shows the payee's full name before sending. Which STRIDE category is the main risk, and why?",
     options: [
-      { label: "Information disclosure: looping numbers reveals who banks with you and their names", description: "Mask the name and rate-limit lookups.", correct: true },
+      { label: "Information disclosure: it reveals names", description: "Information disclosure: looping numbers reveals who banks with you and their names. Mask the name and rate-limit lookups.", correct: true },
       { label: "Repudiation: payees can deny receiving money", description: "Showing a name doesn't change what is logged." },
       { label: "Denial of service: names are large", description: "The size isn't the issue; the data leak is." }
     ]
@@ -179,16 +179,16 @@ Walk STRIDE and name the two most serious threats with fixes.
   {
     question: "In STRIDE, which threat category is mitigated by setting permissions: issues: write (and not contents: write) on .github/workflows/inbox.yml?",
     options: [
-      { label: "Elevation of Privilege (and Tampering with repo code)", description: "Restricting GITHUB_TOKEN prevents a compromised RSS fetch job from pushing code to main.", correct: true },
+      { label: "Elevation of Privilege", description: "Elevation of Privilege (and Tampering with repo code). Restricting GITHUB_TOKEN prevents a compromised RSS fetch job from pushing code to main.", correct: true },
       { label: "Repudiation", description: "Repudiation concerns auditability/non-denial of actions, not token scope." },
-      { label: "Denial of Service", description: "Token permissions do not bound CPU or network timeouts." }
+      { label: "Denial of Service on it", description: "Token permissions do not bound CPU or network timeouts." }
     ]
   },
   {
     question: "Why is 'Tampering with localStorage' low-impact for Mengty Learns' flashcard progress, yet critical if an app stores role='admin' in localStorage?",
     options: [
-      { label: "In a static learning app, localStorage only affects the user's own study schedule; trusting it for authorization lets any user grant themselves admin", description: "Never cross a trust boundary from client storage into server authorization.", correct: true },
-      { label: "localStorage is encrypted by browsers for static sites", description: "localStorage is plain-text and user-editable in DevTools." },
+      { label: "There it only changes your own study schedule", description: "In a static learning app, localStorage only affects the user's own study schedule; trusting it for authorization lets any user grant themselves admin. Never cross a trust boundary from client storage into server authorization.", correct: true },
+      { label: "Browsers encrypt localStorage for static sites", description: "localStorage is plain-text and user-editable in DevTools." },
       { label: "Static sites cannot read localStorage", description: "Client-side React components read localStorage directly." }
     ]
   }

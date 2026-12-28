@@ -426,7 +426,7 @@ In TypeScript, I almost always start with a plain `createExporter(config)` funct
   {
     question: "How does Factory Method differ from Abstract Factory?",
     options: [
-      { label: "Factory Method creates one product via an overridable method, whereas Abstract Factory creates families of related products", description: "Abstract Factory groups multiple factory methods into one interface so related products match.", correct: true },
+      { label: "It creates one product, not a family of them", description: "Factory Method creates one product via an overridable method, whereas Abstract Factory creates families of related products. Abstract Factory groups multiple factory methods into one interface so related products match.", correct: true },
       { label: "Factory Method only works with static methods", description: "Factory Method is typically an instance method overridden by subclasses." },
       { label: "Abstract Factory cannot use interfaces", description: "Abstract Factory is built around a factory interface and product interfaces." }
     ]
@@ -434,7 +434,7 @@ In TypeScript, I almost always start with a plain `createExporter(config)` funct
   {
     question: "When is a Factory Method class hierarchy overkill in TypeScript?",
     options: [
-      { label: "When there is no shared Creator workflow and a plain factory function returning the interface is enough", description: "A simple function avoids parallel Creator subclasses when you only need to instantiate a product.", correct: true },
+      { label: "When one plain factory function is enough", description: "When there is no shared Creator workflow and a plain factory function returning the interface is enough. A simple function avoids parallel Creator subclasses when you only need to instantiate a product.", correct: true },
       { label: "When you have two different environments like dev and prod", description: "Supporting multiple environments is a valid reason for a factory—just choose between a simple function and a Creator hierarchy." },
       { label: "When products implement a shared interface", description: "A shared Product interface is required for Factory Method." }
     ]
@@ -442,7 +442,7 @@ In TypeScript, I almost always start with a plain `createExporter(config)` funct
   {
     question: "In the Java example, what does PdfStatementJob decide?",
     options: [
-      { label: "Only which StatementWriter class createWriter() returns", description: "Right. The steps in run() stay in the base class; the subclass only picks the product.", correct: true },
+      { label: "Only which writer class is created", description: "Right. Only which StatementWriter class createWriter() returns. The steps in run() stay in the base class; the subclass only picks the product.", correct: true },
       { label: "The order of the header, rows and footer", description: "No. The order lives in StatementJob.run(), which subclasses do not override." },
       { label: "How the account number is masked", description: "No. Masking is a shared step in the base class workflow." }
     ]

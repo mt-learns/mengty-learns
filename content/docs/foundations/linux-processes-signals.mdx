@@ -206,8 +206,8 @@ docker run --init --rm eclipse-temurin:25-jre-alpine java -version
   {
     question: "Every deploy of your Pod takes 30 seconds per replica to terminate and exits with code 137. What is the most likely cause?",
     options: [
-      { label: "PID 1 is a shell or app ignoring SIGTERM, so the runtime sends SIGKILL after terminationGracePeriodSeconds", description: "Exit 137 is 128 + 9 (SIGKILL). Use an exec-form ENTRYPOINT or exec \"$@\" and handle SIGTERM.", correct: true },
-      { label: "The container ran out of disk space", description: "Disk exhaustion does not send SIGKILL after exactly 30 seconds." },
+      { label: "PID 1 ignores SIGTERM, so it gets SIGKILL later", description: "PID 1 is a shell or app ignoring SIGTERM, so the runtime sends SIGKILL after terminationGracePeriodSeconds. Exit 137 is 128 + 9 (SIGKILL). Use an exec-form ENTRYPOINT or exec \"$@\" and handle SIGTERM.", correct: true },
+      { label: "The container ran out of disk space on the node", description: "Disk exhaustion does not send SIGKILL after exactly 30 seconds." },
       { label: "Exit code 137 means graceful shutdown succeeded", description: "A clean SIGTERM exit is 143 (or 0 if the app chooses it)." }
     ]
   },

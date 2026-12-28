@@ -238,14 +238,14 @@ Each place has its own `5000` constant. Separately, a developer wants to merge `
       question: "When should you extract a shared abstraction according to the Rule of Three?",
       options: [
         { label: "Before writing the first implementation", description: "Abstracting before the first case means guessing what varies without real evidence." },
-        { label: "On the third real case, when you can see what actually varies", description: "Real examples of variation make the abstraction fit the domain.", correct: true },
+        { label: "On the third real case", description: "On the third real case, when you can see what actually varies. Real examples of variation make the abstraction fit the domain.", correct: true },
         { label: "Only after a production outage", description: "Refactoring belongs in normal development, not only after outages." },
       ],
     },
     {
       question: "The ATM fee and the interbank transfer fee are both 1% with a $1 minimum today. Different teams own them. What should you do?",
       options: [
-        { label: "Keep two separate rules, because they change for different reasons", description: "They look alike but are different knowledge. Merging them leads to flags later.", correct: true },
+        { label: "Keep two rules: they change for different reasons", description: "They look alike but are different knowledge. Merging them leads to flags later.", correct: true },
         { label: "Merge them into one fee method to follow DRY", description: "That is false DRY: merging by shape couples two teams' rules." },
         { label: "Build a configurable fee rules engine", description: "A rules engine for two simple fees breaks YAGNI and KISS." },
       ],
@@ -253,7 +253,7 @@ Each place has its own `5000` constant. Separately, a developer wants to merge `
     {
       question: "Which of the following is an example of real DRY?",
       options: [
-        { label: "One SavingsInterest class used by both the app estimate and the month-end posting", description: "The interest rule is one piece of knowledge, so the estimate and the posted amount can never differ.", correct: true },
+        { label: "One SavingsInterest class for estimate and posting", description: "One SavingsInterest class used by both the app estimate and the month-end posting. The interest rule is one piece of knowledge, so the estimate and the posted amount can never differ.", correct: true },
         { label: "Merging billing logic and audit logging into one method", description: "Billing and auditing change for different reasons and should stay apart." },
         { label: "Adding a YAML rule engine for a single static tax rate", description: "A rule engine for one static value breaks YAGNI and KISS." },
       ],

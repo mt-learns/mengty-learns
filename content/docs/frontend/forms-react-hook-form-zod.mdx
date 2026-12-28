@@ -228,16 +228,16 @@ A 422 such as "insufficient funds" has no field; it shows as the `root.server` b
   {
     question: "The browser and the server validate with two separate rule sets. What is the risk?",
     options: [
-      { label: "They drift, so the server rejects what the client accepted, with no field message", description: "Two sources of truth disagree; users meet a late, vague error.", correct: true },
-      { label: "None; two checks are always safer", description: "Two disagreeing checks are worse than one contract." },
+      { label: "They drift apart, and users see vague errors", description: "They drift, so the server rejects what the client accepted, with no field message. Two sources of truth disagree; users meet a late, vague error.", correct: true },
+      { label: "None; two checks are always safer than one", description: "Two disagreeing checks are worse than one contract." },
       { label: "The client copy is not needed", description: "It is still needed for fast feedback." }
     ]
   },
   {
     question: "Where should 'recipient must differ from sender' go in Zod?",
     options: [
-      { label: "An object-level refine with path ['toAccount']", description: "A rule across two fields, shown on one field.", correct: true },
-      { label: "On the toAccount field alone", description: "A single field can't see fromAccount." },
+      { label: "On the object, with path ['toAccount']", description: "A rule across two fields, shown on one field.", correct: true },
+      { label: "On the toAccount field, with no path", description: "A single field can't see fromAccount." },
       { label: "Only in the database", description: "The user should hear about it before submit, and the API must also check it." }
     ]
   },

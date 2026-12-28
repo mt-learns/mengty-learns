@@ -213,7 +213,7 @@ export async function saveSafePng(bytes: Buffer, uploadDir: string) {
   {
     question: "A KYC endpoint checks that the first bytes are %PDF- and saves under a UUID outside the web root. What is still missing?",
     options: [
-      { label: "A malware scan in quarantine and a safe way to serve it back", description: "A real PDF can still carry malware or script; scan it and serve it as an attachment.", correct: true },
+      { label: "A malware scan and a safe way to serve it", description: "A real PDF can still carry malware or script; scan it and serve it as an attachment.", correct: true },
       { label: "Nothing: magic bytes prove the file is safe", description: "They prove the format, not that the content is harmless." },
       { label: "A check that the file name ends in .pdf", description: "The name comes from the client and adds nothing once you check the bytes." }
     ]
@@ -221,7 +221,7 @@ export async function saveSafePng(bytes: Buffer, uploadDir: string) {
   {
     question: "An upload handler checks file.mimetype === 'image/png' and saves file.originalname into /var/www/html/uploads/. What are the two main flaws?",
     options: [
-      { label: "Both mimetype and originalname are attacker-controlled, and saving in the web root risks path traversal or code execution", description: "Validate magic bytes, generate a UUID filename, and store outside the web root.", correct: true },
+      { label: "It trusts attacker input and saves in the web root", description: "Both mimetype and originalname are attacker-controlled, and saving in the web root risks path traversal or code execution. Validate magic bytes, generate a UUID filename, and store outside the web root.", correct: true },
       { label: "PNG files cannot be stored in /var/www/html/", description: "The flaw is trusting client headers/filenames and storing in an executable web root." },
       { label: "mimetype should be checked with a regex instead", description: "The Content-Type header itself is sent by the client and can be spoofed." }
     ]
@@ -229,7 +229,7 @@ export async function saveSafePng(bytes: Buffer, uploadDir: string) {
   {
     question: "Why should user-uploaded SVGs never be served inline from your primary application domain?",
     options: [
-      { label: "SVGs are XML documents that can embed executable <script> tags, causing Stored XSS", description: "Serve SVGs as attachments from an isolated origin or rasterize them to PNG/WebP.", correct: true },
+      { label: "SVGs can contain scripts that run (XSS)", description: "SVGs are XML documents that can embed executable <script> tags, causing Stored XSS. Serve SVGs as attachments from an isolated origin or rasterize them to PNG/WebP.", correct: true },
       { label: "Browsers do not support Content-Disposition on SVGs", description: "Browsers do support Content-Disposition: attachment on SVGs." },
       { label: "SVGs bypass TLS encryption", description: "SVGs are transported over TLS like any other response." }
     ]

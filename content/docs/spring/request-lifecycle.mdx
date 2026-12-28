@@ -276,7 +276,7 @@ You rarely touch filters or the `DispatcherServlet` directly. Knowing the order 
   {
     question: "A request gets 401 and your controller's log line never appears. Where is the problem?",
     options: [
-      { label: "In the security filters: token missing, expired or from the wrong issuer", description: "Filters run before the DispatcherServlet, so the controller never ran.", correct: true },
+      { label: "In the security filters", description: "In the security filters: token missing, expired or from the wrong issuer. Filters run before the DispatcherServlet, so the controller never ran.", correct: true },
       { label: "In the controller's @Valid check", description: "Validation runs later, in the HandlerAdapter, and gives 400." },
       { label: "In the service's @Transactional proxy", description: "The service is after the controller; it can't stop a request before the controller logs." }
     ]
@@ -284,9 +284,9 @@ You rarely touch filters or the `DispatcherServlet` directly. Knowing the order 
   {
     question: "Spot the bug: a team measures response time in HandlerInterceptor.postHandle for @RestController methods and the numbers look too small and miss errors. Why?",
     options: [
-      { label: "postHandle doesn't run when the handler throws, and with @ResponseBody the body is already written; use afterCompletion", description: "afterCompletion runs after the response is complete, also on exceptions.", correct: true },
+      { label: "postHandle doesn't run when the handler throws", description: "postHandle doesn't run when the handler throws, and with @ResponseBody the body is already written; use afterCompletion. afterCompletion runs after the response is complete, also on exceptions.", correct: true },
       { label: "Interceptors can't read the clock", description: "They are plain Java; System.nanoTime() works." },
-      { label: "postHandle runs before the controller", description: "That is preHandle." }
+      { label: "postHandle runs before the controller method", description: "That is preHandle." }
     ]
   },
   {

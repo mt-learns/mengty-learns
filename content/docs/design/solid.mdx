@@ -540,7 +540,7 @@ class LoanManager {
   {
     question: "FixedDepositAccount extends Account and throws UnsupportedOperationException in withdraw(). What is the best fix?",
     options: [
-      { label: "Split the contract: Account for everyone, WithdrawableAccount only for accounts that can withdraw", description: "Callers that need withdraw() ask for WithdrawableAccount, so the compiler blocks the mistake.", correct: true },
+      { label: "Move withdraw() to its own WithdrawableAccount type", description: "Split the contract: Account for everyone, WithdrawableAccount only for accounts that can withdraw. Callers that need withdraw() ask for WithdrawableAccount, so the compiler blocks the mistake.", correct: true },
       { label: "Catch UnsupportedOperationException in every caller", description: "That spreads the problem to every caller and breaks easily." },
       { label: "Add instanceof checks before calling withdraw()", description: "instanceof checks are a sign of an LSP violation, not a fix." }
     ]

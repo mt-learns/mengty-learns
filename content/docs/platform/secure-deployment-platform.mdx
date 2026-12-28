@@ -175,7 +175,7 @@ A clean multi-repo boundary keeps change control auditable:
   {
     question: "What is the safest way to promote a release from staging to production?",
     options: [
-      { label: "Promote the exact immutable SHA-256 artifact digest built and scanned in CI", description: "Digest promotion guarantees production runs the exact bytes tested in staging.", correct: true },
+      { label: "Promote the exact image digest tested in CI", description: "Promote the exact immutable SHA-256 artifact digest built and scanned in CI. Digest promotion guarantees production runs the exact bytes tested in staging.", correct: true },
       { label: "Rebuild the Docker image from main with a :prod tag", description: "Rebuilding introduces dependency drift and mutable tags can be overwritten." },
       { label: "SSH into production hosts and run git pull", description: "Direct host mutation bypasses CI gates, signing, and audit trails." }
     ]
@@ -183,7 +183,7 @@ A clean multi-repo boundary keeps change control auditable:
   {
     question: "Why does a bank put production in its own cluster instead of a prod namespace in a shared cluster?",
     options: [
-      { label: "CRDs, admission webhooks, nodes and etcd are cluster-wide, so a namespace cannot isolate them", description: "A dev operator or a broken webhook could affect prod in a shared cluster.", correct: true },
+      { label: "Some resources are shared by the whole cluster", description: "CRDs, admission webhooks, nodes and etcd are cluster-wide, so a namespace cannot isolate them. A dev operator or a broken webhook could affect prod in a shared cluster.", correct: true },
       { label: "Kubernetes allows only one namespace per cluster", description: "Clusters hold many namespaces." },
       { label: "Namespaces cannot have NetworkPolicies", description: "They can; the issue is cluster-scoped resources." }
     ]

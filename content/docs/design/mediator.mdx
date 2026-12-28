@@ -389,7 +389,7 @@ Across microservices, the same idea is a **saga orchestrator**. It listens for e
       question: "How does the Mediator pattern reduce coupling between collaborating components?",
       options: [
         { label: "By merging all components into a single class", description: "Merging everything into one class creates a God Object rather than decoupling." },
-        { label: "By routing communication through a central coordinator so components do not reference each other directly", description: "Colleagues only depend on the Mediator, turning an O(N^2) dependency mesh into O(N) connections to one coordinator.", correct: true },
+        { label: "They talk through one central coordinator", description: "By routing communication through a central coordinator so components do not reference each other directly. Colleagues only depend on the Mediator, turning an O(N^2) dependency mesh into O(N) connections to one coordinator.", correct: true },
         { label: "By replacing all method calls with global variables", description: "Global state increases coupling instead of reducing it." },
       ],
     },
@@ -397,7 +397,7 @@ Across microservices, the same idea is a **saga orchestrator**. It listens for e
       question: "What should live inside the Mediator versus inside the colleague components?",
       options: [
         { label: "All domain validation and SQL queries should live in the Mediator", description: "Putting domain rules and persistence in the Mediator turns it into an untestable God Service." },
-        { label: "The Mediator should own workflow orchestration, while colleagues keep their own domain rules", description: "Keeping domain rules inside colleagues preserves single responsibility and makes each unit independently testable.", correct: true },
+        { label: "The Mediator owns the workflow, not domain rules", description: "The Mediator should own workflow orchestration, while colleagues keep their own domain rules. Keeping domain rules inside colleagues preserves single responsibility and makes each unit independently testable.", correct: true },
         { label: "Colleagues should hold no logic and only act as data bags", description: "Anemic colleagues push all complexity into the Mediator." },
       ],
     },
@@ -405,22 +405,22 @@ Across microservices, the same idea is a **saga orchestrator**. It listens for e
       question: "When is Observer a better fit than Mediator?",
       options: [
         { label: "When you need strict step-by-step ordering with rollback", description: "Ordered multi-step orchestration with rollback fits Mediator." },
-        { label: "When a publisher broadcasts events to an open-ended set of independent subscribers", description: "Observer excels at one-to-many broadcasts where the publisher does not care who listens or in what order.", correct: true },
+        { label: "When one publisher has many independent listeners", description: "When a publisher broadcasts events to an open-ended set of independent subscribers. Observer excels at one-to-many broadcasts where the publisher does not care who listens or in what order.", correct: true },
         { label: "When two classes need to call each other synchronously", description: "Two classes calling each other directly rarely need either pattern." },
       ],
     },
     {
       question: "How is a Facade different from a Mediator?",
       options: [
-        { label: "A Facade gives callers one simple entry to a subsystem; the parts behind it do not talk back to it", description: "Right. Facade is one-way. In Mediator, colleagues send events to the mediator and it calls them back.", correct: true },
-        { label: "They are the same pattern with two names", description: "No. Their intents differ: simplify access versus coordinate peers." },
+        { label: "A Facade is one-way: the parts don't call it back", description: "Right. A Facade gives callers one simple entry to a subsystem; the parts behind it do not talk back to it. Facade is one-way. In Mediator, colleagues send events to the mediator and it calls them back.", correct: true },
+        { label: "They are the same pattern, but with two names", description: "No. Their intents differ: simplify access versus coordinate peers." },
         { label: "A Facade must be a Singleton", description: "No. Neither pattern requires a single instance." },
       ],
     },
     {
       question: "In the Java example, FraudCheck finds a blocked account. What happens next?",
       options: [
-        { label: "FraudCheck notifies the mediator with FRAUD_SUSPECT, and TransferCoordinator tells CustomerNotifier", description: "Right. FraudCheck only reports the event; the coordinator picks the next step.", correct: true },
+        { label: "It notifies the mediator, which picks the next step", description: "Right. FraudCheck notifies the mediator with FRAUD_SUSPECT, and TransferCoordinator tells CustomerNotifier. FraudCheck only reports the event; the coordinator picks the next step.", correct: true },
         { label: "FraudCheck calls CustomerNotifier directly", description: "No. Colleagues never reference each other; that is the point of the pattern." },
         { label: "LedgerPoster posts the transfer and then reverses it", description: "No. The coordinator never calls LedgerPoster after FRAUD_SUSPECT." },
       ],

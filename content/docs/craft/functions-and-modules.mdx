@@ -216,7 +216,7 @@ MiniBank is small, so its `transfer` classes are still `public`. In a larger cod
   {
     question: "What is the main benefit of guard clauses at the top of a method?",
     options: [
-      { label: "The main logic stays flat, so there is less to hold in mind", description: "Readers don't track nested else branches.", correct: true },
+      { label: "The main logic stays flat and readable", description: "The main logic stays flat, so there is less to hold in mind. Readers don't track nested else branches.", correct: true },
       { label: "The JVM runs early returns faster", description: "The goal is readability, not speed." },
       { label: "The Java compiler requires them", description: "Nested blocks compile fine; this is a readability pattern." }
     ]
@@ -225,14 +225,14 @@ MiniBank is small, so its `transfer` classes are still `public`. In a larger cod
     question: "Which call is easiest to understand without opening the method?",
     options: [
       { label: "exporter.exportIncludingArchived()", description: "The name says what changes.", correct: true },
-      { label: "exporter.export(false)", description: "The reader can't tell what false means." },
+      { label: "exporter.export(archived, false)", description: "The reader can't tell what false means." },
       { label: "exporter.export(0)", description: "A numeric flag is even less clear." }
     ]
   },
   {
     question: "Another package calls DefaultTransferApi directly instead of the TransferApi interface. What is the best fix?",
     options: [
-      { label: "Make DefaultTransferApi package-private so only the interface is reachable", description: "The compiler then enforces the boundary.", correct: true },
+      { label: "Make DefaultTransferApi package-private", description: "Make DefaultTransferApi package-private so only the interface is reachable. The compiler then enforces the boundary.", correct: true },
       { label: "Add a comment asking people not to use it", description: "Comments don't stop a compile." },
       { label: "Make every method in it static", description: "That removes the seam for tests and still exposes it." }
     ]
@@ -240,7 +240,7 @@ MiniBank is small, so its `transfer` classes are still `public`. In a larger cod
   {
     question: "You split a method and can't name one of the parts. What does that suggest? (naming things)",
     options: [
-      { label: "The split doesn't follow a real job; try a different cut", description: "A good extract usually has an obvious name.", correct: true },
+      { label: "The split doesn't follow a real job", description: "The split doesn't follow a real job; try a different cut. A good extract usually has an obvious name.", correct: true },
       { label: "Name it helper1()", description: "A meaningless name moves the problem to every reader." },
       { label: "Names don't matter for private methods", description: "Private methods are read as often as public ones by the next maintainer." }
     ]

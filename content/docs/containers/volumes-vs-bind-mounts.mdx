@@ -170,7 +170,7 @@ docker run --rm \
   {
     question: "Why is --mount type=bind,... generally safer than -v /path:/target for host files?",
     options: [
-      { label: "--mount fails immediately if the host source path does not exist, whereas -v silently creates an empty root-owned directory", description: "This catches path typos before the container starts with an empty directory.", correct: true },
+      { label: "--mount fails if the host path doesn't exist", description: "--mount fails immediately if the host source path does not exist, whereas -v silently creates an empty root-owned directory. This catches path typos before the container starts with an empty directory.", correct: true },
       { label: "--mount automatically encrypts the bind mount on disk", description: "Neither -v nor --mount encrypts data on disk." },
       { label: "-v only works for tmpfs mounts", description: "-v supports volumes and bind mounts, just with terser syntax." }
     ]
@@ -178,7 +178,7 @@ docker run --rm \
   {
     question: "What happens if you run docker compose down -v on a stack with a named Postgres volume?",
     options: [
-      { label: "Compose stops the containers and deletes the named volumes declared in the Compose file", description: "The -v flag removes named volumes; omit -v to preserve database data across restarts.", correct: true },
+      { label: "Compose also deletes the named volumes", description: "Compose stops the containers and deletes the named volumes declared in the Compose file. The -v flag removes named volumes; omit -v to preserve database data across restarts.", correct: true },
       { label: "Compose backs up the volume to /var/backups before stopping", description: "Docker Compose never creates automatic backups." },
       { label: "Only tmpfs mounts are removed", description: "tmpfs mounts already vanish when a container stops; -v deletes named volumes." }
     ]

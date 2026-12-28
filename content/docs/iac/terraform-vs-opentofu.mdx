@@ -132,7 +132,7 @@ For new projects I default to **OpenTofu**: open licence, neutral governance and
   {
     question: "Why does OpenTofu exist?",
     options: [
-      { label: "HashiCorp moved Terraform from MPL 2.0 to BSL 1.1 in 2023, and the community forked the last MPL code", description: "The fork keeps an OSI-approved licence under neutral governance.", correct: true },
+      { label: "Terraform's licence changed in 2023", description: "HashiCorp moved Terraform from MPL 2.0 to BSL 1.1 in 2023, and the community forked the last MPL code. The fork keeps an OSI-approved licence under neutral governance.", correct: true },
       { label: "HashiCorp replaced HCL with YAML", description: "Both still use HCL." },
       { label: "IBM stopped supporting AWS providers", description: "Providers were not the reason; the licence was." }
     ]
@@ -140,7 +140,7 @@ For new projects I default to **OpenTofu**: open licence, neutral governance and
   {
     question: "Which feature does OpenTofu 1.8+ have that Terraform does not?",
     options: [
-      { label: "Variables and locals in backend and module source blocks", description: "Early evaluation, from the 1.8.0 changelog.", correct: true },
+      { label: "Variables in backend blocks", description: "Variables and locals in backend and module source blocks. Early evaluation, from the 1.8.0 changelog.", correct: true },
       { label: "count and for_each on resources", description: "Both have them." },
       { label: "An S3 backend", description: "Both have one." }
     ]
@@ -148,9 +148,9 @@ For new projects I default to **OpenTofu**: open licence, neutral governance and
   {
     question: "A vendor wants to sell a hosted IaC service built on Terraform 1.17. What is the licence issue?",
     options: [
-      { label: "BSL 1.1 forbids offering it to third parties on a hosted basis that competes with IBM's paid versions", description: "That is the restriction in the Additional Use Grant.", correct: true },
+      { label: "BSL 1.1 forbids a competing hosted service", description: "BSL 1.1 forbids offering it to third parties on a hosted basis that competes with IBM's paid versions. That is the restriction in the Additional Use Grant.", correct: true },
       { label: "None: Terraform is MPL 2.0", description: "Only versions before 1.6.0 are MPL 2.0." },
-      { label: "The vendor must open-source its own code", description: "That is copyleft, not the BSL restriction." }
+      { label: "The vendor must open-source all of its code", description: "That is copyleft, not the BSL restriction." }
     ]
   }
 ]} />

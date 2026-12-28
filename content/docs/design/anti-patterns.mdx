@@ -224,15 +224,15 @@ Every new loan product needs edits in many files.
       question: "What is the most reliable tell for Speculative Generality in a codebase?",
       options: [
         { label: "Functions that are shorter than 15 lines", description: "Short, cohesive functions are generally a sign of good readability." },
-        { label: "Many interfaces that each have only one implementation and no committed second variant", description: "An interface with a single implementation and no planned second variant adds navigation and change cost without delivering flexibility.", correct: true },
+        { label: "Many interfaces with only one implementation", description: "Many interfaces that each have only one implementation and no committed second variant. An interface with a single implementation and no planned second variant adds navigation and change cost without delivering flexibility.", correct: true },
         { label: "Using TypeScript strict mode", description: "Strict mode catches type bugs at compile time and does not force extra abstractions." },
       ],
     },
     {
       question: "Why is a Distributed Monolith often worse than a single-process monolith?",
       options: [
-        { label: "It forces teams to use TypeScript", description: "Architecture style is independent of language choice." },
-        { label: "It adds network latency and partial-failure modes while still requiring lockstep deployments", description: "A distributed monolith pays the operational cost of microservices without achieving independent deployment or isolation.", correct: true },
+        { label: "It forces every team to use the same language", description: "Architecture style is independent of language choice." },
+        { label: "It adds network failures but still deploys together", description: "It adds network latency and partial-failure modes while still requiring lockstep deployments. A distributed monolith pays the operational cost of microservices without achieving independent deployment or isolation.", correct: true },
         { label: "It prevents using a relational database", description: "Many distributed monoliths actually share a single relational database." },
       ],
     },
@@ -247,7 +247,7 @@ Every new loan product needs edits in many files.
     {
       question: "A TransferRequest stores the amount as a double and the currency as a free String. Which smell is this, and what is the first fix?",
       options: [
-        { label: "Primitive obsession; replace the primitives with a Money object using BigDecimal and Currency", description: "A value object checks decimals and currency once, at the edge, and avoids floating-point errors.", correct: true },
+        { label: "Primitive obsession; use a Money object", description: "Primitive obsession; replace the primitives with a Money object using BigDecimal and Currency. A value object checks decimals and currency once, at the edge, and avoids floating-point errors.", correct: true },
         { label: "Feature envy; move the method to another class", description: "Feature envy is a method that uses another object's data more than its own." },
         { label: "Shotgun surgery; merge all classes into one", description: "Shotgun surgery is one change spread over many classes, and merging everything creates a god class." },
       ],

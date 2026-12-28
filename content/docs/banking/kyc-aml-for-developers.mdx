@@ -243,7 +243,7 @@ List the problems and fix them.
   {
     question: "A customer's name fuzzy-matches a name on a sanctions list. What should the system do first?",
     options: [
-      { label: "Create an alert for an analyst and hold the action until it is decided", description: "Most fuzzy matches are false; a person decides, and a true match follows the freeze rules.", correct: true },
+      { label: "Hold the action and alert an analyst", description: "Create an alert for an analyst and hold the action until it is decided. Most fuzzy matches are false; a person decides, and a true match follows the freeze rules.", correct: true },
       { label: "Close the account and tell the customer why", description: "Possibly a false match, and telling them may be tipping off." },
       { label: "Ignore it unless the match is exact", description: "Spelling varies, especially with romanised Khmer names; exact-only misses real matches." }
     ]
@@ -267,9 +267,9 @@ List the problems and fix them.
   {
     question: "Earlier topic: why should closing a true-match alert need a second person?",
     options: [
-      { label: "Maker-checker: one person alone can't make a high-risk decision", description: "It stops both mistakes and insider abuse.", correct: true },
+      { label: "One person alone can't make a high-risk decision", description: "It stops both mistakes and insider abuse.", correct: true },
       { label: "To make the closure faster", description: "It makes it slower, on purpose." },
-      { label: "Because the database needs two commits", description: "It's a control, not a technical need." }
+      { label: "The database needs two commits to close an alert", description: "It's a control, not a technical need." }
     ]
   }
 ]} />

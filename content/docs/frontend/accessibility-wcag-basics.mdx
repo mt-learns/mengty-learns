@@ -195,8 +195,8 @@ export function ConfirmTransfer({ amount, onConfirm }: { amount: string; onConfi
   {
     question: "Which markup fits a modal 'Confirm transfer' dialog?",
     options: [
-      { label: "A native dialog opened with showModal(), labelled by its heading", description: "It gives dialog semantics, inert background and Escape; you still return focus.", correct: true },
-      { label: "A div with role='alert'", description: "alert is for urgent messages; it is not a dialog and does not manage focus." },
+      { label: "A native dialog with showModal()", description: "A native dialog opened with showModal(), labelled by its heading. It gives dialog semantics, inert background and Escape; you still return focus.", correct: true },
+      { label: "A div with role='alert' and text", description: "alert is for urgent messages; it is not a dialog and does not manage focus." },
       { label: "A div with z-index 9999", description: "Looks modal, but screen readers and Tab still reach the page behind it." }
     ]
   },

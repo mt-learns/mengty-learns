@@ -180,7 +180,7 @@ For a single internal feature you need only your part of the map. The map matter
   {
     question: "The payment rail doesn't answer within the timeout. What do you know about the payment?",
     options: [
-      { label: "Nothing yet: it may have succeeded. Mark it unknown and check its status", description: "A timeout is not a failure.", correct: true },
+      { label: "Nothing yet: it may have succeeded", description: "Nothing yet: it may have succeeded. Mark it unknown and check its status. A timeout is not a failure.", correct: true },
       { label: "It failed, so refund the customer", description: "If it actually succeeded, the customer is paid twice." },
       { label: "It succeeded, because rails are reliable", description: "You can't assume either result; only a status check or the report decides." }
     ]
@@ -188,9 +188,9 @@ For a single internal feature you need only your part of the map. The map matter
   {
     question: "Which step makes an interbank payment final?",
     options: [
-      { label: "Settlement: the transfer of funds that discharges the obligation", description: "Clearing only exchanges and checks instructions.", correct: true },
+      { label: "Settlement, when the funds move", description: "Settlement: the transfer of funds that discharges the obligation. Clearing only exchanges and checks instructions.", correct: true },
       { label: "Clearing", description: "Clearing comes before settlement and may net payments, but moves no funds." },
-      { label: "The API returning 201", description: "That only means your bank accepted the request." }
+      { label: "The API returning 201 Created", description: "That only means your bank accepted the request." }
     ]
   },
   {

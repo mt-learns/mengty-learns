@@ -217,7 +217,7 @@ The prefix `detail(id)` matches both `balance` and `transactions` under it. Why 
   {
     question: "Interleaving: the transfer POST times out and the client retries it. What must the Spring side have?",
     options: [
-      { label: "An idempotency key check, so the retry returns the first result", description: "Otherwise a retry can move money twice.", correct: true },
+      { label: "An idempotency key check", description: "An idempotency key check, so the retry returns the first result. Otherwise a retry can move money twice.", correct: true },
       { label: "Nothing; POST is idempotent", description: "POST is not idempotent by HTTP semantics." },
       { label: "A longer timeout only", description: "A longer timeout makes it rarer, not safe." }
     ]

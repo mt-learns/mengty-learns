@@ -231,8 +231,8 @@ The `subject` comes from the verified token, never from the request body.
   {
     question: "User A logs in with a valid token and requests GET /api/invoices/500, which belongs to User B, and the server returns it. What vulnerability is this?",
     options: [
-      { label: "Broken Object-Level Authorization (BOLA)", description: "The server authenticated User A but failed to verify ownership of object 500.", correct: true },
-      { label: "Broken Authentication", description: "Authentication succeeded—User A's token was valid." },
+      { label: "Broken Object-Level Authorization", description: "The server authenticated User A but failed to verify ownership of object 500.", correct: true },
+      { label: "Broken Authentication of User A", description: "Authentication succeeded—User A's token was valid." },
       { label: "Cross-Site Scripting (XSS)", description: "No untrusted script is being injected into a browser DOM." }
     ]
   },

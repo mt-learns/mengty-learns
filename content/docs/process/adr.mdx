@@ -209,7 +209,7 @@ Superseded (2026-12-16) — the site moved to Vercel's Git integration
   {
     question: "You accepted ADR-0001 (Use static export) six months ago, and today you decide to switch to OpenNext on Workers. What should you do with ADR-0001?",
     options: [
-      { label: "Write ADR-0002 for OpenNext and update ADR-0001's status to 'Superseded by ADR-0002'", description: "Keeping the record intact explains both why static export was chosen first and why it changed.", correct: true },
+      { label: "Write ADR-0002 and mark ADR-0001 as superseded", description: "Write ADR-0002 for OpenNext and update ADR-0001's status to 'Superseded by ADR-0002'. Keeping the record intact explains both why static export was chosen first and why it changed.", correct: true },
       { label: "Delete ADR-0001 so the repo stays clean", description: "Deleting ADRs destroys the reasons. Nygard also says numbers are never reused." },
       { label: "Edit ADR-0001's Decision section to say OpenNext", description: "Rewriting an accepted ADR makes the history misleading." }
     ]
@@ -217,7 +217,7 @@ Superseded (2026-12-16) — the site moved to Vercel's Git integration
   {
     question: "Which of these MiniBank changes needs an ADR?",
     options: [
-      { label: "Switching transfer notifications from a direct SMS call to an outbox and relay", description: "It changes failure modes and delivery guarantees, and is hard to reverse.", correct: true },
+      { label: "Moving notifications to an outbox and relay", description: "Switching transfer notifications from a direct SMS call to an outbox and relay. It changes failure modes and delivery guarantees, and is hard to reverse.", correct: true },
       { label: "Renaming a private helper inside TransferService", description: "Trivial and easy to reverse; the PR description is enough." },
       { label: "Fixing a typo in an error message", description: "No architectural trade-off is involved." }
     ]
@@ -225,7 +225,7 @@ Superseded (2026-12-16) — the site moved to Vercel's Git integration
   {
     question: "An ADR for 'use REQUIRES_NEW for the audit log' lists only benefits. Which consequence is missing?",
     options: [
-      { label: "Each call needs a second database connection, which can exhaust the pool under load", description: "That is the known cost of REQUIRES_NEW (see the @Transactional lesson). Consequences must include costs.", correct: true },
+      { label: "Each call needs a second database connection", description: "Each call needs a second database connection, which can exhaust the pool under load. That is the known cost of REQUIRES_NEW (see the @Transactional lesson). Consequences must include costs.", correct: true },
       { label: "The audit row is rolled back with the transfer", description: "REQUIRES_NEW commits on its own, so the audit row survives a rollback." },
       { label: "There is no cost, so nothing is missing", description: "Every significant decision has a cost; an ADR without one is incomplete." }
     ]

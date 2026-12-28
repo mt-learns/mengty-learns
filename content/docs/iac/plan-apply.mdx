@@ -219,7 +219,7 @@ Exit code 2 means changes are pending (drift). First find out who added the rule
   {
     question: "Why does tofu plan run a refresh step before computing the diff?",
     options: [
-      { label: "To read the current attributes of tracked resources so the diff accounts for any manual changes", description: "Comparing config against stale state could miss out-of-band drift.", correct: true },
+      { label: "To include manual changes made in the cloud", description: "To read the current attributes of tracked resources so the diff accounts for any manual changes. Comparing config against stale state could miss out-of-band drift.", correct: true },
       { label: "To automatically rewrite your .tf files to match the cloud", description: "OpenTofu never modifies your .tf source files during plan." },
       { label: "To delete all resources not listed in variables.tf", description: "Refresh is read-only against providers and does not destroy resources." }
     ]
@@ -227,8 +227,8 @@ Exit code 2 means changes are pending (drift). First find out who added the rule
   {
     question: "What is the main benefit of running tofu apply tfplan with a saved plan file?",
     options: [
-      { label: "It executes the exact reviewed plan without recomputing a new diff", description: "And if state changed after the plan, apply refuses with 'Saved plan is stale'.", correct: true },
-      { label: "It skips state file updates", description: "tofu apply always updates state after applying changes." },
+      { label: "It runs exactly the plan you reviewed", description: "It executes the exact reviewed plan without recomputing a new diff. And if state changed after the plan, apply refuses with 'Saved plan is stale'.", correct: true },
+      { label: "It skips the update of the state file", description: "tofu apply always updates state after applying changes." },
       { label: "It bypasses provider authentication", description: "Providers still authenticate to execute the planned API calls." }
     ]
   },

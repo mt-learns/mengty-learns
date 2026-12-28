@@ -193,7 +193,7 @@ Look at `.github/workflows/` in **this repository** as a real-world example of w
   {
     question: "A team pinned trivy-action to a commit SHA from 2024. In March 2026 the tags were hijacked. Were they safe?",
     options: [
-      { label: "Not fully: that old commit called setup-trivy by tag, and those tags were hijacked too", description: "Pinning protects only what is pinned; check what the pinned code pulls in.", correct: true },
+      { label: "Not fully: it called another action by tag", description: "Not fully: that old commit called setup-trivy by tag, and those tags were hijacked too. Pinning protects only what is pinned; check what the pinned code pulls in.", correct: true },
       { label: "Yes: any SHA pin is always safe", description: "The SHA was fixed, but the code at that SHA fetched another action by tag." },
       { label: "No: SHA pins never help", description: "Users on a recent SHA were not affected." }
     ]
@@ -201,7 +201,7 @@ Look at `.github/workflows/` in **this repository** as a real-world example of w
   {
     question: "Why is actions/checkout@v4.2.2 weaker than pinning to a 40-character commit SHA?",
     options: [
-      { label: "Git tags can be moved to point to a different commit if the upstream repo is compromised", description: "Only a full commit SHA is cryptographically immutable.", correct: true },
+      { label: "A tag can be moved to another commit", description: "Git tags can be moved to point to a different commit if the upstream repo is compromised. Only a full commit SHA is cryptographically immutable.", correct: true },
       { label: "GitHub Actions does not support semver patch tags", description: "GitHub Actions supports tags, they are just mutable." },
       { label: "Patch tags skip pnpm-lock.yaml checks", description: "Action pinning is independent of pnpm-lock.yaml." }
     ]
@@ -209,7 +209,7 @@ Look at `.github/workflows/` in **this repository** as a real-world example of w
   {
     question: "What problem does an SBOM solve during a newly disclosed zero-day vulnerability (like Log4Shell)?",
     options: [
-      { label: "It lets you query an exact inventory of direct and transitive dependencies across all built artifacts", description: "SBOMs (CycloneDX/SPDX) tell you immediately which services ship the affected package version.", correct: true },
+      { label: "It shows which builds contain the bad package", description: "It lets you query an exact inventory of direct and transitive dependencies across all built artifacts. SBOMs (CycloneDX/SPDX) tell you immediately which services ship the affected package version.", correct: true },
       { label: "It automatically patches vulnerable code at runtime", description: "An SBOM is an inventory, not a runtime patcher." },
       { label: "It replaces TLS certificates in CI", description: "SBOMs document software components, not TLS." }
     ]

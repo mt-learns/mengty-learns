@@ -182,7 +182,7 @@ In March 2026, attackers force-pushed most tags of `aquasecurity/trivy-action` (
   {
     question: "Why should a Kubernetes cluster run Kyverno admission policies even if Trivy and Cosign already run in CI?",
     options: [
-      { label: "Admission control enforces signatures and Pod security at the cluster boundary, blocking any manual or out-of-band deployment that bypassed CI", description: "CI gates only protect builds that ran through CI; Kyverno protects the cluster itself.", correct: true },
+      { label: "It also blocks deployments that never went through CI", description: "Admission control enforces signatures and Pod security at the cluster boundary, blocking any manual or out-of-band deployment that bypassed CI. CI gates only protect builds that ran through CI; Kyverno protects the cluster itself.", correct: true },
       { label: "Kyverno replaces Trivy by compiling source code inside the cluster", description: "Kyverno evaluates admission policies on Kubernetes manifests and signatures; it does not build or run SAST." },
       { label: "Cosign signatures are only valid for 60 seconds after CI finishes", description: "Cosign signatures do not expire in 60 seconds; admission control is needed to verify them at deploy time." }
     ]

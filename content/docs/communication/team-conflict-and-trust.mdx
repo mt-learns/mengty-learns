@@ -189,7 +189,7 @@ When engineers fear looking wrong, they stop asking *"Wait—does this migration
   {
     question: "Two engineers have spent 15 comments on a PR arguing whether a new index or an in-memory cache will be faster. What breaks the deadlock fastest?",
     options: [
-      { label: "Run a quick benchmark on realistic data or hop on a 10-minute call to agree on criteria", description: "Evidence and live conversation beat endless text debates.", correct: true },
+      { label: "Run a quick benchmark on realistic data", description: "Run a quick benchmark on realistic data or hop on a 10-minute call to agree on criteria. Evidence and live conversation beat endless text debates.", correct: true },
       { label: "Leave the PR open for two weeks until one gives up", description: "Stalled PRs block delivery and hurt morale." },
       { label: "Ask a third person to pick whichever engineer they like more", description: "Decisions should be based on trade-offs, not popularity." }
     ]
@@ -197,7 +197,7 @@ When engineers fear looking wrong, they stop asking *"Wait—does this migration
   {
     question: "What question belongs in a blameless postmortem?",
     options: [
-      { label: "'What missing check or safeguard allowed this bad config to reach production?'", description: "Focuses on strengthening the system.", correct: true },
+      { label: "'Which check was missing before production?'", description: "'What missing check or safeguard allowed this bad config to reach production?' Focuses on strengthening the system.", correct: true },
       { label: "'Which engineer forgot to read the checklist?'", description: "Blaming individuals makes people hide future mistakes." },
       { label: "'Who should we restrict from deploying?'", description: "Fixing automation and guardrails scales better than blame." }
     ]
@@ -205,7 +205,7 @@ When engineers fear looking wrong, they stop asking *"Wait—does this migration
   {
     question: "Which statement matches Amy Edmondson's idea of psychological safety?",
     options: [
-      { label: "People believe they can admit a mistake or disagree without being punished or humiliated", description: "It is a shared belief that the team is safe for interpersonal risk taking.", correct: true },
+      { label: "People can admit a mistake without punishment", description: "People believe they can admit a mistake or disagree without being punished or humiliated. It is a shared belief that the team is safe for interpersonal risk taking.", correct: true },
       { label: "Everyone is always polite and avoids disagreement", description: "Safety makes honest disagreement easier, not rarer." },
       { label: "Nobody is ever held responsible for their work", description: "Safe teams still keep high standards; Project Aristotle also lists dependability." }
     ]

@@ -244,7 +244,7 @@ final class Defaults {
   {
     question: "Spot the bug: accountRepository.findById(id).orElse(createDefaultAccount()) when the account exists. What happens?",
     options: [
-      { label: "createDefaultAccount() still runs, and may insert an extra row", description: "Right. orElse evaluates its argument first. Use orElseGet.", correct: true },
+      { label: "createDefaultAccount() still runs", description: "Right. createDefaultAccount() still runs, and may insert an extra row. orElse evaluates its argument first. Use orElseGet.", correct: true },
       { label: "createDefaultAccount() is skipped", description: "Wrong. That is orElseGet's behaviour." },
       { label: "It throws NoSuchElementException", description: "Wrong. orElse never throws; get() on an empty Optional does." }
     ]
@@ -260,8 +260,8 @@ final class Defaults {
   {
     question: "You compute a running balance that must stop at the first negative value. Stream or loop?",
     options: [
-      { label: "A loop: each step depends on the last, and you need to stop early", description: "Right. A loop shows the state and the break clearly.", correct: true },
-      { label: "A parallel stream, for speed", description: "Wrong. The order matters, and parallel streams can't share a running total safely." },
+      { label: "A loop, because it must stop early", description: "Right. A loop: each step depends on the last, and you need to stop early. A loop shows the state and the break clearly.", correct: true },
+      { label: "A parallel stream, for more speed", description: "Wrong. The order matters, and parallel streams can't share a running total safely." },
       { label: "A stream with reduce", description: "Wrong. reduce can't stop early, and a stateful accumulator breaks its rules." }
     ]
   }

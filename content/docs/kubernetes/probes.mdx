@@ -246,7 +246,7 @@ containers:
   {
     question: "A Pod's readinessProbe fails 3 times, while its livenessProbe continues to pass. What happens?",
     options: [
-      { label: "The container keeps running, Ready becomes False, and the EndpointSlice marks the Pod not ready", description: "Readiness failures stop new Service traffic without killing the container.", correct: true },
+      { label: "It keeps running but gets no new traffic", description: "The container keeps running, Ready becomes False, and the EndpointSlice marks the Pod not ready. Readiness failures stop new Service traffic without killing the container.", correct: true },
       { label: "kubelet immediately kills and restarts the container", description: "Only livenessProbe (or startupProbe) failures restart a container." },
       { label: "The Deployment deletes the Pod permanently", description: "Deployments do not delete unready Pods; they keep them running so they can recover." }
     ]
@@ -254,7 +254,7 @@ containers:
   {
     question: "Why is querying Postgres inside a livenessProbe usually an anti-pattern?",
     options: [
-      { label: "A brief Postgres outage makes every Pod fail liveness and restart simultaneously, worsening the recovery storm", description: "Keep liveness checks local to the process; restarting healthy app Pods won't fix Postgres.", correct: true },
+      { label: "One Postgres outage would restart every Pod", description: "A brief Postgres outage makes every Pod fail liveness and restart simultaneously, worsening the recovery storm. Keep liveness checks local to the process; restarting healthy app Pods won't fix Postgres.", correct: true },
       { label: "kubelet cannot run HTTP probes on ports other than 80", description: "kubelet probes any configured container port." },
       { label: "livenessProbe only supports TCP sockets", description: "livenessProbe supports HTTP GET, gRPC, TCP, and exec." }
     ]
@@ -262,7 +262,7 @@ containers:
   {
     question: "A MiniBank Pod gets SIGTERM during a rollout. What does /actuator/health/readiness return while it drains?",
     options: [
-      { label: "OUT_OF_SERVICE (REFUSING_TRAFFIC), so it leaves the Service endpoints", description: "Spring Boot changes readiness on shutdown; liveness stays UP.", correct: true },
+      { label: "OUT_OF_SERVICE, so traffic stops", description: "OUT_OF_SERVICE (REFUSING_TRAFFIC), so it leaves the Service endpoints. Spring Boot changes readiness on shutdown; liveness stays UP.", correct: true },
       { label: "DOWN on liveness, so the kubelet restarts it", description: "A restart during shutdown would cut requests; liveness stays UP." },
       { label: "Nothing changes until the JVM exits", description: "Spring publishes a readiness change at the start of shutdown." }
     ]

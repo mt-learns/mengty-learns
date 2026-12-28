@@ -223,7 +223,7 @@ class TransferAlertsTest {
     question: "Which test name is best?",
     options: [
       { label: "frozenAccountRefusesDebit", description: "Right. It states the behaviour.", correct: true },
-      { label: "testDebit3", description: "Wrong. It says nothing about what broke when it fails." },
+      { label: "testDebitNumberThree", description: "Wrong. It says nothing about what broke when it fails." },
       { label: "debitTest", description: "Wrong. It names the method, not the behaviour or the expected result." }
     ]
   },
@@ -246,7 +246,7 @@ class TransferAlertsTest {
   {
     question: "When is Mockito verify the right tool?",
     options: [
-      { label: "When the behaviour is the call, such as one SMS sent for a large transfer", description: "Right. Verify outcomes that matter to the business.", correct: true },
+      { label: "When the call itself is the result you want", description: "Right. When the behaviour is the call, such as one SMS sent for a large transfer. Verify outcomes that matter to the business.", correct: true },
       { label: "For every method the class calls internally", description: "Wrong. Over-verifying ties the test to the code's shape and breaks on refactors." },
       { label: "To check the return value of a pure function", description: "Wrong. Assert the returned value with assertThat instead." }
     ]

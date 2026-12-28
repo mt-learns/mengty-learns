@@ -213,8 +213,8 @@ git bisect reset
   {
     question: "Why reproduce a bug in a small test before writing a fix?",
     options: [
-      { label: "You can trigger it on demand and see when the fix really works", description: "Without it, you can't tell a fix from a hidden symptom.", correct: true },
-      { label: "It runs git bisect for you", description: "You run git bisect separately." },
+      { label: "You can see when the fix really works", description: "You can trigger it on demand and see when the fix really works. Without it, you can't tell a fix from a hidden symptom.", correct: true },
+      { label: "It lets git bisect run without your help", description: "You run git bisect separately." },
       { label: "It clears caches", description: "A test doesn't clear caches." }
     ]
   },
@@ -229,16 +229,16 @@ git bisect reset
   {
     question: "new BigDecimal(\"0.00\").equals(BigDecimal.ZERO) returns false. Which rule would have found this fastest?",
     options: [
-      { label: "Quit Thinking and Look: log the real value and the result", description: "Seeing 0.00 next to false points straight at scale.", correct: true },
+      { label: "Quit Thinking and Look", description: "Quit Thinking and Look: log the real value and the result. Seeing 0.00 next to false points straight at scale.", correct: true },
       { label: "Get a Fresh View", description: "Useful when stuck, but looking at the data comes first." },
-      { label: "Restart the server", description: "Changes nothing about the comparison." }
+      { label: "Check the Plug First", description: "Changes nothing about the comparison." }
     ]
   },
   {
     question: "Your fix works, but you didn't add a test. What is the risk? (refactoring safely)",
     options: [
-      { label: "A later refactor brings the bug back and nothing notices", description: "A regression test pins the fixed behaviour.", correct: true },
-      { label: "None, the code is fixed", description: "Code changes; without a test, the fix isn't protected." },
+      { label: "A later change can bring the bug back", description: "A later refactor brings the bug back and nothing notices. A regression test pins the fixed behaviour.", correct: true },
+      { label: "None, because the code is fixed now", description: "Code changes; without a test, the fix isn't protected." },
       { label: "The build will fail", description: "Missing tests don't fail a build." }
     ]
   }

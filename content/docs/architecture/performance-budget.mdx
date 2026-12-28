@@ -168,7 +168,7 @@ void transferStaysWithinQueryBudget() {
     {
       question: "Why is a query-count assertion a strong budget?",
       options: [
-        { label: "It catches N+1 loops in CI even with tiny test data", description: "The count grows with rows, so a loop fails the assertion whatever the data size.", correct: true },
+        { label: "It catches N+1 loops in CI", description: "It catches N+1 loops in CI even with tiny test data. The count grows with rows, so a loop fails the assertion whatever the data size.", correct: true },
         { label: "It replaces indexes", description: "Indexes make each query fast; the count catches extra round trips." },
         { label: "It measures front-end speed", description: "It runs against the backend and the ORM." },
       ],
@@ -184,15 +184,15 @@ void transferStaysWithinQueryBudget() {
     {
       question: "The budget check only prints a warning. What usually happens?",
       options: [
-        { label: "It gets ignored under deadline pressure, and performance drifts", description: "Only a check that fails the build stops small regressions adding up.", correct: true },
-        { label: "Lighthouse removes unused code", description: "Lighthouse reports and asserts; it doesn't change code." },
+        { label: "It gets ignored, and performance drifts", description: "It gets ignored under deadline pressure, and performance drifts. Only a check that fails the build stops small regressions adding up.", correct: true },
+        { label: "Lighthouse removes the unused code for you", description: "Lighthouse reports and asserts; it doesn't change code." },
         { label: "The CDN stops caching", description: "CI settings don't affect the CDN." },
       ],
     },
     {
       question: "A list query is slow. EXPLAIN shows a Seq Scan on 2 million rows for WHERE account_id = ?. What is the likely fix? (earlier topic: indexing)",
       options: [
-        { label: "An index on account_id (plus the sort column)", description: "An index lets PostgreSQL find the rows without reading the whole table.", correct: true },
+        { label: "An index on account_id", description: "An index on account_id (plus the sort column). An index lets PostgreSQL find the rows without reading the whole table.", correct: true },
         { label: "More app server instances", description: "The time is spent in the database, not the app." },
         { label: "A bigger connection pool", description: "More connections don't make one scan faster and can add contention." },
       ],

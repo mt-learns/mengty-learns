@@ -113,7 +113,7 @@ Dara uses a mobile banking app. One request, `POST /api/v1/transfers`, touches m
   {
     question: "A customer with a valid token reads another customer's statement by changing an id. Which risk is this?",
     options: [
-      { label: "Broken access control (object level)", description: "The caller is known, but nobody checked the object belongs to them.", correct: true },
+      { label: "Broken access control", description: "The caller is known, but nobody checked the object belongs to them.", correct: true },
       { label: "Authentication failure", description: "Authentication worked: the token was valid." },
       { label: "Injection", description: "Nothing was interpreted as code; only an id changed." }
     ]

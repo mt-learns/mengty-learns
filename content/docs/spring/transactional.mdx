@@ -357,7 +357,7 @@ A single SQL statement is already atomic. Read-only endpoints need at most `read
   {
     question: "An audit row must survive a rolled-back transfer. REQUIRES_NEW does it. What is the cost?",
     options: [
-      { label: "A second pool connection per call, which can exhaust the pool under load", description: "The outer transaction keeps its connection while suspended.", correct: true },
+      { label: "A second pool connection for each call", description: "A second pool connection per call, which can exhaust the pool under load. The outer transaction keeps its connection while suspended.", correct: true },
       { label: "None: it reuses the same connection", description: "It needs its own connection because it commits independently." },
       { label: "The audit row is lost if the transfer commits", description: "The inner transaction commits on its own, whatever the outer does." }
     ]

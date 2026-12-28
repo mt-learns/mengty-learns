@@ -169,7 +169,7 @@ PostgreSQL refuses `CREATE INDEX CONCURRENTLY` inside a transaction block, and F
   {
     question: "Spot the bug: V9 contains CREATE TABLE fee_rule (...); and CREATE INDEX CONCURRENTLY idx_fee ON transfer (fee); The deploy fails. Why?",
     options: [
-      { label: "CONCURRENTLY can't run in a transaction, and the file mixes it with a transactional statement", description: "Put the concurrent index alone in its own migration.", correct: true },
+      { label: "CONCURRENTLY can't run in a transaction", description: "CONCURRENTLY can't run in a transaction, and the file mixes it with a transactional statement. Put the concurrent index alone in its own migration.", correct: true },
       { label: "Flyway doesn't support CREATE TABLE", description: "It runs any SQL your database accepts." },
       { label: "Indexes must be in repeatable migrations", description: "Indexes are normal versioned changes." }
     ]
@@ -177,7 +177,7 @@ PostgreSQL refuses `CREATE INDEX CONCURRENTLY` inside a transaction block, and F
   {
     question: "Drop the old column in the same release that switches the app to the new one: good idea in a rolling deploy?",
     options: [
-      { label: "No: old instances still run and read the old column; drop it in a later release", description: "Contract only after no running code uses the old shape.", correct: true },
+      { label: "No: old instances still read that column", description: "No: old instances still run and read the old column; drop it in a later release. Contract only after no running code uses the old shape.", correct: true },
       { label: "Yes: the migration runs before the new app starts", description: "Old instances keep serving traffic during the rollout." },
       { label: "Yes, if the migration is fast", description: "Speed doesn't help old code that still needs the column." }
     ]

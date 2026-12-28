@@ -257,7 +257,7 @@ A **saga** chains local transactions across services with events, and undoes ear
   {
     question: "Why does transferRepo.save(t) followed by kafka.send(event) fail in production?",
     options: [
-      { label: "A crash between the two leaves a committed transfer with no event", description: "Two writes to two systems can't be atomic without an outbox (or 2PC).", correct: true },
+      { label: "A crash between them leaves a transfer with no event", description: "Two writes to two systems can't be atomic without an outbox (or 2PC).", correct: true },
       { label: "Kafka rejects events from Java services", description: "Kafka accepts any client; the bug is the gap between the writes." },
       { label: "PostgreSQL publishes to Kafka on INSERT anyway", description: "Only if you set up CDC or a relay, which is the outbox pattern." }
     ]
@@ -265,15 +265,15 @@ A **saga** chains local transactions across services with events, and undoes ear
   {
     question: "The relay crashes after sending an event but before setting published_at. What happens, and what protects the consumer?",
     options: [
-      { label: "The event is sent again; the consumer's inbox (unique message id) skips it", description: "The outbox is at-least-once; the inbox makes the effect happen once.", correct: true },
-      { label: "The event is lost", description: "The row is still unpublished, so the relay picks it up again." },
+      { label: "It is sent again; the consumer's inbox skips it", description: "The event is sent again; the consumer's inbox (unique message id) skips it. The outbox is at-least-once; the inbox makes the effect happen once.", correct: true },
+      { label: "The event is lost, and nothing tells the consumer", description: "The row is still unpublished, so the relay picks it up again." },
       { label: "PostgreSQL rolls back the broker send", description: "A database rollback can't undo a message already sent to another system." }
     ]
   },
   {
     question: "Outbox.add is @Transactional(propagation = MANDATORY). What happens if a controller calls it directly, with no transaction? (Uses propagation from @Transactional.)",
     options: [
-      { label: "It throws, so an event can't be saved without its business change", description: "MANDATORY requires an active transaction and never starts one.", correct: true },
+      { label: "It throws, so nothing is saved", description: "It throws, so an event can't be saved without its business change. MANDATORY requires an active transaction and never starts one.", correct: true },
       { label: "It starts a new transaction and saves the event", description: "That is REQUIRED or REQUIRES_NEW." },
       { label: "It saves the event without a transaction", description: "That is SUPPORTS." }
     ]

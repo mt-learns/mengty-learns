@@ -276,16 +276,16 @@ Explain each, and fix it.
   {
     question: "A customer doesn't see their own payment right after paying. Which fix is correct?",
     options: [
-      { label: "Read from the primary (or a caught-up replica) right after this user's write", description: "That gives read-your-writes.", correct: true },
-      { label: "Add more replicas", description: "More replicas don't make any one of them less stale." },
+      { label: "Read from the primary right after the write", description: "Read from the primary (or a caught-up replica) right after this user's write. That gives read-your-writes.", correct: true },
+      { label: "Add more replicas to share the read load", description: "More replicas don't make any one of them less stale." },
       { label: "Shard the database", description: "Sharding scales writes; it doesn't fix replica lag." }
     ]
   },
   {
     question: "Earlier topic (partitioning): you need to drop 7-year-old ledger data quickly on ONE server. What do you use?",
     options: [
-      { label: "PostgreSQL range partitioning by month, then drop old partitions", description: "Partitioning works inside one server; no sharding needed.", correct: true },
-      { label: "Shard by date", description: "Sharding spreads over servers and makes today's shard hot." },
+      { label: "Partition by month, then drop old partitions", description: "Partitioning works inside one server; no sharding needed.", correct: true },
+      { label: "Shard by date, then switch off the old shard", description: "Sharding spreads over servers and makes today's shard hot." },
       { label: "A read replica", description: "A replica copies all data; it doesn't help deletion." }
     ]
   }

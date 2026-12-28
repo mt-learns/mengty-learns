@@ -151,16 +151,16 @@ export function TransferSent() {
   {
     question: "Why avoid animating height or width?",
     options: [
-      { label: "They force layout on every frame, which causes jank", description: "transform and opacity can skip layout and paint.", correct: true },
-      { label: "Tailwind forbids it", description: "Tailwind allows it; the browser cost is the issue." },
+      { label: "They force layout on every frame", description: "They force layout on every frame, which causes jank. transform and opacity can skip layout and paint.", correct: true },
+      { label: "Tailwind forbids those utilities", description: "Tailwind allows it; the browser cost is the issue." },
       { label: "Screen readers stop working", description: "Performance is the issue, not screen readers." }
     ]
   },
   {
     question: "The user has prefers-reduced-motion: reduce. What should the confirm sheet do?",
     options: [
-      { label: "Appear with a fade or instantly, without sliding", description: "Keep the change visible, drop the large movement.", correct: true },
-      { label: "Slide as usual", description: "That ignores the user's setting." },
+      { label: "Appear without sliding", description: "Appear with a fade or instantly, without sliding. Keep the change visible, drop the large movement.", correct: true },
+      { label: "Slide in as usual", description: "That ignores the user's setting." },
       { label: "Never appear", description: "The function must still work; only motion changes." }
     ]
   },

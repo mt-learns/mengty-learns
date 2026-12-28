@@ -244,8 +244,8 @@ If a provider's hosted page collects the card and you store only tokens, most of
   {
     question: "A product owner wants to keep the CVV, encrypted with a KMS key, to speed up repeat payments. What do you say?",
     options: [
-      { label: "No: SAD, including the CVV, must not be stored after authorization, even if encrypted", description: "PCI DSS 3.3.1 and 3.3.1.2. Use the provider's stored-card token instead.", correct: true },
-      { label: "Yes, if the KMS key is rotated yearly", description: "Key management doesn't make storing SAD allowed." },
+      { label: "No: it must not be stored, even encrypted", description: "No: SAD, including the CVV, must not be stored after authorization, even if encrypted. PCI DSS 3.3.1 and 3.3.1.2. Use the provider's stored-card token instead.", correct: true },
+      { label: "Yes, if the KMS key is rotated every year", description: "Key management doesn't make storing SAD allowed." },
       { label: "Yes, for up to 90 days", description: "There is no retention window for SAD after authorization." }
     ]
   },
@@ -260,17 +260,17 @@ If a provider's hosted page collects the card and you store only tokens, most of
   {
     question: "How long must audit logs be retained under 10.5.1?",
     options: [
-      { label: "At least 12 months, the latest 3 months immediately available", description: "This is the requirement's exact split.", correct: true },
-      { label: "90 days", description: "That is only the immediately-available part." },
+      { label: "At least 12 months", description: "At least 12 months, the latest 3 months immediately available. This is the requirement's exact split.", correct: true },
+      { label: "At least 90 days", description: "That is only the immediately-available part." },
       { label: "7 years", description: "Local banking or tax law may ask for longer, but PCI DSS says 12 months minimum." }
     ]
   },
   {
     question: "Earlier topic: why is a keyed hash (HMAC) required instead of plain SHA-256 for a PAN?",
     options: [
-      { label: "A PAN has few unknown digits, so a plain hash can be brute-forced; a secret key stops that", description: "3.5.1.1 requires keyed cryptographic hashes with key management.", correct: true },
+      { label: "A plain hash of a PAN can be guessed", description: "A PAN has few unknown digits, so a plain hash can be brute-forced; a secret key stops that. 3.5.1.1 requires keyed cryptographic hashes with key management.", correct: true },
       { label: "SHA-256 is broken", description: "SHA-256 is still strong; the input space is the problem." },
-      { label: "HMAC can be reversed when needed", description: "No hash can be reversed; use tokens or encryption if you must get the PAN back." }
+      { label: "HMAC can be reversed when it's needed", description: "No hash can be reversed; use tokens or encryption if you must get the PAN back." }
     ]
   }
 ]} />
