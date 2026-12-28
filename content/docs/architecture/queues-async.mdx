@@ -246,7 +246,7 @@ If the method throws, the transaction rolls back (key and fee together), the off
   {
     question: "A worker sends the SMS, then crashes before the ack. What does an at-least-once broker do?",
     options: [
-      { label: "Delivers the message again, so the SMS may go twice unless the consumer dedupes", description: "The broker can't tell 'done but not acked' from 'never done'.", correct: true },
+      { label: "Delivers it again, so the SMS may go twice", description: "Delivers the message again, so the SMS may go twice unless the consumer dedupes. The broker can't tell 'done but not acked' from 'never done'.", correct: true },
       { label: "Drops the message, because the SMS was already sent", description: "That is at-most-once behaviour; the broker never saw an ack." },
       { label: "Moves it straight to the DLQ", description: "The DLQ is for messages that fail many times, not for one missing ack." }
     ]
@@ -254,7 +254,7 @@ If the method throws, the transaction rolls back (key and fee together), the off
   {
     question: "Which consumer is safe against both a crash and two concurrent deliveries of the same message?",
     options: [
-      { label: "Insert the message ID under a unique key, then post the fee, in one transaction", description: "A crash rolls back both; a racing duplicate waits on the key and inserts 0 rows.", correct: true },
+      { label: "Insert the message ID and post the fee in one transaction", description: "Insert the message ID under a unique key, then post the fee, in one transaction. A crash rolls back both; a racing duplicate waits on the key and inserts 0 rows.", correct: true },
       { label: "Check a Redis set, post the fee, then add the ID to Redis", description: "Check-then-act across two stores: a crash between them repeats the fee." },
       { label: "Rely on Kafka exactly-once", description: "It covers Kafka-to-Kafka only, not your database write." }
     ]
@@ -262,8 +262,8 @@ If the method throws, the transaction rolls back (key and fee together), the off
   {
     question: "The transfer service saves a transfer and then calls kafka.send(). What is the problem, and the fix? (earlier topic: transactions)",
     options: [
-      { label: "A dual write: a crash can lose the event; write an outbox row in the same transaction", description: "The outbox row commits or rolls back with the transfer, and a relay publishes it.", correct: true },
-      { label: "None, if send() is inside @Transactional", description: "Kafka does not join the database transaction; the send can succeed while the DB rolls back." },
+      { label: "A crash can lose the event; use an outbox row", description: "A dual write: a crash can lose the event; write an outbox row in the same transaction. The outbox row commits or rolls back with the transfer, and a relay publishes it.", correct: true },
+      { label: "None, as long as send() is inside @Transactional", description: "Kafka does not join the database transaction; the send can succeed while the DB rolls back." },
       { label: "Use REQUIRES_NEW for the send", description: "That still leaves two separate systems with no shared commit." }
     ]
   },

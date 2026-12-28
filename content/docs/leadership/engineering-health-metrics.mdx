@@ -140,7 +140,7 @@ The authors argue productivity can't be captured by one metric. They advise usin
   {
     question: "Deployment frequency doubled, but rollbacks and hotfixes tripled. Which DORA group warns you?",
     options: [
-      { label: "Instability (change fail rate and deployment rework rate)", description: "DORA pairs throughput with instability so speed doesn't hide failures.", correct: true },
+      { label: "Instability metrics", description: "Instability (change fail rate and deployment rework rate). DORA pairs throughput with instability so speed doesn't hide failures.", correct: true },
       { label: "Story point velocity", description: "Story points measure estimation, not production stability." },
       { label: "Lines of code per commit", description: "Not a DORA metric, and it says nothing about reliability." }
     ]
@@ -156,8 +156,8 @@ The authors argue productivity can't be captured by one metric. They advise usin
   {
     question: "Why avoid ranking engineers by PRs merged?",
     options: [
-      { label: "It invites gaming and discourages reviews, mentoring and unblocking", description: "Metrics should expose system bottlenecks, not set teammates against each other.", correct: true },
-      { label: "Git hosts can't count PRs", description: "They can; the problem is behaviour, not tooling." },
+      { label: "It invites gaming and discourages reviews", description: "Metrics should expose system bottlenecks, not set teammates against each other.", correct: true },
+      { label: "Git hosts can't count PRs in a reliable way", description: "They can; the problem is behaviour, not tooling." },
       { label: "PR count equals recovery time", description: "PR count is activity, not recovery." }
     ]
   }

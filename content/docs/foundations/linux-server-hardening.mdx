@@ -204,7 +204,7 @@ In `/etc/apt/apt.conf.d/50unattended-upgrades`, optionally set `Unattended-Upgra
   {
     question: "You set PasswordAuthentication no in /etc/ssh/sshd_config, but password logins still work on an Ubuntu 24.04 cloud VPS. What is the most likely cause?",
     options: [
-      { label: "A drop-in file like /etc/ssh/sshd_config.d/50-cloud-init.conf sets PasswordAuthentication yes before your line is read", description: "OpenSSH applies the first matching directive; put your rules in 00-hardening.conf and verify with sshd -T.", correct: true },
+      { label: "A drop-in file sets it to yes before your line", description: "A drop-in file like /etc/ssh/sshd_config.d/50-cloud-init.conf sets PasswordAuthentication yes before your line is read. OpenSSH applies the first matching directive; put your rules in 00-hardening.conf and verify with sshd -T.", correct: true },
       { label: "OpenSSH 9.6 ignores PasswordAuthentication unless PermitRootLogin is yes", description: "PermitRootLogin and PasswordAuthentication are independent directives." },
       { label: "unattended-upgrades resets sshd_config every hour", description: "unattended-upgrades only installs package updates." }
     ]
@@ -212,7 +212,7 @@ In `/etc/apt/apt.conf.d/50unattended-upgrades`, optionally set `Unattended-Upgra
   {
     question: "Why should you keep your current SSH terminal open when testing a new sshd_config change?",
     options: [
-      { label: "If a typo or missing key blocks new logins, your existing session lets you revert the config without console recovery", description: "Always verify a second connection before closing the active session.", correct: true },
+      { label: "You can still revert if new logins are blocked", description: "If a typo or missing key blocks new logins, your existing session lets you revert the config without console recovery. Always verify a second connection before closing the active session.", correct: true },
       { label: "systemd refuses to reload sshd while only one terminal is open", description: "systemd reloads sshd regardless of active sessions." },
       { label: "SSH keys are only generated when two terminals are connected", description: "Keys are generated locally with ssh-keygen." }
     ]

@@ -273,7 +273,7 @@ class TransferFees {
   {
     question: "You must change a 200-line billing method that has no tests. What is the safest first step?",
     options: [
-      { label: "Write characterization tests for its current outputs", description: "They catch accidental behaviour changes during the refactor.", correct: true },
+      { label: "Write tests for what it does today", description: "Write characterization tests for its current outputs. They catch accidental behaviour changes during the refactor.", correct: true },
       { label: "Rewrite it from scratch in a new class", description: "Without tests you lose hidden edge cases." },
       { label: "Add the new feature at the same time", description: "Mixing feature and refactor makes regressions hard to find." }
     ]
@@ -281,7 +281,7 @@ class TransferFees {
   {
     question: "Your characterization test shows the fee at exactly 1000 is 0.50, which looks wrong. What should the test assert?",
     options: [
-      { label: "0.50, today's behaviour; fix it later in its own commit", description: "The test pins what is, not what should be.", correct: true },
+      { label: "0.50, today's behaviour", description: "0.50, today's behaviour; fix it later in its own commit. The test pins what is, not what should be.", correct: true },
       { label: "The value you think is right", description: "Then the test fails before you change anything, and pins nothing." },
       { label: "Skip that case", description: "Boundaries are where refactors break things." }
     ]
@@ -289,7 +289,7 @@ class TransferFees {
   {
     question: "Which is a seam in Feathers' sense?",
     options: [
-      { label: "A TransferLog interface passed into the constructor, so a test can pass a fake", description: "You alter behaviour without editing TransferFees.", correct: true },
+      { label: "A TransferLog interface in the constructor", description: "A TransferLog interface passed into the constructor, so a test can pass a fake. You alter behaviour without editing TransferFees.", correct: true },
       { label: "A private static method", description: "You can't replace it without editing the class." },
       { label: "A code comment marking where to change things", description: "A comment changes no behaviour." }
     ]

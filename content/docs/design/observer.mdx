@@ -441,7 +441,7 @@ Always return an `unsubscribe` function from `subscribe()`, and wrap each observ
   {
     question: "How does the classic Observer pattern differ from Pub/Sub with a message broker?",
     options: [
-      { label: "Observer invokes registered subscribers directly in-process, whereas Pub/Sub decouples them through a broker", description: "In Observer the Subject maintains the subscriber list; in Pub/Sub a broker routes messages asynchronously.", correct: true },
+      { label: "Observer calls subscribers directly, with no broker", description: "Observer invokes registered subscribers directly in-process, whereas Pub/Sub decouples them through a broker. In Observer the Subject maintains the subscriber list; in Pub/Sub a broker routes messages asynchronously.", correct: true },
       { label: "Observer only supports one subscriber at a time", description: "Observer is specifically a one-to-many pattern supporting multiple subscribers." },
       { label: "Pub/Sub requires inheritance between Publisher and Subscriber", description: "Pub/Sub has even looser coupling than Observer—neither side imports the other." }
     ]
@@ -449,7 +449,7 @@ Always return an `unsubscribe` function from `subscribe()`, and wrap each observ
   {
     question: "Why should subscribe() return an unsubscribe handle (a Runnable in Java, a function in TypeScript)?",
     options: [
-      { label: "Callers can detach the listener cleanly during teardown without holding a separate reference to the observer", description: "Right. This prevents memory leaks and stale notifications when components or jobs shut down.", correct: true },
+      { label: "Callers can detach the listener cleanly", description: "Right. Callers can detach the listener cleanly during teardown without holding a separate reference to the observer. This prevents memory leaks and stale notifications when components or jobs shut down.", correct: true },
       { label: "It forces all observers to run asynchronously", description: "Wrong. Returning a cleanup handle does not change synchronous vs asynchronous execution." },
       { label: "It guarantees observers run in alphabetical order", description: "Wrong. A list or Set runs listeners in the order they subscribed, not in alphabetical order." }
     ]

@@ -233,7 +233,7 @@ private void applyInterest(Account account) {
   {
     question: "An assistant suggests a Spring method that your IDE can't find after an upgrade. What do you do?",
     options: [
-      { label: "Check the reference docs and Javadoc for the version you actually use", description: "Training data can lag behind new major versions.", correct: true },
+      { label: "Check the docs for the version you use", description: "Check the reference docs and Javadoc for the version you actually use. Training data can lag behind new major versions.", correct: true },
       { label: "Add @SuppressWarnings and move on", description: "A missing method won't compile; suppressing warnings changes nothing." },
       { label: "Downgrade the library to match the suggestion", description: "Check the current API before changing versions." }
     ]
@@ -241,15 +241,15 @@ private void applyInterest(Account account) {
   {
     question: "What must you remove before pasting a production stack trace into an assistant?",
     options: [
-      { label: "Tokens, connection strings, and customer data such as names and account numbers", description: "Secrets and personal data must not leave your systems (OWASP LLM02).", correct: true },
-      { label: "The Java version", description: "Tool versions are safe to share." },
+      { label: "Tokens and customer data", description: "Tokens, connection strings, and customer data such as names and account numbers. Secrets and personal data must not leave your systems (OWASP LLM02).", correct: true },
+      { label: "The Java version number", description: "Tool versions are safe to share." },
       { label: "Generic class names", description: "Structure is fine once secrets and data are removed." }
     ]
   },
   {
     question: "An interviewer asks you to explain a project you built with heavy AI help. What is the strongest answer?",
     options: [
-      { label: "Say you used an assistant, then explain the design, edge cases and tests yourself", description: "Honest, and it shows ownership.", correct: true },
+      { label: "Say so, then explain the design yourself", description: "Say you used an assistant, then explain the design, edge cases and tests yourself. Honest, and it shows ownership.", correct: true },
       { label: "Say you wrote everything without help", description: "Dishonest, and follow-up questions expose it." },
       { label: "Say the AI made the design choices", description: "It suggests you can't defend the code." }
     ]
@@ -257,7 +257,7 @@ private void applyInterest(Account account) {
   {
     question: "The AI draft puts @Transactional on a private method. What happens? (Spring @Transactional)",
     options: [
-      { label: "No transaction: the proxy can't intercept private methods", description: "Make it non-private (usually public) and call it from another bean.", correct: true },
+      { label: "No transaction starts", description: "No transaction: the proxy can't intercept private methods. Make it non-private (usually public) and call it from another bean.", correct: true },
       { label: "Spring starts a transaction as usual", description: "Spring proxies can't intercept private methods or self-calls." },
       { label: "The build fails", description: "It compiles and silently does nothing, which is worse." }
     ]

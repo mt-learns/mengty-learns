@@ -194,8 +194,8 @@ When a feature needs hundreds of lines, split it into steps that each keep `main
   {
     question: "What is the most important content of a PR description?",
     options: [
-      { label: "Why the change is needed, what changed, and how it was verified", description: "The diff shows syntax; only you can give intent and evidence.", correct: true },
-      { label: "A list of every file touched", description: "The review tool already lists files." },
+      { label: "Why it's needed and how you tested it", description: "Why the change is needed, what changed, and how it was verified. The diff shows syntax; only you can give intent and evidence.", correct: true },
+      { label: "A full list of every file you touched", description: "The review tool already lists files." },
       { label: "Only the ticket number", description: "Reviewers shouldn't need three tabs to understand the PR." }
     ]
   },
@@ -218,8 +218,8 @@ When a feature needs hundreds of lines, split it into steps that each keep `main
   {
     question: "Which first line works best as the squash commit? (git workflow)",
     options: [
-      { label: "fix(transfer): apply the daily limit to amount plus fee", description: "Conventional Commit: type, scope and a clear description.", correct: true },
-      { label: "Updates", description: "Says nothing." },
+      { label: "fix(transfer): include the fee in the limit", description: "fix(transfer): apply the daily limit to amount plus fee. Conventional Commit: type, scope and a clear description.", correct: true },
+      { label: "Updates to the transfer code and some tests", description: "Says nothing." },
       { label: "WIP final final", description: "Not a description of the change." }
     ]
   }

@@ -197,14 +197,14 @@ LIMIT 21;     -- size + 1
     question: "A customer has 50,000 entries. Which query stays fast on the last page?",
     options: [
       { label: "WHERE account_id = $1 AND id < $2 ORDER BY id DESC LIMIT 20", description: "The index jumps straight to the cursor.", correct: true },
-      { label: "ORDER BY id DESC LIMIT 20 OFFSET 49980", description: "It reads and throws away 49,980 rows." },
+      { label: "WHERE account_id = $1 ORDER BY id DESC LIMIT 20 OFFSET 49980", description: "It reads and throws away 49,980 rows." },
       { label: "ORDER BY random() LIMIT 20", description: "That sorts all 50,000 rows and returns a random page." }
     ]
   },
   {
     question: "Spot the bug: WHERE created_at < :lastCreatedAt ORDER BY created_at DESC LIMIT 20, where several rows share a timestamp.",
     options: [
-      { label: "Rows with the same timestamp as the last row are skipped", description: "Add a unique tie-breaker: (created_at, id) < (:c, :id) and ORDER BY created_at DESC, id DESC.", correct: true },
+      { label: "It skips rows with the same timestamp", description: "Rows with the same timestamp as the last row are skipped. Add a unique tie-breaker: (created_at, id) < (:c, :id) and ORDER BY created_at DESC, id DESC.", correct: true },
       { label: "It returns duplicates on every page", description: "Strict < skips ties; it doesn't repeat them." },
       { label: "Nothing; timestamps are always unique", description: "Batch jobs and coarse clocks create equal timestamps." }
     ]
@@ -212,8 +212,8 @@ LIMIT 21;     -- size + 1
   {
     question: "Product wants 'jump to page 57' on an admin screen with 3,000 rows. Keyset or OFFSET?",
     options: [
-      { label: "OFFSET is fine here: the table is small and random page access is a real need", description: "Keyset can't jump; OFFSET's cost is small at this size.", correct: true },
-      { label: "Keyset, always", description: "Keyset can't jump to an arbitrary page." },
+      { label: "OFFSET is fine for a small table", description: "OFFSET is fine here: the table is small and random page access is a real need. Keyset can't jump; OFFSET's cost is small at this size.", correct: true },
+      { label: "Keyset, because it is always faster", description: "Keyset can't jump to an arbitrary page." },
       { label: "Neither; load all rows in the browser", description: "That moves the cost to every client and leaks data you don't need to send." }
     ]
   }

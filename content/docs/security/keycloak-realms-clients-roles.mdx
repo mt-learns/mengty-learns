@@ -304,7 +304,7 @@ Plug it in with `JwtAuthenticationConverter.setJwtGrantedAuthoritiesConverter(ne
       question: "Why is creating dev, staging, and prod realms inside a single Keycloak instance discouraged?",
       options: [
         { label: "Keycloak only supports one realm per server", description: "Keycloak supports multiple realms, but sharing one server across environments is risky." },
-        { label: "A shared instance couples upgrades, restarts, and admin mistakes directly between staging and production", description: "Separate deployments per environment prevent test changes or outages from impacting production logins.", correct: true },
+        { label: "One mistake or upgrade can hit production too", description: "A shared instance couples upgrades, restarts, and admin mistakes directly between staging and production. Separate deployments per environment prevent test changes or outages from impacting production logins.", correct: true },
         { label: "Client roles cannot exist inside multiple realms", description: "Each realm has its own independent clients and roles." },
       ],
     },
@@ -319,8 +319,8 @@ Plug it in with `JwtAuthenticationConverter.setJwtGrantedAuthoritiesConverter(ne
     {
       question: "What does validating the 'aud' (audience) claim in a backend resource server prevent?",
       options: [
-        { label: "A valid token issued for another service from being replayed against your API", description: "Audience validation ensures the token was explicitly minted for this resource server.", correct: true },
-        { label: "SQL injection in PostgreSQL", description: "Parameterized queries prevent SQL injection, not JWT audience checks." },
+        { label: "Using a token that was made for another service", description: "A valid token issued for another service from being replayed against your API. Audience validation ensures the token was explicitly minted for this resource server.", correct: true },
+        { label: "SQL injection through the claims of the token", description: "Parameterized queries prevent SQL injection, not JWT audience checks." },
         { label: "Users from logging out", description: "Logout is handled via OIDC end-session endpoints and session revocation." },
       ],
     },

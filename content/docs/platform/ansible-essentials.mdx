@@ -123,7 +123,7 @@ From lowest to highest (the layers that matter daily):
   {
     question: "Why should you call `meta: flush_handlers` before running a post-deploy URI health check?",
     options: [
-      { label: "Handlers normally run at the end of a play, so the service would still be running the old version during the health check", description: "Flushing handlers ensures the service restarts before the health check verifies it.", correct: true },
+      { label: "So the check runs against the restarted service", description: "Handlers normally run at the end of a play, so the service would still be running the old version during the health check. Flushing handlers ensures the service restarts before the health check verifies it.", correct: true },
       { label: "It clears failed tasks so the play can continue", description: "flush_handlers only executes pending notified handlers immediately." },
       { label: "It enables Ansible pipelining over SSH", description: "Pipelining is configured in ansible.cfg, not via meta tasks." }
     ]
@@ -131,7 +131,7 @@ From lowest to highest (the layers that matter daily):
   {
     question: "A rollout with serial: \"25%\" and max_fail_percentage: 0 fails the health check on the first batch. What happens next?",
     options: [
-      { label: "Ansible stops the play; the other 75% of hosts keep the old version", description: "That is the point of bounded batches: one bad batch, not the whole fleet.", correct: true },
+      { label: "Ansible stops; the other hosts are unchanged", description: "Ansible stops the play; the other 75% of hosts keep the old version. That is the point of bounded batches: one bad batch, not the whole fleet.", correct: true },
       { label: "Ansible continues with the next batch", description: "max_fail_percentage: 0 aborts on any failure." },
       { label: "Ansible rolls back the failed hosts automatically", description: "Ansible has no automatic rollback; you write it (or redeploy the old version)." }
     ]

@@ -164,14 +164,14 @@ In a bank, each slice is a normal change: reviewed, tested, and approved through
       question: "How do you make a technical debt item win a slot in planning?",
       options: [
         { label: "Keep a separate engineering-only list", description: "A separate list is invisible when the product backlog is planned." },
-        { label: "Show its interest (extra lead time, incidents, rework) in the shared backlog", description: "Numbers in delivery and risk terms let product and engineering compare fairly.", correct: true },
+        { label: "Show what it costs in time and incidents", description: "Show its interest (extra lead time, incidents, rework) in the shared backlog. Numbers in delivery and risk terms let product and engineering compare fairly.", correct: true },
         { label: "Plan a big-bang rewrite after the next release", description: "Deferred rewrites and 'refactoring sprints' rarely happen." },
       ],
     },
     {
       question: "What is the first step before refactoring an untested legacy module?",
       options: [
-        { label: "Write characterization tests that pin its current inputs and outputs", description: "They catch behavior changes while you move code.", correct: true },
+        { label: "Write tests that pin what it does now", description: "Write characterization tests that pin its current inputs and outputs. They catch behavior changes while you move code.", correct: true },
         { label: "Delete the old functions and start fresh", description: "Without a safety net you lose edge cases nobody wrote down." },
         { label: "Rename every variable first", description: "Renaming without tests can still break callers." },
       ],

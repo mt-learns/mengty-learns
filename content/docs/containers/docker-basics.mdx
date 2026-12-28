@@ -159,7 +159,7 @@ A single developer tool that already runs the same everywhere (a static binary, 
   {
     question: "Why do containers start much faster than virtual machines?",
     options: [
-      { label: "They share the host kernel, so no guest OS boots", description: "Isolation uses namespaces and cgroups in the running kernel.", correct: true },
+      { label: "They share the host kernel", description: "Isolation uses namespaces and cgroups in the running kernel.", correct: true },
       { label: "They have no filesystem isolation", description: "Each container gets its own root filesystem view through a mount namespace." },
       { label: "Docker compiles apps to firmware", description: "Containers run normal user-space binaries." }
     ]
@@ -167,7 +167,7 @@ A single developer tool that already runs the same everywhere (a static binary, 
   {
     question: "What happens to files written in /app inside a container when you run docker rm?",
     options: [
-      { label: "They are deleted with the writable layer, unless they were on a volume", description: "The writable layer belongs to the container.", correct: true },
+      { label: "They are deleted with the container", description: "They are deleted with the writable layer, unless they were on a volume. The writable layer belongs to the container.", correct: true },
       { label: "Docker saves them into the image", description: "Images are read-only; only docker commit would make a new image." },
       { label: "They stay in the build cache", description: "The build cache holds build layers, not runtime writes." }
     ]

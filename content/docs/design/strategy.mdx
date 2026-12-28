@@ -453,7 +453,7 @@ In TypeScript, I start with a function type `(release: Release) => Promise<Deplo
   {
     question: "When can a Java strategy be a lambda instead of a separate class?",
     options: [
-      { label: "When the strategy interface has one abstract method and the strategy needs no state", description: "Right. A functional interface such as Comparator accepts a lambda, so you get swappable behaviour without a one-method class.", correct: true },
+      { label: "When its interface has one abstract method", description: "Right. When the strategy interface has one abstract method and the strategy needs no state. A functional interface such as Comparator accepts a lambda, so you get swappable behaviour without a one-method class.", correct: true },
       { label: "When the strategies must share a deep inheritance tree", description: "Wrong. Strategy favours composition over inheritance, and a lambda cannot extend a class." },
       { label: "Never, because Strategy always needs named classes", description: "Wrong. Since Java 8, lambdas and method references are a normal way to pass a one-method strategy." }
     ]
@@ -461,7 +461,7 @@ In TypeScript, I start with a function type `(release: Release) => Promise<Deplo
   {
     question: "You add QrFee as a new FeeRule class, and TransferFeeService does not change. Which SOLID principle does this show?",
     options: [
-      { label: "Open/Closed: open for extension, closed for modification", description: "Right. New behaviour arrives as a new class; tested code stays untouched.", correct: true },
+      { label: "The Open/Closed Principle", description: "Right. Open/Closed: open for extension, closed for modification. New behaviour arrives as a new class; tested code stays untouched.", correct: true },
       { label: "Interface Segregation", description: "Wrong. ISP is about small, focused interfaces. FeeRule is small, but the point here is adding a variant without editing old code." },
       { label: "Single Responsibility only", description: "Wrong. Each rule does have one job, but SRP alone does not explain why the service needs no edit." }
     ]
@@ -469,7 +469,7 @@ In TypeScript, I start with a function type `(release: Release) => Promise<Deplo
   {
     question: "How is Strategy different from Template Method?",
     options: [
-      { label: "Strategy plugs in an object (composition); Template Method overrides a step in a subclass (inheritance)", description: "Right. A strategy can change at runtime; a template method's subclass is fixed when you create the object.", correct: true },
+      { label: "Strategy uses an object; Template Method a subclass", description: "Right. Strategy plugs in an object (composition); Template Method overrides a step in a subclass (inheritance). A strategy can change at runtime; a template method's subclass is fixed when you create the object.", correct: true },
       { label: "They are the same pattern with different names", description: "Wrong. Both vary one part of an algorithm, but one uses composition and the other uses inheritance." },
       { label: "Template Method is for runtime swapping; Strategy is fixed at compile time", description: "Wrong. It is the other way round." }
     ]

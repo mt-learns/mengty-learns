@@ -368,7 +368,7 @@ For read-only reports, skip entity relationships and query with SQL or DTO proje
   {
     question: "Which mapping deletes an installment when you remove it from loan.installments?",
     options: [
-      { label: "orphanRemoval = true on the @OneToMany", description: "Tested: the row was deleted after removeInstallment.", correct: true },
+      { label: "orphanRemoval = true", description: "Tested: the row was deleted after removeInstallment.", correct: true },
       { label: "CascadeType.REMOVE alone", description: "REMOVE acts when the parent is deleted, not when a child leaves the collection." },
       { label: "FetchType.EAGER", description: "Fetching controls loading, not deleting." }
     ]
@@ -376,7 +376,7 @@ For read-only reports, skip entity relationships and query with SQL or DTO proje
   {
     question: "Spot the bug: an entity's hashCode() returns Objects.hash(id), with a generated id. What breaks?",
     options: [
-      { label: "A HashSet loses the entity after persist, because its hash changes", description: "Tested: contains was true before persist and false after.", correct: true },
+      { label: "A HashSet loses the entity after persist", description: "A HashSet loses the entity after persist, because its hash changes. Tested: contains was true before persist and false after.", correct: true },
       { label: "persist fails with a duplicate key", description: "hashCode doesn't affect the INSERT." },
       { label: "Nothing, Objects.hash handles null", description: "It handles null, but the value still changes when the id is set." }
     ]

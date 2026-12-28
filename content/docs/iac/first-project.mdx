@@ -146,7 +146,7 @@ They changed `required_providers` but did not commit the updated `.terraform.loc
   {
     question: "How does OpenTofu know to create random_pet.slug before local_file.manifest?",
     options: [
-      { label: "Implicit dependency: local_file.manifest references random_pet.slug.id", description: "OpenTofu builds a dependency graph from resource attribute references.", correct: true },
+      { label: "One resource refers to the other", description: "Implicit dependency: local_file.manifest references random_pet.slug.id. OpenTofu builds a dependency graph from resource attribute references.", correct: true },
       { label: "Alphabetical order of resource names", description: "Resource names do not control execution order." },
       { label: "Line order inside main.tf", description: "HCL is declarative; file/line order does not dictate apply order." }
     ]

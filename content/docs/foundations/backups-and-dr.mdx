@@ -192,8 +192,8 @@ Result: the log said `recovery stopping before commit of transaction ...`, and t
   {
     question: "A bad migration ran at 14:05. You have a 02:00 base backup and every WAL file up to now. What do you restore to?",
     options: [
-      { label: "The base backup plus WAL replay with recovery_target_time just before 14:05", description: "PITR stops replay before the bad transaction, so you keep all good writes after 02:00.", correct: true },
-      { label: "The 02:00 base backup only", description: "That throws away 12 hours of good transactions you could have kept." },
+      { label: "The base backup plus WAL, to just before 14:05", description: "The base backup plus WAL replay with recovery_target_time just before 14:05. PITR stops replay before the bad transaction, so you keep all good writes after 02:00.", correct: true },
+      { label: "The 02:00 base backup only, without any WAL", description: "That throws away 12 hours of good transactions you could have kept." },
       { label: "Promote the read replica", description: "The replica already applied the bad migration." }
     ]
   },
@@ -208,7 +208,7 @@ Result: the log said `recovery stopping before commit of transaction ...`, and t
   {
     question: "Why is a PostgreSQL read replica not a substitute for backups?",
     options: [
-      { label: "Accidental DELETEs, DROP TABLEs, and app-level data corruption replicate to the standby immediately", description: "Replicas protect against hardware failure, not human/software mistakes or ransomware.", correct: true },
+      { label: "A wrong DELETE reaches the replica at once", description: "Accidental DELETEs, DROP TABLEs, and app-level data corruption replicate to the standby immediately. Replicas protect against hardware failure, not human/software mistakes or ransomware.", correct: true },
       { label: "Read replicas do not store table data", description: "Read replicas hold a full copy of the cluster data." },
       { label: "Read replicas cannot be promoted to primary", description: "Replicas can be promoted, which is useful for high availability (RTO), not point-in-time recovery." }
     ]

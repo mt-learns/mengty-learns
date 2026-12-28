@@ -149,8 +149,8 @@ Tests: `refusedTransferChangesNothingButLeavesAnAuditRecord` sees `REJECTED:insu
   {
     question: "The audit insert is inside the @Transactional transfer method, and the transfer is refused. What is stored?",
     options: [
-      { label: "Nothing: the rollback removes the audit row too", description: "Write refusals outside the failing transaction.", correct: true },
-      { label: "A REJECTED record", description: "Only if it is written in a separate transaction." },
+      { label: "Nothing: the audit row is rolled back too", description: "Write refusals outside the failing transaction.", correct: true },
+      { label: "A REJECTED record with the refusal reason", description: "Only if it is written in a separate transaction." },
       { label: "A SUCCESS record", description: "Nothing commits from a rolled-back transaction." }
     ]
   },

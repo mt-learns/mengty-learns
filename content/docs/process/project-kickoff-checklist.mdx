@@ -135,22 +135,22 @@ Which kickoff items were missing, and what do you fix first?
       question: "When is a feature really Done?",
       options: [
         { label: "When the PR is opened", description: "An open PR is not reviewed, merged or deployed." },
-        { label: "When it runs for users, is monitored and healthy, and has a known rollback", description: "Code that is unmerged or switched off delivers no value yet.", correct: true },
+        { label: "When it runs for users and is healthy", description: "When it runs for users, is monitored and healthy, and has a known rollback. Code that is unmerged or switched off delivers no value yet.", correct: true },
         { label: "When unit tests pass on the author's laptop", description: "That proves nothing about integration, migrations or production." },
       ],
     },
     {
       question: "Why set up secret scanning and .env.example on day one?",
       options: [
-        { label: "Keeping credentials out of git history avoids forced rotations and history rewrites", description: "Once a secret is in history, a later delete is not enough; you must rotate it.", correct: true },
-        { label: "It provisions the database", description: "Secret hygiene protects credentials; it creates no infrastructure." },
+        { label: "It keeps credentials out of git history", description: "Keeping credentials out of git history avoids forced rotations and history rewrites. Once a secret is in history, a later delete is not enough; you must rotate it.", correct: true },
+        { label: "It provisions the database for the team", description: "Secret hygiene protects credentials; it creates no infrastructure." },
         { label: "It replaces TLS", description: "TLS protects traffic in transit; it is a separate control." },
       ],
     },
     {
       question: "Mixed topic: the CAB asks for test evidence for a transfer change. What is the best kickoff decision?",
       options: [
-        { label: "Make CI publish and keep test and scan reports for every build", description: "Evidence is produced automatically and tied to the exact build.", correct: true },
+        { label: "Make CI keep the test reports of every build", description: "Make CI publish and keep test and scan reports for every build. Evidence is produced automatically and tied to the exact build.", correct: true },
         { label: "Take screenshots before each CAB meeting", description: "Manual, slow and easy to get wrong." },
         { label: "Skip the CAB for small changes", description: "Change control is a bank policy; you can make it faster, not remove it alone." },
       ],

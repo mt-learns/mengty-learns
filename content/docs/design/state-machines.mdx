@@ -439,7 +439,7 @@ A Java `switch` expression over `PaymentStatus` with no `default` must handle ev
       question: "What is the main risk of tracking an order lifecycle with separate booleans (isPaid, isCancelled, isRefunded)?",
       options: [
         { label: "Booleans take more database storage than strings", description: "Wrong. Storage size is negligible; the real issue is invalid state combinations." },
-        { label: "Independent booleans allow contradictory states like paid and cancelled at the same time", description: "Right. With N independent booleans there are 2^N combinations, most of which are illegal business states unless every caller checks every flag.", correct: true },
+        { label: "They allow states like paid and cancelled together", description: "Right. Independent booleans allow contradictory states like paid and cancelled at the same time. With N independent booleans there are 2^N combinations, most of which are illegal business states unless every caller checks every flag.", correct: true },
         { label: "JPA cannot map boolean fields to database columns", description: "Wrong. JPA maps boolean fields without problems. The problem is the meaning, not the mapping." },
       ],
     },
@@ -447,14 +447,14 @@ A Java `switch` expression over `PaymentStatus` with no `default` must handle ev
       question: "In a state machine, what happens when a transition's guard evaluates to false?",
       options: [
         { label: "The entity moves to a random fallback state", description: "State machines are deterministic and never pick random states." },
-        { label: "The transition is blocked and the entity remains in its current state", description: "A guard is a precondition; if it fails, the transition does not fire and the state remains unchanged.", correct: true },
+        { label: "The entity stays in its current state", description: "A guard is a precondition; if it fails, the transition does not fire and the state remains unchanged.", correct: true },
         { label: "The entity enters a terminal state automatically", description: "Failed guards reject the event without changing state." },
       ],
     },
     {
       question: "Why should transition side effects (like sending a receipt or releasing stock) be idempotent?",
       options: [
-        { label: "Because retries or duplicate webhook deliveries may trigger the same event more than once", description: "Network retries and at-least-once message delivery can replay events; idempotent guards and side effects prevent double charges or double stock restores.", correct: true },
+        { label: "Because the same event may arrive more than once", description: "Because retries or duplicate webhook deliveries may trigger the same event more than once. Network retries and at-least-once message delivery can replay events; idempotent guards and side effects prevent double charges or double stock restores.", correct: true },
         { label: "Because the JVM may run a method twice when a thread is slow", description: "Wrong. The JVM never replays a call. Duplicates come from network retries and at-least-once delivery." },
         { label: "To avoid writing unit tests for terminal states", description: "Wrong. Terminal states still require explicit unit tests." },
       ],
@@ -462,7 +462,7 @@ A Java `switch` expression over `PaymentStatus` with no `default` must handle ev
     {
       question: "Two requests both load a PENDING payment and both call markPaid(). What reliably stops a double change across several app instances?",
       options: [
-        { label: "A conditional update (WHERE id = ? AND status = 'PENDING') that checks the row count, or JPA @Version", description: "Right. The database decides inside the transaction: only one update matches, and the other sees 0 rows or an optimistic lock error.", correct: true },
+        { label: "An UPDATE that also checks the old status", description: "Right. A conditional update (WHERE id = ? AND status = 'PENDING') that checks the row count, or JPA @Version. The database decides inside the transaction: only one update matches, and the other sees 0 rows or an optimistic lock error.", correct: true },
         { label: "Make markPaid() synchronized", description: "Wrong. synchronized only works inside one JVM. A second app instance, or a second loaded copy of the entity, is not protected." },
         { label: "Check the status in Java before calling save()", description: "Wrong. This is check-then-act: both requests can read PENDING before either one saves." },
       ],

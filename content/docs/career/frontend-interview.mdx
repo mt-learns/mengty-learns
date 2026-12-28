@@ -128,7 +128,7 @@ Backend side: [idempotency keys](/docs/banking/idempotency-keys).
   {
     question: "A recruiter says the loop has four rounds. What should you ask?",
     options: [
-      { label: "The format and length of each round, and the language or framework expected", description: "Formats vary by company; asking lets you prepare the right way.", correct: true },
+      { label: "The format and length of each round", description: "The format and length of each round, and the language or framework expected. Formats vary by company; asking lets you prepare the right way.", correct: true },
       { label: "Nothing: all frontend loops are the same", description: "Rounds, lengths and tools differ between companies." },
       { label: "Only the salary range", description: "Useful, but it doesn't help you prepare for the rounds." }
     ]
@@ -136,7 +136,7 @@ Backend side: [idempotency keys](/docs/banking/idempotency-keys).
   {
     question: "In a UI design round, where should the list of the user's accounts live?",
     options: [
-      { label: "In a server-state cache (for example a query library), not copied into global UI state", description: "It is server data: it needs caching, refetching and invalidation.", correct: true },
+      { label: "In a server-state cache", description: "In a server-state cache (for example a query library), not copied into global UI state. It is server data: it needs caching, refetching and invalidation.", correct: true },
       { label: "In a global store, loaded once at login", description: "It goes stale after a transfer and needs manual invalidation." },
       { label: "Hard-coded in the component", description: "Accounts change per user and over time." }
     ]
@@ -144,7 +144,7 @@ Backend side: [idempotency keys](/docs/banking/idempotency-keys).
   {
     question: "Why must the server validate the transfer amount if the form already does?",
     options: [
-      { label: "Anyone can call the API without the form, so client checks are only for user experience", description: "The server is the only place you control.", correct: true },
+      { label: "Anyone can call the API without the form", description: "Anyone can call the API without the form, so client checks are only for user experience. The server is the only place you control.", correct: true },
       { label: "The server doesn't need to; the form is enough", description: "An attacker or a buggy client can skip the form." },
       { label: "Only to format the number", description: "Formatting is not the reason; trust is." }
     ]

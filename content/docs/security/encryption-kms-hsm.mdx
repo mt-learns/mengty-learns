@@ -372,15 +372,15 @@ Data that is public, or already tokenized, gains nothing from field encryption. 
   {
     question: "What does AEADBadTagException in AES-GCM tell you?",
     options: [
-      { label: "The ciphertext, IV, tag or AAD doesn't match: tampered or wrong context", description: "GCM checks integrity before returning any plaintext.", correct: true },
-      { label: "The key is too short", description: "A wrong key size fails at init with InvalidKeyException." },
+      { label: "The data or its context was changed", description: "The ciphertext, IV, tag or AAD doesn't match: tampered or wrong context. GCM checks integrity before returning any plaintext.", correct: true },
+      { label: "The key is too short for AES-GCM", description: "A wrong key size fails at init with InvalidKeyException." },
       { label: "The IV was reused", description: "GCM can't detect IV reuse; that's why you must prevent it yourself." }
     ]
   },
   {
     question: "Earlier topic: where should a service get the credentials it uses to call the KMS?",
     options: [
-      { label: "From its workload identity (Kubernetes service account, cloud IAM role), short-lived", description: "No long-lived secret to leak; see Vault secrets and secrets management.", correct: true },
+      { label: "From its own workload identity", description: "From its workload identity (Kubernetes service account, cloud IAM role), short-lived. No long-lived secret to leak; see Vault secrets and secrets management.", correct: true },
       { label: "From application.yml in the repo", description: "Anyone with the repo could then decrypt everything." },
       { label: "Hard-coded in the Docker image", description: "Images are copied to registries and laptops; the secret spreads with them." }
     ]

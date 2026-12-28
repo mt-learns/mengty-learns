@@ -200,7 +200,7 @@ async headers() {
   {
     question: "Why should you test HSTS with a short max-age before enabling includeSubDomains and preload?",
     options: [
-      { label: "HSTS with includeSubDomains forces HTTPS on every subdomain, and preload removal takes months", description: "Any HTTP-only subdomain immediately becomes unreachable in browsers.", correct: true },
+      { label: "It affects every subdomain and is slow to undo", description: "HSTS with includeSubDomains forces HTTPS on every subdomain, and preload removal takes months. Any HTTP-only subdomain immediately becomes unreachable in browsers.", correct: true },
       { label: "HSTS disables TLS 1.3", description: "HSTS enforces HTTPS; it does not disable TLS 1.3." },
       { label: "Browsers reject a long max-age on the first visit", description: "Browsers accept any valid max-age; starting short is an operational safety step." }
     ]

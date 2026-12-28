@@ -266,7 +266,7 @@ secrets:
   {
     question: "Why does depends_on: [db] without a condition still let your web app fail on startup?",
     options: [
-      { label: "It only waits for the db container to start, not for Postgres to be ready for connections", description: "Use condition: service_healthy with a healthcheck so Compose waits until pg_isready succeeds.", correct: true },
+      { label: "It waits for the container, not for Postgres", description: "It only waits for the db container to start, not for Postgres to be ready for connections. Use condition: service_healthy with a healthcheck so Compose waits until pg_isready succeeds.", correct: true },
       { label: "Compose ignores depends_on on bridge networks", description: "Compose honours depends_on on all networks, but the default condition is service_started." },
       { label: "depends_on only works when profiles are enabled", description: "Profiles control optional services and are unrelated to startup ordering." }
     ]

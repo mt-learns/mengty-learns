@@ -254,15 +254,15 @@ External partners (another bank, a card scheme) cannot publish pacts to your bro
   {
     question: "Why can a test that stubs the transfers API with Mockito still miss a breaking change?",
     options: [
-      { label: "The stub returns your own assumed response, which drifts when the provider changes", description: "Contract tests replay those assumptions against the provider's real code.", correct: true },
-      { label: "Mockito stubs are too slow", description: "Speed is not the problem; staleness is." },
+      { label: "The stub returns what you assumed", description: "The stub returns your own assumed response, which drifts when the provider changes. Contract tests replay those assumptions against the provider's real code.", correct: true },
+      { label: "Mockito stubs are too slow for it", description: "Speed is not the problem; staleness is." },
       { label: "Mockito cannot return records", description: "It can; the response just isn't what the provider really sends." }
     ]
   },
   {
     question: "A partner bank calls your public payments API. Which contract check fits best?",
     options: [
-      { label: "A breaking-change diff of the published OpenAPI spec, plus response validation", description: "External partners can't publish pacts to your broker; the spec is the contract.", correct: true },
+      { label: "A breaking-change diff of the OpenAPI spec", description: "A breaking-change diff of the published OpenAPI spec, plus response validation. External partners can't publish pacts to your broker; the spec is the contract.", correct: true },
       { label: "Ask the partner to run your internal unit tests", description: "They have no access to your code or test suite." },
       { label: "Turn off schema validation", description: "That raises the risk of silent breaking changes." }
     ]
@@ -270,15 +270,15 @@ External partners (another bank, a card scheme) cannot publish pacts to your bro
   {
     question: "The provider build passes every pact, but nobody runs can-i-deploy. What can still go wrong?",
     options: [
-      { label: "A consumer version that was never verified against production's provider can still deploy", description: "Without the gate, verification results don't block releases.", correct: true },
-      { label: "Nothing: passing pacts are enough", description: "Results only protect you if a deploy step checks them." },
+      { label: "An unverified consumer version can still deploy", description: "A consumer version that was never verified against production's provider can still deploy. Without the gate, verification results don't block releases.", correct: true },
+      { label: "Nothing: passing every pact is enough for that", description: "Results only protect you if a deploy step checks them." },
       { label: "The pact files get deleted", description: "The broker keeps them; the issue is the missing gate." }
     ]
   },
   {
     question: "Mixed topic: the provider changes amount from cents to dollars but keeps it a string of digits. Which test should catch it?",
     options: [
-      { label: "A unit test of the money rule, plus a strict format matcher in the pact", description: "Contracts check shape; meaning belongs in unit tests (see testing-strategy).", correct: true },
+      { label: "A unit test of the money rule", description: "A unit test of the money rule, plus a strict format matcher in the pact. Contracts check shape; meaning belongs in unit tests (see testing-strategy).", correct: true },
       { label: "The pact alone, with stringType", description: "Any string matches stringType, so the change passes." },
       { label: "A load test", description: "Load tests check speed and capacity, not meaning." }
     ]

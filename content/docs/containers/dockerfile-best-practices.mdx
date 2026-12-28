@@ -202,7 +202,7 @@ A throwaway image for a local experiment doesn't need secrets handling or digest
   {
     question: "ENTRYPOINT java -jar app.jar (shell form). Kubernetes stops the Pod. What can go wrong?",
     options: [
-      { label: "sh is PID 1 and may not forward SIGTERM, so Java is killed after the grace period", description: "Exec form makes java PID 1 so it can shut down gracefully.", correct: true },
+      { label: "sh may not pass SIGTERM to Java", description: "sh is PID 1 and may not forward SIGTERM, so Java is killed after the grace period. Exec form makes java PID 1 so it can shut down gracefully.", correct: true },
       { label: "Nothing; both forms behave the same", description: "Only exec form runs the program directly." },
       { label: "The container can't start", description: "It starts; the problem is shutdown." }
     ]
@@ -210,8 +210,8 @@ A throwaway image for a local experiment doesn't need secrets handling or digest
   {
     question: "Where should COPY pom.xml . appear relative to COPY src ./src?",
     options: [
-      { label: "Before, followed by the dependency download", description: "Code edits then reuse the dependency layer.", correct: true },
-      { label: "After", description: "The code copy would invalidate the dependency step on every edit." },
+      { label: "Before it", description: "Code edits then reuse the dependency layer.", correct: true },
+      { label: "After it", description: "The code copy would invalidate the dependency step on every edit." },
       { label: "Order doesn't matter", description: "Every step after the first miss rebuilds." }
     ]
   }

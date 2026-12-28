@@ -319,14 +319,14 @@ Give the right status code or mechanism for each, and why.
     question: "A client sends PUT with If-Match: \"v3\", but the resource is now at v4. What should the server return?",
     options: [
       { label: "412 Precondition Failed", description: "The precondition (version v3) is false, so the server refuses instead of overwriting.", correct: true },
-      { label: "409 Conflict", description: "409 is for a clash with state in general; a failed If-Match has its own code." },
+      { label: "409 Conflict with a body", description: "409 is for a clash with state in general; a failed If-Match has its own code." },
       { label: "304 Not Modified", description: "304 answers a conditional GET (If-None-Match), not a failed write." }
     ]
   },
   {
     question: "A login endpoint gets 50 requests per second from one IP. Which response fits best?",
     options: [
-      { label: "429 Too Many Requests with Retry-After", description: "RFC 6585 code for rate limiting, and it tells the client when to retry.", correct: true },
+      { label: "429 Too Many Requests", description: "RFC 6585 code for rate limiting, and it tells the client when to retry.", correct: true },
       { label: "503 Service Unavailable", description: "503 says the whole service is overloaded, not that this client sent too much." },
       { label: "401 Unauthorized", description: "401 is about missing or bad credentials, not about request rate." }
     ]

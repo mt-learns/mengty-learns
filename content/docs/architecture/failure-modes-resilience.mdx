@@ -290,9 +290,9 @@ Set the HTTP client's connect and read timeouts as well; the breaker only sees a
     {
       question: "A partner returns 429 with Retry-After: 5. What should the client do?",
       options: [
-        { label: "Wait at least 5 seconds, then retry with backoff", description: "429 is retryable, and Retry-After says when to try again.", correct: true },
+        { label: "Wait at least 5 seconds, then retry", description: "429 is retryable, and Retry-After says when to try again.", correct: true },
         { label: "Never retry: it is a 4xx", description: "408 and 429 are the 4xx codes that are meant to be retried." },
-        { label: "Retry at once, three times", description: "That ignores the server's request and adds load while it is overloaded." },
+        { label: "Retry at once, up to three times", description: "That ignores the server's request and adds load while it is overloaded." },
       ],
     },
     {
@@ -314,8 +314,8 @@ Set the HTTP client's connect and read timeouts as well; the breaker only sees a
     {
       question: "A retried POST /transfers timed out on the client but succeeded on the server. What stops a double transfer? (earlier topic: API design)",
       options: [
-        { label: "An Idempotency-Key the server stores with a unique constraint", description: "The second request finds the key and returns the first result.", correct: true },
-        { label: "A shorter client timeout", description: "A shorter timeout makes this case more common, not less." },
+        { label: "An Idempotency-Key the server stores", description: "An Idempotency-Key the server stores with a unique constraint. The second request finds the key and returns the first result.", correct: true },
+        { label: "A shorter timeout on the mobile client", description: "A shorter timeout makes this case more common, not less." },
         { label: "A circuit breaker", description: "A breaker limits calls during outages; it doesn't detect duplicates." },
       ],
     },

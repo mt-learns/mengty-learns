@@ -212,7 +212,7 @@ Check after a big step, not after every sentence.
   {
     question: "You did not understand the interviewer's question. What is the best reply?",
     options: [
-      { label: "Sorry, I'm not sure I follow. Do you mean X or Y?", description: "Polite, and your guess helps the interviewer rephrase.", correct: true },
+      { label: "Sorry, do you mean X or Y?", description: "Sorry, I'm not sure I follow. Do you mean X or Y? Polite, and your guess helps the interviewer rephrase.", correct: true },
       { label: "Can you repeat again?", description: "'Repeat' already means 'say again', so 'again' is extra." },
       { label: "I don't understand your question.", description: "Grammatically fine but blunt, and it gives the interviewer nothing to work with." }
     ]
@@ -220,8 +220,8 @@ Check after a big step, not after every sentence.
   {
     question: "Which sentence states a trade-off best?",
     options: [
-      { label: "A cache gives faster reads, but data can be stale. Here I'd accept that, because balances come from the database.", description: "Both sides plus a choice with a reason.", correct: true },
-      { label: "A cache is good.", description: "Only one side, and no reason." },
+      { label: "A cache is faster, but data can be stale. I'd accept that here.", description: "A cache gives faster reads, but data can be stale. Here I'd accept that, because balances come from the database. Both sides plus a choice with a reason.", correct: true },
+      { label: "A cache is good, and most teams that I know use one in their app.", description: "Only one side, and no reason." },
       { label: "It depends.", description: "Half an answer: say what it depends on and make a choice." }
     ]
   },

@@ -147,7 +147,7 @@ Rewriting is safe because nobody else has these commits. If it **had** been push
   {
     question: "You are on feature/limits with uncommitted edits and must fix production now. Which keeps your edits safe and untouched?",
     options: [
-      { label: "git worktree add ../hotfix main, then fix in that folder", description: "A worktree checks out main in a second folder; your current files stay as they are.", correct: true },
+      { label: "git worktree add ../hotfix main", description: "git worktree add ../hotfix main, then fix in that folder. A worktree checks out main in a second folder; your current files stay as they are.", correct: true },
       { label: "git restore . then git switch main", description: "restore throws your unstaged edits away." },
       { label: "git reset --hard origin/main", description: "That discards your edits and moves your branch." }
     ]

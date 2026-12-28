@@ -198,7 +198,7 @@ RFC 9110 lets a server answer **404** when it doesn't want to reveal that a reso
   {
     question: "Spot the bug: transfer() calls accounts.findById(fromId), checks the balance, posts the transfer, then checks account.owner equals the caller and throws if not. What's wrong?",
     options: [
-      { label: "The ownership check runs too late and depends on code after it; check ownership first, in the query", description: "Any early return or side effect before the check is a leak; put it in the lookup.", correct: true },
+      { label: "The ownership check runs too late", description: "The ownership check runs too late and depends on code after it; check ownership first, in the query. Any early return or side effect before the check is a leak; put it in the lookup.", correct: true },
       { label: "Nothing: the exception rolls back the transaction", description: "Maybe, but side effects outside the transaction (messages, logs, timing) still leak." },
       { label: "findById should be findAll", description: "Loading more rows makes it worse." }
     ]
@@ -206,7 +206,7 @@ RFC 9110 lets a server answer **404** when it doesn't want to reveal that a reso
   {
     question: "For a payments write endpoint, which ownership approach fits best?",
     options: [
-      { label: "Owner in the query (or @PreAuthorize with a bean), before any change", description: "Writes must be refused before they happen.", correct: true },
+      { label: "Owner in the query, before any change", description: "Owner in the query (or @PreAuthorize with a bean), before any change. Writes must be refused before they happen.", correct: true },
       { label: "@PostAuthorize on the method", description: "It checks the return value after the method ran, so the payment already happened." },
       { label: "A URL rule with hasRole('CUSTOMER')", description: "Role checks can't see which account is used." }
     ]

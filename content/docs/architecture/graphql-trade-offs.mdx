@@ -167,8 +167,8 @@ Set a maximum depth and cost (graphql-java has `MaxQueryDepthInstrumentation` an
     {
       question: "Why must a DataLoader be created per request, not once per application?",
       options: [
-        { label: "Its cache would leak data between users and serve stale values", description: "Each request needs a fresh loader scoped to that caller.", correct: true },
-        { label: "A shared loader is slower", description: "The risk is data leakage and stale data, not speed." },
+        { label: "Its cache would leak data between users", description: "Its cache would leak data between users and serve stale values. Each request needs a fresh loader scoped to that caller.", correct: true },
+        { label: "A shared loader is slower under heavy load", description: "The risk is data leakage and stale data, not speed." },
         { label: "GraphQL forbids singletons", description: "It doesn't; sharing a caching loader across users is the bug." },
       ],
     },
@@ -176,14 +176,14 @@ Set a maximum depth and cost (graphql-java has `MaxQueryDepthInstrumentation` an
       question: "A non-null (!) field throws during resolution. What happens?",
       options: [
         { label: "Only that field becomes null", description: "A non-null field can't be null, so the null moves up." },
-        { label: "The null bubbles to the nearest nullable parent, possibly the whole data", description: "Nullable remote fields keep the failure local.", correct: true },
-        { label: "GraphQL retries the resolver 3 times", description: "Execution never retries resolvers automatically." },
+        { label: "The null moves up to the nearest nullable parent", description: "The null bubbles to the nearest nullable parent, possibly the whole data. Nullable remote fields keep the failure local.", correct: true },
+        { label: "GraphQL retries the resolver 3 times, then gives null", description: "Execution never retries resolvers automatically." },
       ],
     },
     {
       question: "How should a public GraphQL API be rate-limited?",
       options: [
-        { label: "By computed query cost or depth, or by allowing only persisted queries", description: "One request can ask for millions of nodes; cost is the real unit.", correct: true },
+        { label: "By query cost or depth", description: "By computed query cost or depth, or by allowing only persisted queries. One request can ask for millions of nodes; cost is the real unit.", correct: true },
         { label: "By requests per minute only", description: "One deep request can cost more than thousands of small ones." },
         { label: "It can't be rate-limited", description: "Cost analysis in validation makes it possible." },
       ],
@@ -191,7 +191,7 @@ Set a maximum depth and cost (graphql-java has `MaxQueryDepthInstrumentation` an
     {
       question: "(Earlier topic: JPA) A REST endpoint loads 100 accounts, then lazily loads each account's owner. How many SQL queries, and is it the same problem as in GraphQL?",
       options: [
-        { label: "101 queries; yes, it is N+1, fixed by a fetch join or batch fetching", description: "Same pattern: one list call plus one call per item.", correct: true },
+        { label: "101 queries; yes, it is the same N+1 problem", description: "101 queries; yes, it is N+1, fixed by a fetch join or batch fetching. Same pattern: one list call plus one call per item.", correct: true },
         { label: "1 query, because JPA batches lazy loads by default", description: "Lazy loads are separate queries unless you configure batch fetching." },
         { label: "2 queries; GraphQL is a different problem", description: "Both are N+1: the fix is batching, in JPA or in a DataLoader." },
       ],

@@ -145,16 +145,16 @@ Every release answers: **what** changed, **who** reviewed and approved it, **how
   {
     question: "Which pipeline evidence best answers 'which code is running in production?'",
     options: [
-      { label: "An image tagged with the commit, linked to its review and tests", description: "That is traceability (TCRMG 3.7.3).", correct: true },
-      { label: "The 'latest' tag", description: "It changes over time, so it proves nothing." },
+      { label: "An image tagged with its commit", description: "An image tagged with the commit, linked to its review and tests. That is traceability (TCRMG 3.7.3).", correct: true },
+      { label: "The 'latest' tag in the registry", description: "It changes over time, so it proves nothing." },
       { label: "A message in the team chat", description: "Not structured or reliable evidence." }
     ]
   },
   {
     question: "Before a release, what must exist according to TCRMG 3.6.6?",
     options: [
-      { label: "A backup of affected systems and a rollback plan", description: "So a failed change can be undone.", correct: true },
-      { label: "A penetration test", description: "That is a yearly requirement (4.13.5), not per change." },
+      { label: "A backup and a rollback plan", description: "So a failed change can be undone.", correct: true },
+      { label: "A full penetration test report", description: "That is a yearly requirement (4.13.5), not per change." },
       { label: "Customer approval", description: "User sign-off on tests is in 3.6.4; customers don't approve releases." }
     ]
   }

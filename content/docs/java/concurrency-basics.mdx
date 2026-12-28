@@ -316,7 +316,7 @@ In a Spring service, each request already runs on its own thread with its own lo
   {
     question: "Two copies of a service run behind a load balancer. A synchronized method checks and updates a balance. Is the balance safe?",
     options: [
-      { label: "No: each copy has its own lock, so both can run at once", description: "Use a database row lock or an atomic SQL update.", correct: true },
+      { label: "No: each copy has its own lock", description: "No: each copy has its own lock, so both can run at once. Use a database row lock or an atomic SQL update.", correct: true },
       { label: "Yes: synchronized blocks every thread", description: "Only every thread in the same JVM." },
       { label: "Yes, if the field is also volatile", description: "volatile only works inside one JVM too, and it is not atomic." }
     ]

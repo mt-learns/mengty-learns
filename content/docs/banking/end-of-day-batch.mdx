@@ -334,7 +334,7 @@ A small clean-up (delete expired sessions) that is naturally idempotent can be a
   {
     question: "An EOD job failed halfway. You start it with the same identifying parameters. What does Spring Batch do?",
     options: [
-      { label: "Restarts the same job instance from the last committed chunk", description: "Tested: read 15 of 25 items on the restart.", correct: true },
+      { label: "Restarts from the last committed chunk", description: "Restarts the same job instance from the last committed chunk. Tested: read 15 of 25 items on the restart.", correct: true },
       { label: "Starts from the first item again", description: "Only a new job instance (different parameters) starts from zero." },
       { label: "Throws JobInstanceAlreadyCompleteException", description: "That happens only after the instance completed." }
     ]
@@ -342,7 +342,7 @@ A small clean-up (delete expired sessions) that is naturally idempotent can be a
   {
     question: "Spot the bug: a JdbcBatchItemWriter uses INSERT ... ON CONFLICT DO NOTHING with default settings, and a re-run fails. Why?",
     options: [
-      { label: "assertUpdates is true by default, so a skipped insert (0 rows) throws EmptyResultDataAccessException", description: "Set assertUpdates(false) when 0 rows is a valid result.", correct: true },
+      { label: "By default, a write that changes 0 rows throws", description: "assertUpdates is true by default, so a skipped insert (0 rows) throws EmptyResultDataAccessException. Set assertUpdates(false) when 0 rows is a valid result.", correct: true },
       { label: "PostgreSQL doesn't support ON CONFLICT in batches", description: "It does; the writer's own check fails." },
       { label: "The job repository blocks the insert", description: "The repository stores metadata; it doesn't inspect your SQL." }
     ]
@@ -350,7 +350,7 @@ A small clean-up (delete expired sessions) that is naturally idempotent can be a
   {
     question: "Earlier topic: why does the interest calculation use divide(DAYS_IN_YEAR, 2, RoundingMode.HALF_EVEN)?",
     options: [
-      { label: "BigDecimal division needs an explicit scale and rounding, or it can throw for non-terminating results", description: "1000 x 0.05 / 365 never ends in decimal.", correct: true },
+      { label: "Division needs a scale and rounding, or it can throw", description: "BigDecimal division needs an explicit scale and rounding, or it can throw for non-terminating results. 1000 x 0.05 / 365 never ends in decimal.", correct: true },
       { label: "HALF_EVEN is the only mode BigDecimal supports", description: "There are eight rounding modes; the product rules choose one." },
       { label: "To make the result a double", description: "Money never uses double." }
     ]

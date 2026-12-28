@@ -347,15 +347,15 @@ export class Order {
   {
     question: "Why should an Order Aggregate hold customerId: string instead of a full Customer object reference?",
     options: [
-      { label: "Keeping Aggregates small and referencing others by ID avoids huge object graphs and transaction lock contention", description: "Each Aggregate is its own consistency boundary loaded and saved independently.", correct: true },
-      { label: "TypeScript interfaces cannot reference other classes", description: "TypeScript supports object references, but DDD discourages cross-aggregate object graphs." },
+      { label: "It keeps the Aggregate small and its boundary clear", description: "Keeping Aggregates small and referencing others by ID avoids huge object graphs and transaction lock contention. Each Aggregate is its own consistency boundary loaded and saved independently.", correct: true },
+      { label: "TypeScript interfaces cannot hold references to other classes", description: "TypeScript supports object references, but DDD discourages cross-aggregate object graphs." },
       { label: "Customer has no identity", description: "Customer is an Entity with its own identity and lifecycle." }
     ]
   },
   {
     question: "Which DDD building block is immutable, has no ID, and is compared by its property values?",
     options: [
-      { label: "Value Object (e.g., Money)", description: "Two Money(1000, 'USD') instances are interchangeable and immutable.", correct: true },
+      { label: "Value Object", description: "Two Money(1000, 'USD') instances are interchangeable and immutable.", correct: true },
       { label: "Entity", description: "Entities are defined by a persistent identity even when attributes change." },
       { label: "Repository", description: "Repositories persist and retrieve Aggregate Roots." }
     ]

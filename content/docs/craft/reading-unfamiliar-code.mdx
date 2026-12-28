@@ -179,7 +179,7 @@ Then read the commit message and its PR. A strange `if` often exists because of 
   {
     question: "What is the fastest way to understand one feature in an unfamiliar Spring Boot repo?",
     options: [
-      { label: "Start at its @RestController method and trace one request to the database and its tests", description: "A vertical slice keeps context focused.", correct: true },
+      { label: "Trace one request from its controller", description: "Start at its @RestController method and trace one request to the database and its tests. A vertical slice keeps context focused.", correct: true },
       { label: "Read every file in util/ alphabetically", description: "Helpers mean little until you know who calls them." },
       { label: "Rewrite the README first", description: "You can't document what you haven't traced." }
     ]
@@ -187,15 +187,15 @@ Then read the commit message and its PR. A strange `if` often exists because of 
   {
     question: "You find a puzzling special case in TransferService. Which command best explains why it was added?",
     options: [
-      { label: "git blame -L on the lines, then read that commit and its PR", description: "History often links to the incident or ticket.", correct: true },
+      { label: "git blame -L on those lines", description: "git blame -L on the lines, then read that commit and its PR. History often links to the incident or ticket.", correct: true },
       { label: "git status", description: "Shows only your uncommitted changes." },
-      { label: "./mvnw package", description: "Builds the code; explains nothing about intent." }
+      { label: "./mvnw dependency:tree", description: "Builds the code; explains nothing about intent." }
     ]
   },
   {
     question: "Your probe test of 'transfer equal to the limit is allowed' fails. What have you learned? (debugging method)",
     options: [
-      { label: "You have a reliable reproduction of the bug", description: "That is step 1 of the debugging loop.", correct: true },
+      { label: "You can now reproduce the bug", description: "You have a reliable reproduction of the bug. That is step 1 of the debugging loop.", correct: true },
       { label: "The test framework is broken", description: "Check your own guess before blaming the tool." },
       { label: "Nothing until you deploy it", description: "A failing local test is already evidence." }
     ]

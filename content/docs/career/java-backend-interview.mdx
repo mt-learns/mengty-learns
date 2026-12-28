@@ -204,15 +204,15 @@ Pages: [payment states and timeouts](/docs/banking/payment-states-and-timeouts),
   {
     question: "The panel asks how you'd stop double payments when a mobile client retries. Best first sentence?",
     options: [
-      { label: "The client sends an idempotency key; the server stores it with a UNIQUE constraint and returns the first result on repeats", description: "Mechanism, guarantee and behaviour in one sentence.", correct: true },
+      { label: "The server stores a client key and returns the first result", description: "The client sends an idempotency key; the server stores it with a UNIQUE constraint and returns the first result on repeats. Mechanism, guarantee and behaviour in one sentence.", correct: true },
       { label: "I'd make the network more reliable", description: "Networks fail; the design must expect it." },
-      { label: "I'd disable the button after the first tap", description: "Helps the user, but a lost response or a second device still retries. The server must be safe on its own." }
+      { label: "I'd disable the button in the app after the first tap", description: "Helps the user, but a lost response or a second device still retries. The server must be safe on its own." }
     ]
   },
   {
     question: "Your app runs on three instances. Does `synchronized` on the withdraw method prevent a lost update?",
     options: [
-      { label: "No: it only locks inside one JVM. Use a conditional update or a row lock", description: "The database is the one place all instances share.", correct: true },
+      { label: "No: it only locks inside one JVM", description: "No: it only locks inside one JVM. Use a conditional update or a row lock. The database is the one place all instances share.", correct: true },
       { label: "Yes: synchronized locks the method everywhere", description: "Each instance has its own JVM and its own monitor." },
       { label: "Yes, if the method is also @Transactional", description: "The transaction doesn't stop two instances from reading the same old balance under read committed." }
     ]
@@ -220,8 +220,8 @@ Pages: [payment states and timeouts](/docs/banking/payment-states-and-timeouts),
   {
     question: "Which answer to 'Why not double for money?' scores highest on the rubric?",
     options: [
-      { label: "Binary floats can't store 0.10 exactly, so sums drift. I use BigDecimal with scale 2 and a set RoundingMode, and a test checks 0.10 + 0.20", description: "Correct, money-safe, with evidence and a check.", correct: true },
-      { label: "double is too small for big amounts", description: "Range isn't the problem; exactness is." },
+      { label: "Binary floats can't store 0.10 exactly, so sums drift", description: "Binary floats can't store 0.10 exactly, so sums drift. I use BigDecimal with scale 2 and a set RoundingMode, and a test checks 0.10 + 0.20. Correct, money-safe, with evidence and a check.", correct: true },
+      { label: "double is too small to hold the big amounts a bank uses", description: "Range isn't the problem; exactness is." },
       { label: "BigDecimal is the standard, so I use it", description: "True but no reason, no example: about 2 out of 10." }
     ]
   }

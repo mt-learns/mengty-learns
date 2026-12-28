@@ -268,7 +268,7 @@ Without this, the app thinks every request is plain HTTP: redirects go to `http:
   {
     question: "It is 2029 and public certificates last at most 47 days (SC-081). What is the right renewal setup for MiniBank?",
     options: [
-      { label: "ACME renewal on a schedule, plus an alert when a certificate has about a third of its life left", description: "Short lifetimes only work with automation; the alert catches a broken renewal before customers do.", correct: true },
+      { label: "Automatic ACME renewal, plus an expiry alert", description: "ACME renewal on a schedule, plus an alert when a certificate has about a third of its life left. Short lifetimes only work with automation; the alert catches a broken renewal before customers do.", correct: true },
       { label: "A calendar reminder for the ops team every 40 days", description: "Manual steps get missed, and 47 days leaves no room for holidays or mistakes." },
       { label: "Buy a 2-year certificate to avoid renewals", description: "Public CAs can no longer issue certificates that long; the maximum is already 200 days since March 2026." }
     ]
@@ -276,15 +276,15 @@ Without this, the app thinks every request is plain HTTP: redirects go to `http:
   {
     question: "Why should your upstream app bind to 127.0.0.1:3000 (or an internal network) when sitting behind Nginx or Caddy?",
     options: [
-      { label: "So external clients cannot bypass the reverse proxy, TLS, and security headers by hitting port 3000 directly", description: "Binding to loopback or a private network forces all public traffic through port 443 on the proxy.", correct: true },
-      { label: "Nginx cannot proxy to 0.0.0.0", description: "Nginx can proxy to any reachable IP, but exposing 0.0.0.0:3000 publicly bypasses the proxy." },
+      { label: "So clients can't go around the reverse proxy", description: "So external clients cannot bypass the reverse proxy, TLS, and security headers by hitting port 3000 directly. Binding to loopback or a private network forces all public traffic through port 443 on the proxy.", correct: true },
+      { label: "Nginx cannot proxy to an app on 0.0.0.0", description: "Nginx can proxy to any reachable IP, but exposing 0.0.0.0:3000 publicly bypasses the proxy." },
       { label: "ACME HTTP-01 challenges require port 3000", description: "ACME HTTP-01 challenges use port 80 on the public proxy." }
     ]
   },
   {
     question: "What happens if an Nginx reverse proxy omits proxy_set_header X-Forwarded-Proto $scheme;?",
     options: [
-      { label: "The upstream app sees plain HTTP and may generate http:// redirect URLs or reject secure cookies", description: "Because the proxy terminates TLS, the upstream only sees HTTP unless told the original scheme.", correct: true },
+      { label: "The app thinks that the request is plain HTTP", description: "The upstream app sees plain HTTP and may generate http:// redirect URLs or reject secure cookies. Because the proxy terminates TLS, the upstream only sees HTTP unless told the original scheme.", correct: true },
       { label: "TLS 1.3 fails to negotiate with the browser", description: "TLS happens between the browser and proxy regardless of upstream headers." },
       { label: "ACME certificate renewal stops working", description: "ACME renewal runs on the proxy, not on upstream proxy_set_header directives." }
     ]

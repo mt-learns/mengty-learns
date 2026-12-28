@@ -207,22 +207,22 @@ Art. 17 gives a right to erasure, but Art. 17(3)(b) allows keeping data when a l
       question: "What is the most effective way to reduce the number of services in PCI DSS scope?",
       options: [
         { label: "Encrypt PAN columns in every microservice database", description: "Services that decrypt, process, or log PANs still remain in scope." },
-        { label: "Tokenize card data at the edge/PSP so core services only handle opaque tokens", description: "If raw PANs never enter your backend services, those services stay out of cardholder data scope.", correct: true },
+        { label: "Replace card data with tokens at the edge", description: "Tokenize card data at the edge/PSP so core services only handle opaque tokens. If raw PANs never enter your backend services, those services stay out of cardholder data scope.", correct: true },
         { label: "Store PANs only in Redis", description: "Any store holding PANs is in scope." },
       ],
     },
     {
       question: "An audit log stores sha256(email) instead of the email, and the team says it's now outside GDPR. Are they right?",
       options: [
-        { label: "No: an unkeyed hash of an email can be matched by hashing known emails, so it is still personal data", description: "Log an opaque subject ID, or a keyed HMAC, and keep personal data where you can erase it.", correct: true },
-        { label: "Yes: SHA-256 can't be reversed", description: "It can't be inverted, but guessing and comparing works for emails and phones." },
+        { label: "No: known emails can be hashed and matched", description: "No: an unkeyed hash of an email can be matched by hashing known emails, so it is still personal data. Log an opaque subject ID, or a keyed HMAC, and keep personal data where you can erase it.", correct: true },
+        { label: "Yes: a SHA-256 hash can never be reversed", description: "It can't be inverted, but guessing and comparing works for emails and phones." },
         { label: "Yes, if the log is append-only", description: "Immutability makes erasure harder; it doesn't change whether data is personal." },
       ],
     },
     {
       question: "A payment API stores the CVV encrypted with AES-256 so recurring payments are easier. Is that allowed under PCI DSS v4.0.1?",
       options: [
-        { label: "No: CVV is SAD and must not be kept after authorisation, encrypted or not", description: "Use the provider's token or network tokens for recurring payments.", correct: true },
+        { label: "No: the CVV must not be kept, even encrypted", description: "No: CVV is SAD and must not be kept after authorisation, encrypted or not. Use the provider's token or network tokens for recurring payments.", correct: true },
         { label: "Yes: strong encryption makes any storage fine", description: "Encryption is allowed for PAN, not for SAD after authorisation." },
         { label: "Yes, if the key is in an HSM", description: "Key storage doesn't change the ban on keeping SAD." },
       ],

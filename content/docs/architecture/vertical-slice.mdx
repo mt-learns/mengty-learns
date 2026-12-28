@@ -255,7 +255,7 @@ export async function handlePlaceOrder(
   {
     question: "How does Vertical Slice Architecture decide whether to use raw SQL or a rich Domain Aggregate for an endpoint?",
     options: [
-      { label: "Per slice—simple read slices can use direct SQL while complex write slices use a Domain Aggregate", description: "Each slice is independent and chooses the complexity it actually needs.", correct: true },
+      { label: "Per slice: each one picks what it needs", description: "Per slice—simple read slices can use direct SQL while complex write slices use a Domain Aggregate. Each slice is independent and chooses the complexity it actually needs.", correct: true },
       { label: "Every slice must go through identical Repository and Service interfaces", description: "Forcing identical layers across all endpoints is what Vertical Slice avoids." },
       { label: "Slices are forbidden from accessing a database", description: "Each slice owns its data access directly." }
     ]
@@ -263,8 +263,8 @@ export async function handlePlaceOrder(
   {
     question: "What is the main risk to watch for as a Vertical Slice codebase grows?",
     options: [
-      { label: "Duplicating non-trivial business invariants across multiple write slices", description: "When two slices share the same invariant, extract it into a shared domain model/helper.", correct: true },
-      { label: "Too few folders in src/", description: "Slices organize code into feature folders, which is intentional." },
+      { label: "Copying business rules across write slices", description: "Duplicating non-trivial business invariants across multiple write slices. When two slices share the same invariant, extract it into a shared domain model/helper.", correct: true },
+      { label: "Having too few folders under the src/ directory", description: "Slices organize code into feature folders, which is intentional." },
       { label: "Inability to write unit tests", description: "Self-contained slices are easy to unit and integration test." }
     ]
   },

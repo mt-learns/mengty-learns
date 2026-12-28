@@ -98,8 +98,8 @@ docker system prune                   # remove stopped containers, dangling imag
     question: "Which command shows the individual layers that make up a Docker image and how much space each adds?",
     options: [
       { label: "docker history <image>", description: "Lists each image layer, instruction, and size.", correct: true },
-      { label: "docker ps -a", description: "Lists containers, not image layers." },
-      { label: "docker system df", description: "Shows aggregate disk usage across images, containers, and volumes." }
+      { label: "docker ps -a --size", description: "Lists containers, not image layers." },
+      { label: "docker system df -v", description: "Shows aggregate disk usage across images, containers, and volumes." }
     ]
   },
   {
@@ -113,8 +113,8 @@ docker system prune                   # remove stopped containers, dangling imag
   {
     question: "docker inspect shows exit=137 oom=true for the MiniBank container. What happened?",
     options: [
-      { label: "The kernel killed it for using more memory than its limit", description: "Heap plus non-heap memory went over the cgroup limit.", correct: true },
-      { label: "Java threw OutOfMemoryError", description: "That ends with a Java stack trace and usually exit code 1, not an OOM kill." },
+      { label: "It went over its memory limit", description: "The kernel killed it for using more memory than its limit. Heap plus non-heap memory went over the cgroup limit.", correct: true },
+      { label: "Java threw an OutOfMemoryError", description: "That ends with a Java stack trace and usually exit code 1, not an OOM kill." },
       { label: "Someone ran docker stop", description: "docker stop sends SIGTERM first; OOMKilled would be false." }
     ]
   }

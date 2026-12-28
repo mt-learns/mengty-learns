@@ -200,7 +200,7 @@ A plain `REFRESH` locks out readers until it finishes; `CONCURRENTLY` lets them 
     {
       question: "A table keyed by (account_no, entry_id) has a column branch_name that depends on branch_code. Which form is broken?",
       options: [
-        { label: "3NF: a non-key column depends on another non-key column", description: "branch_code → branch_name is a transitive dependency.", correct: true },
+        { label: "3NF: it depends on a non-key column", description: "branch_code → branch_name is a transitive dependency.", correct: true },
         { label: "1NF: the column is not atomic", description: "branch_name holds one value; 1NF is fine." },
         { label: "2NF: it depends on part of the key", description: "It depends on branch_code, which is not part of the key." },
       ],
@@ -208,7 +208,7 @@ A plain `REFRESH` locks out readers until it finishes; `CONCURRENTLY` lets them 
     {
       question: "What does REFRESH MATERIALIZED VIEW CONCURRENTLY need?",
       options: [
-        { label: "A unique index on the view, with no WHERE clause", description: "Without it PostgreSQL refuses; we saw the error and its hint.", correct: true },
+        { label: "A unique index on the view", description: "A unique index on the view, with no WHERE clause. Without it PostgreSQL refuses; we saw the error and its hint.", correct: true },
         { label: "WAL logging turned off", description: "It works with normal WAL." },
         { label: "Dropping and recreating the view", description: "That breaks dependent queries and grants." },
       ],
@@ -216,8 +216,8 @@ A plain `REFRESH` locks out readers until it finishes; `CONCURRENTLY` lets them 
     {
       question: "After normalizing, SELECT ... FROM accounts WHERE customer_id = ? is slow. Why?",
       options: [
-        { label: "PostgreSQL doesn't create an index on a foreign-key column; add one", description: "Only the referenced primary key is indexed automatically.", correct: true },
-        { label: "Normalized tables can't use indexes", description: "They can; this one is just missing." },
+        { label: "No index exists on the foreign-key column", description: "PostgreSQL doesn't create an index on a foreign-key column; add one. Only the referenced primary key is indexed automatically.", correct: true },
+        { label: "Normalized tables can't use indexes for joins", description: "They can; this one is just missing." },
         { label: "Foreign keys force a sequential scan", description: "A constraint doesn't choose the plan; the missing index does." },
       ],
     },

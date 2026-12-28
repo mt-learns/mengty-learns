@@ -249,7 +249,7 @@ Internal batch jobs with no HTTP endpoints don't need a filter chain. They still
   {
     question: "A developer adds GET /api/v1/reports and forgets to add a rule. What happens with anyRequest().denyAll()?",
     options: [
-      { label: "Every call is refused until a rule is added", description: "Closed by default.", correct: true },
+      { label: "Every call is refused", description: "Every call is refused until a rule is added. Closed by default.", correct: true },
       { label: "Anyone with a token can call it", description: "That is what anyRequest().authenticated() would allow." },
       { label: "The app fails to start", description: "Spring Security doesn't check that every endpoint has a rule." }
     ]
@@ -257,7 +257,7 @@ Internal batch jobs with no HTTP endpoints don't need a filter chain. They still
   {
     question: "Spot the bug: a team adds @PreAuthorize(\"hasRole('LIMIT_CHECKER')\") to a private method approveInternal() that approve() calls. A maker can still approve. Why?",
     options: [
-      { label: "Method security is proxy-based; a private self-call never passes the proxy", description: "Put the annotation on the public bean method called from outside.", correct: true },
+      { label: "A call inside the class skips the proxy", description: "Method security is proxy-based; a private self-call never passes the proxy. Put the annotation on the public bean method called from outside.", correct: true },
       { label: "@PreAuthorize only works on controllers", description: "It works on any Spring bean method called through the proxy." },
       { label: "The role needs the ROLE_ prefix inside hasRole", description: "hasRole adds the ROLE_ prefix itself." }
     ]
@@ -265,8 +265,8 @@ Internal batch jobs with no HTTP endpoints don't need a filter chain. They still
   {
     question: "Your team builds a server-rendered web banking app with a session cookie. Someone copies the API's csrf.disable(). Good idea?",
     options: [
-      { label: "No: with cookies the browser sends credentials by itself, so CSRF protection must stay on", description: "Disabling CSRF is only safe for stateless bearer-token APIs.", correct: true },
-      { label: "Yes: HTTPS already blocks CSRF", description: "TLS protects the channel; a forged request from another site still carries the cookie." },
+      { label: "No: browsers send cookies by themselves", description: "No: with cookies the browser sends credentials by itself, so CSRF protection must stay on. Disabling CSRF is only safe for stateless bearer-token APIs.", correct: true },
+      { label: "Yes: HTTPS already blocks CSRF attacks", description: "TLS protects the channel; a forged request from another site still carries the cookie." },
       { label: "Yes, if the session is short", description: "A short session narrows the window but doesn't stop the attack." }
     ]
   }

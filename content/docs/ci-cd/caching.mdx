@@ -168,7 +168,7 @@ A cache entry is immutable: once key `m2` exists, later runs restore it but neve
   {
     question: "Why should multi-stage Docker builds in GitHub Actions use cache-to: type=gha,mode=max instead of the default mode=min?",
     options: [
-      { label: "mode=max caches intermediate builder/deps stages, whereas mode=min only caches layers in the final stage", description: "Without mode=max, earlier stages like npm/pnpm install in a multi-stage Dockerfile miss the cache.", correct: true },
+      { label: "mode=max also caches the intermediate stages", description: "mode=max caches intermediate builder/deps stages, whereas mode=min only caches layers in the final stage. Without mode=max, earlier stages like npm/pnpm install in a multi-stage Dockerfile miss the cache.", correct: true },
       { label: "mode=max compresses the image smaller for production", description: "Cache export mode only affects what build cache layers are saved, not the runtime image size." },
       { label: "mode=min disables BuildKit", description: "BuildKit is required for both modes." }
     ]
@@ -176,7 +176,7 @@ A cache entry is immutable: once key `m2` exists, later runs restore it but neve
   {
     question: "You cache ~/.pnpm-store with a static key 'pnpm-store' and no lockfile hash. What goes wrong?",
     options: [
-      { label: "The cache key never invalidates when pnpm-lock.yaml changes, serving an outdated store", description: "Without a lockfile hash in the key, GitHub Actions keeps restoring the first cached archive until eviction.", correct: true },
+      { label: "The cache stays old when the lockfile changes", description: "The cache key never invalidates when pnpm-lock.yaml changes, serving an outdated store. Without a lockfile hash in the key, GitHub Actions keeps restoring the first cached archive until eviction.", correct: true },
       { label: "GitHub Actions refuses to run without a hash", description: "Static keys are valid syntax, just bad practice." },
       { label: "pnpm deletes the lockfile on cache hit", description: "pnpm never deletes pnpm-lock.yaml on a cache hit." }
     ]
@@ -184,7 +184,7 @@ A cache entry is immutable: once key `m2` exists, later runs restore it but neve
   {
     question: "Earlier topic: why does the Docker cache only help MiniBank if pom.xml is copied before src?",
     options: [
-      { label: "Otherwise every code change invalidates the dependency layer, so there is nothing stable to reuse", description: "Cache hits depend on step order in the Dockerfile.", correct: true },
+      { label: "Otherwise each code change rebuilds the dependencies", description: "Otherwise every code change invalidates the dependency layer, so there is nothing stable to reuse. Cache hits depend on step order in the Dockerfile.", correct: true },
       { label: "type=gha only caches files named pom.xml", description: "It caches build layers, whatever they contain." },
       { label: "Maven refuses to run without a cache", description: "Maven runs fine; it just downloads everything." }
     ]

@@ -231,8 +231,8 @@ logging.structured.format.console=ecs
   {
     question: "Where should an unexpected exception be logged?",
     options: [
-      { label: "Once, at the error boundary, with its stack trace and correlation ID", description: "One error, one entry, with the context to find it.", correct: true },
-      { label: "In every layer it passes through", description: "Log-and-rethrow repeats the same error many times." },
+      { label: "Once, at the error boundary", description: "Once, at the error boundary, with its stack trace and correlation ID. One error, one entry, with the context to find it.", correct: true },
+      { label: "In every layer it passes through on the way up", description: "Log-and-rethrow repeats the same error many times." },
       { label: "Nowhere; the 500 response is enough", description: "Then nobody can debug it." }
     ]
   },

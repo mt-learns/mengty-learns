@@ -294,7 +294,7 @@ By default Spring rolls back a `@Transactional` method on `RuntimeException` and
   {
     question: "Spot the bug: try { charge.run(); } catch (Exception e) { } in a fee job.",
     options: [
-      { label: "It swallows the failure, so the caller thinks the fee was charged", description: "Handle, wrap or rethrow. Never leave a catch empty.", correct: true },
+      { label: "It hides the failure from the caller", description: "It swallows the failure, so the caller thinks the fee was charged. Handle, wrap or rethrow. Never leave a catch empty.", correct: true },
       { label: "Exception can't be caught in Java", description: "It can. The problem is that nothing is done with it." },
       { label: "It should catch Throwable instead", description: "That would also swallow Errors, which is worse." }
     ]

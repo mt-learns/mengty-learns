@@ -185,7 +185,7 @@ Unknown codes become `PENDING`, not `COMPLETED`: for money, an unknown answer mu
   {
     question: "Why should Ledger and Cards each have their own Account model instead of sharing one class?",
     options: [
-      { label: "Each context has different attributes and rules; one shared model couples unrelated rules", description: "Right. Ledger cares about postings; Cards cares about limits and billing cycles.", correct: true },
+      { label: "Each context has its own attributes and rules", description: "Right. Each context has different attributes and rules; one shared model couples unrelated rules. Ledger cares about postings; Cards cares about limits and billing cycles.", correct: true },
       { label: "Java does not allow two classes with the same name", description: "Wrong. Different packages can both have an Account class; this is a modelling choice, not a compiler limit." },
       { label: "Shared classes cannot be stored in PostgreSQL", description: "Wrong. Storage has nothing to do with bounded-context modelling." }
     ]
@@ -194,7 +194,7 @@ Unknown codes become `PENDING`, not `COMPLETED`: for money, an unknown answer mu
     question: "You integrate with a legacy core whose status codes are 'X1' and 'Z9'. Which context map pattern protects your model?",
     options: [
       { label: "Anti-Corruption Layer", description: "Right. It translates the legacy model into your own types at the boundary.", correct: true },
-      { label: "Shared Kernel", description: "Wrong. Sharing code with the legacy system pulls its quirks into your domain." },
+      { label: "Shared Kernel for both systems", description: "Wrong. Sharing code with the legacy system pulls its quirks into your domain." },
       { label: "Conformist", description: "Wrong. Conforming means adopting 'X1' and 'Z9' in your own code, which is what you want to avoid." }
     ]
   },

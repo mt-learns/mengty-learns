@@ -366,14 +366,14 @@ class AtmDemo {
       question: "Why are failure flows (extensions) first-class parts of a use case?",
       options: [
         { label: "They make the document longer for compliance", description: "Length is not the goal; clear edge cases are." },
-        { label: "They define how permissions, invalid states and failures behave before coding starts", description: "Most production bugs happen in permission, validation and failure paths, not the happy path.", correct: true },
+        { label: "They define what happens when things go wrong", description: "They define how permissions, invalid states and failures behave before coding starts. Most production bugs happen in permission, validation and failure paths, not the happy path.", correct: true },
         { label: "They replace unit tests", description: "Failure flows become inputs to unit and integration tests." },
       ],
     },
     {
       question: "What makes a rich domain class different from an Anemic Domain Model?",
       options: [
-        { label: "The rich class checks its own rules and state changes in methods, instead of exposing setters", description: "Keeping the rules inside the class stops callers from creating an invalid state.", correct: true },
+        { label: "The rich class checks its own rules", description: "The rich class checks its own rules and state changes in methods, instead of exposing setters. Keeping the rules inside the class stops callers from creating an invalid state.", correct: true },
         { label: "The rich class opens SQL connections itself", description: "Domain classes should stay independent of database drivers." },
         { label: "An anemic model has more methods than fields", description: "Anemic models usually have only getters and setters and no behaviour." },
       ],
@@ -381,7 +381,7 @@ class AtmDemo {
     {
       question: "In the ATM design, the account was debited, then the dispenser jams. What should happen?",
       options: [
-        { label: "Reverse the debit and return a result that says the withdrawal failed and was reversed", description: "The customer got no cash, so the money must go back. A real bank also retries and reconciles the reversal.", correct: true },
+        { label: "Reverse the debit and report a failed withdrawal", description: "Reverse the debit and return a result that says the withdrawal failed and was reversed. The customer got no cash, so the money must go back. A real bank also retries and reconciles the reversal.", correct: true },
         { label: "Return APPROVED, because the debit succeeded", description: "The customer got no cash, so approving would take their money." },
         { label: "Keep the debit and ask the customer to call the bank", description: "That moves a system failure onto the customer and creates a complaint." },
       ],

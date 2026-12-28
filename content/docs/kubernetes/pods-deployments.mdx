@@ -209,7 +209,7 @@ kubectl rollout undo deployment/minibank
     options: [
       { label: "ReplicaSet", description: "It reconciles the Pod count for its label selector.", correct: true },
       { label: "Pod", description: "A Pod can't recreate itself." },
-      { label: "Service", description: "A Service routes traffic; it doesn't manage Pods." }
+      { label: "The Service", description: "A Service routes traffic; it doesn't manage Pods." }
     ]
   },
   {
@@ -223,7 +223,7 @@ kubectl rollout undo deployment/minibank
   {
     question: "Earlier topic: why does the MiniBank image use ENTRYPOINT [\"java\", ...] (exec form)?",
     options: [
-      { label: "So java is PID 1 and receives SIGTERM for graceful shutdown", description: "With shell form, sh may not forward the signal.", correct: true },
+      { label: "So java receives SIGTERM", description: "So java is PID 1 and receives SIGTERM for graceful shutdown. With shell form, sh may not forward the signal.", correct: true },
       { label: "Exec form starts faster", description: "Start speed is not the reason." },
       { label: "Kubernetes refuses shell-form images", description: "It runs them, but shutdown is unclean." }
     ]

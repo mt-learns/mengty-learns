@@ -267,7 +267,7 @@ spring:
   {
     question: "Writer B updates a rate and deletes the key. Reader A had missed earlier and read the old row. What can happen?",
     options: [
-      { label: "A writes the old value into the cache after B's delete, and it stays until the TTL ends", description: "The stale-refill race. Short TTLs, versioned keys or a delayed second delete limit it.", correct: true },
+      { label: "A writes the old value into the cache after B's delete", description: "A writes the old value into the cache after B's delete, and it stays until the TTL ends. The stale-refill race. Short TTLs, versioned keys or a delayed second delete limit it.", correct: true },
       { label: "Nothing: deleting after update always keeps the cache correct", description: "The delete happened before A's late SET, so it doesn't help." },
       { label: "Redis rejects A's SET because the key was deleted", description: "Redis accepts any SET; it has no idea the value is old." }
     ]
@@ -283,7 +283,7 @@ spring:
   {
     question: "A @Transactional publishRates() method evicts the cache, then does more work before commit. What is the risk?",
     options: [
-      { label: "A reader refills the cache with the old, still-committed row before commit", description: "Evict after commit: a transaction-aware cache manager or an after-commit hook.", correct: true },
+      { label: "A reader refills the cache with the old row before commit", description: "Evict after commit: a transaction-aware cache manager or an after-commit hook.", correct: true },
       { label: "None: the evict is rolled back with the transaction", description: "Redis is not part of the database transaction; the evict is never rolled back." },
       { label: "The transaction fails because Redis can't join it", description: "Spring doesn't require it; the evict simply runs at once." }
     ]
@@ -291,7 +291,7 @@ spring:
   {
     question: "Why is SET lock NX PX 30000 not enough to protect a balance update?",
     options: [
-      { label: "A paused holder can outlive the lease and write after another client got the lock", description: "Without a fencing token checked by the storage, the late write wins.", correct: true },
+      { label: "A paused holder can write after another client got the lock", description: "A paused holder can outlive the lease and write after another client got the lock. Without a fencing token checked by the storage, the late write wins.", correct: true },
       { label: "NX doesn't stop a second client from setting the key", description: "It does: our second owner got nil." },
       { label: "Redis can't store keys with a TTL in milliseconds", description: "PX sets the TTL in milliseconds." }
     ]

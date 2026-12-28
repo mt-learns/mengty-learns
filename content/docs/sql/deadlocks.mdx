@@ -284,7 +284,7 @@ Transactions that lock a single row, or always the same set in the same statemen
   {
     question: "Transfer X locks account 9 then 3. Transfer Y locks 3 then 9. How do you fix it?",
     options: [
-      { label: "Both lock the lower id first: 3, then 9", description: "One global order means no cycle can form.", correct: true },
+      { label: "Both lock the lower id first", description: "One global order means no cycle can form.", correct: true },
       { label: "Raise deadlock_timeout", description: "That only delays detection and the abort." },
       { label: "Use Serializable isolation", description: "Row locks can still deadlock under any isolation level." }
     ]
@@ -292,7 +292,7 @@ Transactions that lock a single row, or always the same set in the same statemen
   {
     question: "Spot the bug: catch (CannotAcquireLockException | PessimisticLockingFailureException e) { retry(); }",
     options: [
-      { label: "It doesn't compile: one type is a subclass of the other", description: "Multi-catch alternatives can't be related by subclassing. Catch ConcurrencyFailureException instead.", correct: true },
+      { label: "It doesn't compile", description: "It doesn't compile: one type is a subclass of the other. Multi-catch alternatives can't be related by subclassing. Catch ConcurrencyFailureException instead.", correct: true },
       { label: "It retries forever", description: "The loop limit is not in this line; the compile error comes first." },
       { label: "Nothing, it is fine", description: "CannotAcquireLockException extends PessimisticLockingFailureException, so javac rejects it." }
     ]
@@ -300,7 +300,7 @@ Transactions that lock a single row, or always the same set in the same statemen
   {
     question: "A team wants to avoid deadlocks by making every transfer use NOWAIT. What is the trade-off?",
     options: [
-      { label: "No waiting at all, but busy accounts fail at once with 55P03 and need a retry", description: "NOWAIT swaps waiting for errors. Lock ordering keeps waits short and avoids most failures.", correct: true },
+      { label: "Busy accounts fail at once and need a retry", description: "No waiting at all, but busy accounts fail at once with 55P03 and need a retry. NOWAIT swaps waiting for errors. Lock ordering keeps waits short and avoids most failures.", correct: true },
       { label: "It has no downside", description: "Every short conflict becomes an error the caller must handle." },
       { label: "It makes PostgreSQL detect deadlocks faster", description: "NOWAIT doesn't wait, so there is no deadlock check; it just fails." }
     ]

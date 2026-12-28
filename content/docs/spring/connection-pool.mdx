@@ -217,7 +217,7 @@ The wiki's main point: you want a **small** pool with threads waiting for it, no
   {
     question: "The pool times out only when the SMS provider is slow. What is the likely cause?",
     options: [
-      { label: "The SMS call happens inside a transaction, holding a connection while it waits", description: "Move it after commit via an outbox.", correct: true },
+      { label: "The SMS call runs inside a transaction", description: "The SMS call happens inside a transaction, holding a connection while it waits. Move it after commit via an outbox.", correct: true },
       { label: "The pool is too small for normal traffic", description: "Then it would fail even when SMS is fast." },
       { label: "The database is out of disk", description: "That gives SQL errors, not a pool wait that tracks the SMS provider's speed." }
     ]
@@ -233,7 +233,7 @@ The wiki's main point: you want a **small** pool with threads waiting for it, no
   {
     question: "You run 6 instances against a database with max_connections = 100. What is the best pool setting?",
     options: [
-      { label: "About 10 per instance (60 total), tuned by a load test", description: "It fits the limit with room for admin tools and migrations, and follows the small-pool advice.", correct: true },
+      { label: "About 10 per instance, then test", description: "About 10 per instance (60 total), tuned by a load test. It fits the limit with room for admin tools and migrations, and follows the small-pool advice.", correct: true },
       { label: "20 per instance, because more is faster", description: "120 connections exceed the limit, and more connections than cores slow every query." },
       { label: "2 per instance to save memory", description: "Too small: normal traffic would wait, and REQUIRES_NEW calls would deadlock." }
     ]

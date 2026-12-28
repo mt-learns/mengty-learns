@@ -168,7 +168,7 @@ For **GCS**, locking is built into the bucket automatically via object generatio
   {
     question: "Why does OpenTofu client-side state encryption matter if S3 already has server-side encryption (SSE-S3/SSE-KMS) enabled?",
     options: [
-      { label: "Client-side encryption encrypts state before upload, so anyone with S3 read access but without the KMS state key cannot read secrets in tfstate", description: "Server-side encryption decrypts transparently for anyone who can call s3:GetObject; client-side encryption adds a second cryptographic boundary.", correct: true },
+      { label: "Read access to S3 alone no longer shows secrets", description: "Client-side encryption encrypts state before upload, so anyone with S3 read access but without the KMS state key cannot read secrets in tfstate. Server-side encryption decrypts transparently for anyone who can call s3:GetObject; client-side encryption adds a second cryptographic boundary.", correct: true },
       { label: "S3 server-side encryption does not work on JSON files", description: "S3 SSE encrypts any object regardless of file format." },
       { label: "Client-side encryption replaces the need for state locking", description: "Encryption protects confidentiality, not concurrent writes." }
     ]
@@ -176,7 +176,7 @@ For **GCS**, locking is built into the bucket automatically via object generatio
   {
     question: "A CI job was cancelled mid-apply and the next run fails with 'Error acquiring the state lock'. What should you do before running force-unlock?",
     options: [
-      { label: "Confirm no other CI job or engineer is actually running apply against that state", description: "Force-unlocking while another apply is still running can corrupt state and duplicate resources.", correct: true },
+      { label: "Confirm that nobody else is running apply", description: "Confirm no other CI job or engineer is actually running apply against that state. Force-unlocking while another apply is still running can corrupt state and duplicate resources.", correct: true },
       { label: "Delete the S3 bucket and re-run tofu init", description: "Deleting the bucket destroys your entire state history." },
       { label: "Run tofu apply -lock=false in CI permanently", description: "Disabling locking in CI invites race conditions and state corruption." }
     ]

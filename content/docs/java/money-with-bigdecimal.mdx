@@ -225,7 +225,7 @@ The PostgreSQL docs say `numeric` stores values exactly, but its calculations ar
   {
     question: "A customer sends amount 100.5 for a KHR transfer. MiniBank uses 0 decimals for KHR. What should it do?",
     options: [
-      { label: "Refuse it with a 400 error: KHR allows no decimals here", description: "Right. RoundingMode.UNNECESSARY throws, and the API turns that into a clear error.", correct: true },
+      { label: "Refuse it with a 400 error", description: "Right. Refuse it with a 400 error: KHR allows no decimals here. RoundingMode.UNNECESSARY throws, and the API turns that into a clear error.", correct: true },
       { label: "Round to 101 and continue", description: "Wrong. Silent rounding moves money the customer didn't ask for." },
       { label: "Store 100.5", description: "Wrong. It breaks the bank's own scale rule, and the database CHECK would refuse it." }
     ]
@@ -233,7 +233,7 @@ The PostgreSQL docs say `numeric` stores values exactly, but its calculations ar
   {
     question: "Spot the bug: BigDecimal total = new BigDecimal(\"10.00\"); total.add(fee); return total;",
     options: [
-      { label: "The result of add is thrown away; total is still 10.00", description: "Right. BigDecimal is immutable. Write total = total.add(fee).", correct: true },
+      { label: "The result of add is thrown away", description: "Right. BigDecimal is immutable. Write total = total.add(fee).", correct: true },
       { label: "add needs a RoundingMode", description: "Wrong. add is always exact; only divide and setScale may need a mode." },
       { label: "Nothing is wrong", description: "Wrong. The fee never reaches the returned value." }
     ]
@@ -249,7 +249,7 @@ The PostgreSQL docs say `numeric` stores values exactly, but its calculations ar
   {
     question: "You store balances as BIGINT cents instead of NUMERIC. What is the main trade-off?",
     options: [
-      { label: "Faster exact sums, but every reader must know the currency scale and sub-cent values need extra handling", description: "Right. Integers are fast and exact; the scale lives in code, not in the column.", correct: true },
+      { label: "Fast exact sums, but the scale lives in code", description: "Right. Faster exact sums, but every reader must know the currency scale and sub-cent values need extra handling. Integers are fast and exact; the scale lives in code, not in the column.", correct: true },
       { label: "BIGINT loses precision on large balances", description: "Wrong. A BIGINT holds about 9.2 × 10^18 cents exactly." },
       { label: "There is no trade-off; BIGINT is always better", description: "Wrong. Interest and FX produce sub-cent values that a cents column can't hold." }
     ]

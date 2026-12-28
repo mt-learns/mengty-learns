@@ -275,7 +275,7 @@ The app sends `challenge` with `code_challenge_method=S256` to `/authorize`, kee
   {
     question: "Which grant types are removed in OAuth 2.1?",
     options: [
-      { label: "Implicit grant and Resource Owner Password Credentials (ROPC) grant", description: "OAuth 2.1 removes both because Implicit exposes tokens in URLs and ROPC exposes user passwords to clients.", correct: true },
+      { label: "The Implicit and Password grants", description: "Implicit grant and Resource Owner Password Credentials (ROPC) grant. OAuth 2.1 removes both because Implicit exposes tokens in URLs and ROPC exposes user passwords to clients.", correct: true },
       { label: "Authorization Code grant with PKCE", description: "Authorization Code with PKCE is the standard required flow in OAuth 2.1." },
       { label: "Client Credentials grant", description: "Client Credentials remains for machine-to-machine service authentication." }
     ]
@@ -283,7 +283,7 @@ The app sends `challenge` with `code_challenge_method=S256` to `/authorize`, kee
   {
     question: "In OpenID Connect, what is the primary purpose of the ID Token?",
     options: [
-      { label: "To prove the user's authentication event and identity to the client application", description: "The ID Token has aud = client_id and should be validated by the client, not forwarded as an API bearer token.", correct: true },
+      { label: "To tell the client who logged in", description: "To prove the user's authentication event and identity to the client application. The ID Token has aud = client_id and should be validated by the client, not forwarded as an API bearer token.", correct: true },
       { label: "To authorize calls to third-party Resource APIs", description: "Resource APIs accept Access Tokens, not ID Tokens." },
       { label: "To replace TLS on the redirect URI", description: "OIDC always requires HTTPS/TLS." }
     ]
@@ -291,7 +291,7 @@ The app sends `challenge` with `code_challenge_method=S256` to `/authorize`, kee
   {
     question: "A confidential server-side client skips PKCE. When does OAuth 2.1 allow this?",
     options: [
-      { label: "Only when the server is sure the client uses the OIDC nonce correctly; PKCE is still recommended", description: "That is the single exception in the draft and in RFC 9700.", correct: true },
+      { label: "Only when the client uses the OIDC nonce correctly", description: "Only when the server is sure the client uses the OIDC nonce correctly; PKCE is still recommended. That is the single exception in the draft and in RFC 9700.", correct: true },
       { label: "Always, because confidential clients have a secret", description: "A secret authenticates the client but doesn't stop code injection on its own." },
       { label: "Never; PKCE is required for every client without exception", description: "Close, but the draft has one narrow exception for confidential clients." }
     ]

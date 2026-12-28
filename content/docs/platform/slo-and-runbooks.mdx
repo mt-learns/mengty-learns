@@ -177,7 +177,7 @@ tests:
   {
     question: "Why check both a 1-hour and a 5-minute window in a burn-rate alert?",
     options: [
-      { label: "The long window proves the burn is significant; the short one lets the alert stop soon after recovery", description: "SRE Workbook guidance: short window about 1/12 of the long window.", correct: true },
+      { label: "The short window lets the alert stop soon", description: "The long window proves the burn is significant; the short one lets the alert stop soon after recovery. SRE Workbook guidance: short window about 1/12 of the long window.", correct: true },
       { label: "Prometheus cannot evaluate a single rate() in an alert", description: "It can; two windows are an alert-quality design." },
       { label: "It doubles the error budget", description: "The budget is fixed by the SLO target." }
     ]
@@ -185,15 +185,15 @@ tests:
   {
     question: "A customer sends a transfer with a negative amount and gets 400. How should the availability SLI count it?",
     options: [
-      { label: "Not as an error: it is a valid client mistake, not our failure", description: "Usually excluded or counted as good; otherwise the SLO pages on user typos.", correct: true },
-      { label: "As an error, like a 503", description: "That makes the SLI measure customers, not the service." },
+      { label: "Not as an error: it's a client mistake", description: "Not as an error: it is a valid client mistake, not our failure. Usually excluded or counted as good; otherwise the SLO pages on user typos.", correct: true },
+      { label: "As an error, exactly like a 503 response", description: "That makes the SLI measure customers, not the service." },
       { label: "As a latency failure", description: "Latency is a separate SLI." }
     ]
   },
   {
     question: "What is the Incident Commander's main job in a SEV1?",
     options: [
-      { label: "Coordinate roles and decide on mitigation, without doing hands-on debugging", description: "Separating coordination from hands-on work prevents tunnel vision.", correct: true },
+      { label: "Coordinate roles and decide on mitigation", description: "Coordinate roles and decide on mitigation, without doing hands-on debugging. Separating coordination from hands-on work prevents tunnel vision.", correct: true },
       { label: "Write the fix and push to main", description: "Fixes follow mitigation and still go through review and CI." },
       { label: "Silence all alerts until the database recovers", description: "Silencing hides ongoing impact." }
     ]

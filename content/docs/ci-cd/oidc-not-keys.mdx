@@ -207,7 +207,7 @@ Older repositories keep the old format unless they opt in. The IDs mean a delete
   {
     question: "Why is setting sub: 'repo:my-org/my-repo:*' in an AWS OIDC trust policy dangerous?",
     options: [
-      { label: "Any branch or workflow in that repo—not just main or production—can assume the IAM role", description: "Lock sub to repo:my-org/my-repo:environment:production or :ref:refs/heads/main.", correct: true },
+      { label: "Any branch in that repo can assume the role", description: "Any branch or workflow in that repo—not just main or production—can assume the IAM role. Lock sub to repo:my-org/my-repo:environment:production or :ref:refs/heads/main.", correct: true },
       { label: "AWS STS rejects wildcard characters in sub claims", description: "AWS StringLike allows wildcards, which is why overly broad patterns are a common security bug." },
       { label: "It causes tokens to never expire", description: "STS session duration is separate from the trust policy's sub condition." }
     ]
@@ -223,7 +223,7 @@ Older repositories keep the old format unless they opt in. The IDs mean a delete
   {
     question: "A repo was created in August 2026. Your trust policy expects sub = repo:org/app:ref:refs/heads/main, and the role is refused. Likely cause?",
     options: [
-      { label: "New repos use the ID-based sub format (owner@id/repo@id)", description: "Match the format the token really carries; check it in the reference.", correct: true },
+      { label: "New repos use an ID-based sub format", description: "Match the format the token really carries; check it in the reference.", correct: true },
       { label: "OIDC stopped working for new repos", description: "It works; only the default sub format changed." },
       { label: "The aud claim must be the repo name", description: "aud is the receiver (sts.amazonaws.com for AWS)." }
     ]

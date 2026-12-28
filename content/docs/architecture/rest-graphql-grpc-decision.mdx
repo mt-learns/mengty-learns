@@ -134,15 +134,15 @@ One style for all three hurts at least two of them. So the bank draws boundaries
     {
       question: "Which API style is the best default for an external partner API?",
       options: [
-        { label: "gRPC over HTTP/2", description: "Partners and browsers rarely integrate raw gRPC without extra proxy tooling." },
-        { label: "REST + OpenAPI with standard HTTP caching and status codes", description: "Supported by every partner, gateway, WAF and code generator.", correct: true },
+        { label: "gRPC over HTTP/2 with Protobuf", description: "Partners and browsers rarely integrate raw gRPC without extra proxy tooling." },
+        { label: "REST with an OpenAPI contract", description: "REST + OpenAPI with standard HTTP caching and status codes. Supported by every partner, gateway, WAF and code generator.", correct: true },
         { label: "GraphQL without persisted queries", description: "Open GraphQL exposes query-cost risks and loses HTTP caching." },
       ],
     },
     {
       question: "When is plain REST everywhere better than mixing all three?",
       options: [
-        { label: "A small team with a few services, where three contract toolchains would slow delivery", description: "Each style adds tooling cost; keep one until a boundary demands more.", correct: true },
+        { label: "For a small team with a few services", description: "A small team with a few services, where three contract toolchains would slow delivery. Each style adds tooling cost; keep one until a boundary demands more.", correct: true },
         { label: "When 20 internal workers stream binary data both ways", description: "That is a strong fit for gRPC streaming." },
         { label: "Never; every app needs all three", description: "Most apps start cleanly with REST alone." },
       ],
@@ -150,16 +150,16 @@ One style for all three hurts at least two of them. So the bank draws boundaries
     {
       question: "The app home screen calls 4 services one after another and feels slow. What fits best?",
       options: [
-        { label: "A BFF or GraphQL layer that fetches the 4 in parallel and returns one screen-shaped response", description: "This is the aggregation problem both are built for.", correct: true },
-        { label: "Switch the app to call gRPC directly", description: "Browsers and many mobile stacks need a proxy, and it still makes 4 calls." },
+        { label: "A BFF or GraphQL layer that calls the 4 in parallel", description: "A BFF or GraphQL layer that fetches the 4 in parallel and returns one screen-shaped response. This is the aggregation problem both are built for.", correct: true },
+        { label: "Switch the app so that it calls each service over gRPC", description: "Browsers and many mobile stacks need a proxy, and it still makes 4 calls." },
         { label: "Cache everything for 1 hour", description: "Balances and transactions would be stale; caching doesn't fix the round trips." },
       ],
     },
     {
       question: "(Earlier topic: API design) A partner retries POST /payments after a timeout. Which part of the REST design prevents a double payment?",
       options: [
-        { label: "An Idempotency-Key stored with the result in the payment's transaction", description: "POST is not idempotent, so the server must deduplicate.", correct: true },
-        { label: "Using OpenAPI", description: "A contract describes the API; it doesn't deduplicate requests." },
+        { label: "An Idempotency-Key stored with the result", description: "POST is not idempotent, so the server must deduplicate.", correct: true },
+        { label: "An OpenAPI contract that both sides follow", description: "A contract describes the API; it doesn't deduplicate requests." },
         { label: "Returning 200 for every request", description: "Hiding status codes breaks retry logic and doesn't stop the duplicate." },
       ],
     },

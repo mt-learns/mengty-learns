@@ -411,7 +411,7 @@ Layered architecture is my default starting point for small APIs and prototypes.
   {
     question: "What happens in a 'leaky layer' shortcut?",
     options: [
-      { label: "Presentation calls Data directly, bypassing Business validation and rules", description: "Bypassing Business lets invalid state reach the database and leaks DB row shapes to the API.", correct: true },
+      { label: "Presentation calls Data directly, past Business", description: "Bypassing Business lets invalid state reach the database and leaks DB row shapes to the API.", correct: true },
       { label: "Data layer caches responses in Redis", description: "Caching is a performance optimization, not a leaky layer." },
       { label: "Presentation validates JSON before calling Business", description: "Input shape validation in Presentation is normal and keeps HTTP parsing out of Business." }
     ]

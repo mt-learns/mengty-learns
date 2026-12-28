@@ -317,16 +317,16 @@ Editing a shared config file without locking is like two people downloading `con
   {
     question: "A @Transactional(isolation = SERIALIZABLE) method calls itself in a retry loop on 40001 (this.withdraw()). Why do retries keep failing? (Uses @Transactional proxies.)",
     options: [
-      { label: "The self-call skips the proxy, so every attempt runs inside the same failed transaction", description: "Retry from another bean, so each attempt starts a new transaction.", correct: true },
-      { label: "Serializable never succeeds twice in a row", description: "A retry usually succeeds once the other transaction has finished." },
+      { label: "The self-call skips the proxy, so there is no new transaction", description: "The self-call skips the proxy, so every attempt runs inside the same failed transaction. Retry from another bean, so each attempt starts a new transaction.", correct: true },
+      { label: "Serializable transactions can never succeed twice in a row", description: "A retry usually succeeds once the other transaction has finished." },
       { label: "40001 can't be caught in Java", description: "It reaches Java as an exception you can catch, usually a PessimisticLockingFailureException subclass in Spring." }
     ]
   },
   {
     question: "How do you prevent deadlocks when a transfer locks both from and to accounts?",
     options: [
-      { label: "Lock the lower account id first, then the higher", description: "One global order makes a circular wait impossible.", correct: true },
-      { label: "Switch to Read Committed", description: "Deadlocks happen at any level when two transactions lock rows in opposite order." },
+      { label: "Always lock the lower account id first", description: "One global order makes a circular wait impossible.", correct: true },
+      { label: "Switch both transfers to Read Committed", description: "Deadlocks happen at any level when two transactions lock rows in opposite order." },
       { label: "Drop the indexes on accounts", description: "That forces scans and makes lock contention worse." }
     ]
   }

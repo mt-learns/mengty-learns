@@ -224,7 +224,7 @@ Rollback restored the 1.x code, but Flyway does not undo `V20`: the database no 
   {
     question: "Why should you avoid dropping an old database column in the same deploy that stops reading it?",
     options: [
-      { label: "If you need to roll back the application code, the old code will crash querying the missing column", description: "Use expand/contract: keep the old column until the new app version is stable and rollback is no longer needed.", correct: true },
+      { label: "After a rollback, the old code would fail", description: "If you need to roll back the application code, the old code will crash querying the missing column. Use expand/contract: keep the old column until the new app version is stable and rollback is no longer needed.", correct: true },
       { label: "PostgreSQL does not allow ALTER TABLE DROP COLUMN", description: "Postgres supports DROP COLUMN, but doing it in the same release breaks rollbacks." },
       { label: "Canary routers inspect SQL columns before routing", description: "HTTP routers do not inspect database schemas." }
     ]
@@ -232,7 +232,7 @@ Rollback restored the 1.x code, but Flyway does not undo `V20`: the database no 
   {
     question: "What is the main advantage of a canary release over an all-at-once deploy?",
     options: [
-      { label: "It limits the blast radius of a bad release to a small percentage of traffic while telemetry is checked", description: "If errors or latency spike on the 5% slice, traffic shifts back to v1 before 100% of users are impacted.", correct: true },
+      { label: "A bad release reaches only a few users first", description: "It limits the blast radius of a bad release to a small percentage of traffic while telemetry is checked. If errors or latency spike on the 5% slice, traffic shifts back to v1 before 100% of users are impacted.", correct: true },
       { label: "It eliminates the need for automated tests in CI", description: "Canaries complement CI tests; they never replace them." },
       { label: "It requires zero monitoring or error metrics", description: "A canary only works if you actively compare its error rate and latency against baseline." }
     ]

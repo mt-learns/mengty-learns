@@ -288,8 +288,8 @@ In JPA, `id` alone is no longer unique, so map the key as an `@IdClass` or `@Emb
     {
       question: "Why must a UNIQUE constraint on a partitioned table include the partition key?",
       options: [
-        { label: "Indexes are per partition, so uniqueness can only be checked inside one partition", description: "With the key included, two equal rows always land in the same partition.", correct: true },
-        { label: "SQL forbids composite primary keys", description: "Composite keys are standard SQL and needed here." },
+        { label: "Uniqueness can only be checked inside one partition", description: "Indexes are per partition, so uniqueness can only be checked inside one partition. With the key included, two equal rows always land in the same partition.", correct: true },
+        { label: "SQL forbids a composite primary key on partitioned tables", description: "Composite keys are standard SQL and needed here." },
         { label: "To turn off autovacuum on child tables", description: "Autovacuum runs on each partition as usual." },
       ],
     },
@@ -304,8 +304,8 @@ In JPA, `id` alone is no longer unique, so map the key as an `@IdClass` or `@Emb
     {
       question: "The card-history query filters by card_id only, and each partition has an index on (card_id, created_at). What does the planner do?",
       options: [
-        { label: "Uses the index in every partition, then merges the results", description: "No pruning without the key, so the work grows with the number of partitions.", correct: true },
-        { label: "Reads only the newest partition", description: "Nothing in the query tells the planner which months are needed." },
+        { label: "Uses the index in every partition", description: "Uses the index in every partition, then merges the results. No pruning without the key, so the work grows with the number of partitions.", correct: true },
+        { label: "Reads only the newest partition's index", description: "Nothing in the query tells the planner which months are needed." },
         { label: "Ignores all indexes", description: "Each partition's index can still be used; there are just many of them." },
       ],
     },

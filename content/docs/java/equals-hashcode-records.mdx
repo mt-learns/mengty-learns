@@ -294,7 +294,7 @@ In MiniBank, `Money` is a record and `Account` is a JPA entity class.
   {
     question: "Why might a JPA entity return a constant hashCode per class, even though it is slower in a big HashSet?",
     options: [
-      { label: "The id is null before persist, and the hash must not change after it is assigned", description: "Right. A hash that changes loses the entity from the set. Entity sets are usually small, so the cost is low.", correct: true },
+      { label: "The id changes from null when you persist", description: "Right. The id is null before persist, and the hash must not change after it is assigned. A hash that changes loses the entity from the set. Entity sets are usually small, so the cost is low.", correct: true },
       { label: "Hibernate requires it at startup", description: "Wrong. Hibernate does not check equals or hashCode." },
       { label: "So that all entities of one class are equal", description: "Wrong. Equal hashes don't make objects equal; equals still compares ids." }
     ]

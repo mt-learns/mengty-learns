@@ -372,7 +372,7 @@ For a CRUD screen with no rules, a record and a repository are enough. The metho
   {
     question: "Why does TransferService check both wallets before withdrawing?",
     options: [
-      { label: "So a frozen receiver can't cause a debit with no matching credit", description: "Otherwise deposit() throws after withdraw() already took the money.", correct: true },
+      { label: "So a debit can't happen without its credit", description: "So a frozen receiver can't cause a debit with no matching credit. Otherwise deposit() throws after withdraw() already took the money.", correct: true },
       { label: "For speed", description: "It's about correctness, not performance." },
       { label: "Because Wallet has no checks of its own", description: "Wallet does check; the service adds the cross-wallet rule." }
     ]
@@ -388,8 +388,8 @@ For a CRUD screen with no rules, a record and a repository are enough. The metho
   {
     question: "Earlier topic (state machines): what does the transition table give you?",
     options: [
-      { label: "One place that refuses illegal moves, such as anything out of CLOSED", description: "Every status change goes through moveTo().", correct: true },
-      { label: "Thread safety", description: "Concurrency still needs a lock or a version check in the database." },
+      { label: "One place that refuses illegal moves", description: "One place that refuses illegal moves, such as anything out of CLOSED. Every status change goes through moveTo().", correct: true },
+      { label: "Thread safety for every status change", description: "Concurrency still needs a lock or a version check in the database." },
       { label: "Persistence", description: "Storing the status is a separate concern." }
     ]
   }

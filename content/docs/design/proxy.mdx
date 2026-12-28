@@ -439,14 +439,14 @@ Only staff with the `RATE_VIEWER` role may see rates, and the treasury team does
       question: "Where should core business validation live when using a Protection Proxy?",
       options: [
         { label: "Inside the Proxy, so the real service can be empty", description: "Putting business logic in the Proxy couples domain rules to access control." },
-        { label: "Inside the RealSubject; the Proxy handles cross-cutting access control, caching, or logging", description: "Proxies handle cross-cutting access concerns; keeping domain logic in the target service preserves single responsibility.", correct: true },
+        { label: "Inside the RealSubject, not the Proxy", description: "Inside the RealSubject; the Proxy handles cross-cutting access control, caching, or logging. Proxies handle cross-cutting access concerns; keeping domain logic in the target service preserves single responsibility.", correct: true },
         { label: "Duplicated in both the Proxy and the caller", description: "Duplicating validation causes drift." },
       ],
     },
     {
       question: "Which test case is essential for a Protection Proxy?",
       options: [
-        { label: "Verifying that the denied path rejects the call without invoking the underlying target service", description: "Testing both allowed and denied paths ensures unauthorized callers never reach the wrapped service.", correct: true },
+        { label: "A denied call never reaches the real service", description: "Verifying that the denied path rejects the call without invoking the underlying target service. Testing both allowed and denied paths ensures unauthorized callers never reach the wrapped service.", correct: true },
         { label: "Verifying that the Proxy has at least 10 methods", description: "Interfaces should stay small and focused." },
         { label: "Verifying that the Proxy bypasses authentication in production", description: "Authentication must never be bypassed in production." },
       ],
@@ -454,7 +454,7 @@ Only staff with the `RATE_VIEWER` role may see rates, and the treasury team does
     {
       question: "LoggingClient and ExchangeRateProxy both implement the interface of the object they wrap. What is the real difference?",
       options: [
-        { label: "Intent: a Decorator adds behaviour and always calls the inner object; a Proxy controls whether and how the real object is called", description: "Right. The structure is almost the same, so interviewers expect you to name the intent.", correct: true },
+        { label: "Intent: a Proxy decides if the real object is called", description: "Right. Intent: a Decorator adds behaviour and always calls the inner object; a Proxy controls whether and how the real object is called. The structure is almost the same, so interviewers expect you to name the intent.", correct: true },
         { label: "A Proxy must be generated at runtime; a Decorator is written by hand", description: "Wrong. You can write a Proxy by hand, as in the Java tab. Spring generating proxies is one way, not the definition." },
         { label: "A Decorator changes the method signatures; a Proxy keeps them", description: "Wrong. Both keep the same signatures. Changing the interface is what an Adapter does." },
       ],

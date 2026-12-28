@@ -209,7 +209,7 @@ Here a "busy fraction" is arrivals per second × seconds each one holds the lock
   {
     question: "Why add a peak factor after computing average QPS?",
     options: [
-      { label: "Systems must handle the busiest hour, not the average", description: "Capacity sized for the average will fail at peak.", correct: true },
+      { label: "Systems must handle the busiest hour", description: "Capacity sized for the average will fail at peak.", correct: true },
       { label: "It makes the estimate look more precise", description: "The peak factor is about safety, not presentation." },
       { label: "It converts bytes to bits", description: "That is a unit conversion, not a peak factor." }
     ]
@@ -217,7 +217,7 @@ Here a "busy fraction" is arrivals per second × seconds each one holds the lock
   {
     question: "A merchant account gets 40 credits per second, and each holds the row lock for 20 ms. What does that tell you?",
     options: [
-      { label: "The row is busy about 80% of the time (40 × 0.020), so it is close to queueing", description: "Arrivals × hold time gives the busy fraction; near 1.0 requests wait.", correct: true },
+      { label: "The row is busy about 80% of the time", description: "The row is busy about 80% of the time (40 × 0.020), so it is close to queueing. Arrivals × hold time gives the busy fraction; near 1.0 requests wait.", correct: true },
       { label: "Nothing: 40 per second is a tiny load for a database", description: "The total load is small, but all of it hits one row." },
       { label: "The database needs sharding", description: "Sharding doesn't split one row; batching or sub-accounts do." }
     ]

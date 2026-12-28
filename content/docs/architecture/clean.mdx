@@ -333,23 +333,23 @@ export class PlaceOrderInteractor {
   {
     question: "How does PlaceOrderInteractor send output to a Presenter without violating the Dependency Rule?",
     options: [
-      { label: "It calls an Output Port interface defined in the Use Case circle that the outer Presenter implements", description: "Dependency Inversion flips the compile-time dependency inward while control flows outward.", correct: true },
-      { label: "It imports the Express Response object directly", description: "Importing Express inside a Use Case violates the Dependency Rule." },
+      { label: "It calls an Output Port that the Presenter implements", description: "It calls an Output Port interface defined in the Use Case circle that the outer Presenter implements. Dependency Inversion flips the compile-time dependency inward while control flows outward.", correct: true },
+      { label: "It imports the Express Response object and writes to it directly", description: "Importing Express inside a Use Case violates the Dependency Rule." },
       { label: "It writes directly to stdout", description: "Writing to a specific I/O channel couples the Use Case to a delivery mechanism." }
     ]
   },
   {
     question: "What should cross the boundary between a Gateway and a Use Case Interactor?",
     options: [
-      { label: "Simple, isolated data structures (DTOs or domain entities), not ORM row objects", description: "Passing raw ORM models leaks database framework types into the inner circle.", correct: true },
-      { label: "Raw SQL query builders", description: "SQL belongs strictly in the outer Infrastructure/Gateway implementation." },
+      { label: "Simple DTOs or domain entities", description: "Simple, isolated data structures (DTOs or domain entities), not ORM row objects. Passing raw ORM models leaks database framework types into the inner circle.", correct: true },
+      { label: "Raw SQL query builders from the ORM", description: "SQL belongs strictly in the outer Infrastructure/Gateway implementation." },
       { label: "HTTP headers and cookies", description: "HTTP details stop at the Controller in Interface Adapters." }
     ]
   },
   {
     question: "Does Clean Architecture require exactly four circles?",
     options: [
-      { label: "No; the circles are a sketch, and only the Dependency Rule must hold", description: "Right. Martin's post says you may need more than four; dependencies must still point inward.", correct: true },
+      { label: "No; only the Dependency Rule must hold", description: "Right. No; the circles are a sketch, and only the Dependency Rule must hold. Martin's post says you may need more than four; dependencies must still point inward.", correct: true },
       { label: "Yes; fewer or more circles breaks the pattern", description: "Wrong. The count is not the rule; the direction of dependencies is." },
       { label: "Yes, and each circle must be its own microservice", description: "Wrong. Circles are source-code boundaries inside one deployable, not network boundaries." }
     ]

@@ -177,16 +177,16 @@ Viewing balances, or moving money between your own accounts, usually needs only 
   {
     question: "A fraudster sends ten transfers of 999.00 to avoid step-up. What stops them?",
     options: [
-      { label: "The daily limit across all the customer's accounts", description: "Step-up and limits work together.", correct: true },
+      { label: "The daily limit for the customer", description: "The daily limit across all the customer's accounts. Step-up and limits work together.", correct: true },
       { label: "Step-up", description: "Each transfer is under the threshold." },
-      { label: "The idempotency key", description: "Each transfer has its own key, so they are separate intents." }
+      { label: "The idempotency key on each transfer", description: "Each transfer has its own key, so they are separate intents." }
     ]
   },
   {
     question: "The token has acr = basic and the transfer is 1,000.01 USD. What does MiniBank's API return?",
     options: [
-      { label: "401 with WWW-Authenticate: Bearer error=\"insufficient_user_authentication\", acr_values=\"high\"", description: "The RFC 9470 challenge tells the client how to fix it.", correct: true },
-      { label: "403 Forbidden", description: "403 says 'not allowed at all'; the user can be allowed after a stronger login." },
+      { label: "401 with a challenge that asks for acr \"high\"", description: "401 with WWW-Authenticate: Bearer error=\"insufficient_user_authentication\", acr_values=\"high\". The RFC 9470 challenge tells the client how to fix it.", correct: true },
+      { label: "403 Forbidden, because the amount is too high", description: "403 says 'not allowed at all'; the user can be allowed after a stronger login." },
       { label: "201 and an SMS warning", description: "Then the stronger check never happened." }
     ]
   },

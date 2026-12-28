@@ -444,7 +444,7 @@ Never let a third-party cloud SDK's types (`PutObjectCommandOutput`, vendor-spec
   {
     question: "How does an Object Adapter connect the Client's Target interface to an incompatible third-party SDK?",
     options: [
-      { label: "It implements the Target interface and holds a reference to the SDK via composition, translating calls and responses", description: "Composition lets the adapter work with any concrete SDK instance without multiple inheritance.", correct: true },
+      { label: "It implements Target and wraps the SDK object", description: "It implements the Target interface and holds a reference to the SDK via composition, translating calls and responses. Composition lets the adapter work with any concrete SDK instance without multiple inheritance.", correct: true },
       { label: "It forces the third-party SDK to extend the Client class", description: "You cannot modify third-party SDK source code to inherit from your classes." },
       { label: "It exposes the SDK's raw types directly to the Client", description: "Exposing raw SDK types defeats the purpose of isolating the incompatible interface." }
     ]

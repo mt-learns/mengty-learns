@@ -233,7 +233,7 @@ CREATE TABLE standing_order (
   {
     question: "Two requests with the same idempotency key arrive at the same millisecond. Both pass the Java 'already exists?' check. What stops a double payment?",
     options: [
-      { label: "The UNIQUE constraint: the second insert fails", description: "Only the database sees both requests at once.", correct: true },
+      { label: "The UNIQUE constraint", description: "The UNIQUE constraint: the second insert fails. Only the database sees both requests at once.", correct: true },
       { label: "The Java check", description: "Both requests checked before either inserted." },
       { label: "A CHECK constraint on amount", description: "CHECK looks at one row; it can't compare two rows." }
     ]
@@ -241,15 +241,15 @@ CREATE TABLE standing_order (
   {
     question: "Spot the bug: account.customer_id REFERENCES customer(id) ON DELETE CASCADE in a core banking schema.",
     options: [
-      { label: "Deleting a customer silently deletes their accounts", description: "Money and history must never cascade away. Use RESTRICT and close records with a status.", correct: true },
+      { label: "Deleting a customer deletes the accounts", description: "Money and history must never cascade away. Use RESTRICT and close records with a status.", correct: true },
       { label: "It fails to compile", description: "It is valid SQL; the problem is the behaviour." },
-      { label: "Nothing; CASCADE is the default", description: "The default is NO ACTION, which refuses the delete." }
+      { label: "Nothing; CASCADE is the default option", description: "The default is NO ACTION, which refuses the delete." }
     ]
   },
   {
     question: "You need to store FX amounts with sub-cent precision. Which column type fits best?",
     options: [
-      { label: "numeric(19,4), rounding to the currency scale when you post", description: "Exact, with room for rates and fees.", correct: true },
+      { label: "numeric(19,4)", description: "numeric(19,4), rounding to the currency scale when you post. Exact, with room for rates and fees.", correct: true },
       { label: "double precision", description: "Floats can't store most decimal fractions exactly." },
       { label: "numeric(19,2)", description: "It silently rounds the third and fourth decimal places." }
     ]

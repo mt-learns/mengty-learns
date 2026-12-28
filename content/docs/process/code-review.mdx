@@ -180,7 +180,7 @@ AI agents write plausible code fast, and can also invent APIs, skip edge cases o
   {
     question: "You find a missing ownership check on GET /transfers/{id} and an awkward variable name. How do you label the comments?",
     options: [
-      { label: "issue (blocking) for the ownership check; nitpick (non-blocking) for the name", description: "It separates a security bug that must be fixed from a small readability preference.", correct: true },
+      { label: "Blocking for the check; non-blocking for the name", description: "issue (blocking) for the ownership check; nitpick (non-blocking) for the name. It separates a security bug that must be fixed from a small readability preference.", correct: true },
       { label: "nitpick (blocking) for both", description: "A broken access check is not a nitpick, and nitpicks should never block." },
       { label: "Approve and mention the ownership check in a later PR", description: "Merging a known access-control bug in money code is not acceptable." }
     ]
@@ -188,7 +188,7 @@ AI agents write plausible code fast, and can also invent APIs, skip edge cases o
   {
     question: "According to Google's standard, when should you approve a change?",
     options: [
-      { label: "When it clearly improves the overall code health, even if it is not perfect", description: "That is the standard; polish can be non-blocking comments.", correct: true },
+      { label: "When it clearly improves the code health", description: "When it clearly improves the overall code health, even if it is not perfect. That is the standard; polish can be non-blocking comments.", correct: true },
       { label: "Only when every comment, including nits, is fixed", description: "This slows the team without improving health much." },
       { label: "As soon as CI is green", description: "CI can't judge design, security intent or whether the change solves the right problem." }
     ]
@@ -196,7 +196,7 @@ AI agents write plausible code fast, and can also invent APIs, skip edge cases o
   {
     question: "An AI agent says 'all tests pass'. What should the reviewer still do?",
     options: [
-      { label: "Read the diff, check cited APIs exist, and confirm tests pass after the final edit", description: "Agent summaries can be stale or wrong; verify against real files and tool output.", correct: true },
+      { label: "Read the diff and check the tests yourself", description: "Read the diff, check cited APIs exist, and confirm tests pass after the final edit. Agent summaries can be stale or wrong; verify against real files and tool output.", correct: true },
       { label: "Skip the diff because AI output is reliable", description: "AI output must be reviewed like any other change." },
       { label: "Rewrite the whole PR by hand first", description: "Read and verify first; rewrite only if the approach is wrong." }
     ]
@@ -204,7 +204,7 @@ AI agents write plausible code fast, and can also invent APIs, skip edge cases o
   {
     question: "Mixed topic: the PR adds a new @Transactional transfer method. What is a good review question?",
     options: [
-      { label: "Does any HTTP call to a partner happen inside the transaction?", description: "Calls inside a transaction hold locks and a connection, and can't be rolled back.", correct: true },
+      { label: "Does it call a partner over HTTP?", description: "Does any HTTP call to a partner happen inside the transaction? Calls inside a transaction hold locks and a connection, and can't be rolled back.", correct: true },
       { label: "Is the method name in camelCase?", description: "The linter or the compiler conventions handle that." },
       { label: "Could we use more comments?", description: "Comments don't fix a transaction boundary problem." }
     ]

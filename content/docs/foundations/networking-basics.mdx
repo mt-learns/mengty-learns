@@ -252,7 +252,7 @@ curl -vI --tlsv1.3 https://example.com
   {
     question: "A retried POST /transfers after a TCP reset created two transfers. Which fix belongs to HTTP, not TCP?",
     options: [
-      { label: "Send an idempotency key so the server ignores the duplicate", description: "POST is not idempotent (RFC 9110 §9.2.2); the key makes a retry safe at the application level.", correct: true },
+      { label: "Send an idempotency key", description: "Send an idempotency key so the server ignores the duplicate. POST is not idempotent (RFC 9110 §9.2.2); the key makes a retry safe at the application level.", correct: true },
       { label: "Increase the TCP retransmission timeout", description: "TCP retransmits packets inside one connection; it cannot know that a new request repeats an old one." },
       { label: "Switch to TLS 1.3", description: "TLS protects the bytes; it does not stop the application sending the request twice." }
     ]
@@ -268,7 +268,7 @@ curl -vI --tlsv1.3 https://example.com
   {
     question: "How does TLS 1.3 improve handshake latency compared to TLS 1.2?",
     options: [
-      { label: "It completes key exchange and authentication in 1-RTT instead of 2-RTT", description: "TLS 1.3 (RFC 8446, now RFC 9846) sends the client's key share in ClientHello, cutting a full round trip.", correct: true },
+      { label: "It needs one round trip, not two", description: "It completes key exchange and authentication in 1-RTT instead of 2-RTT. TLS 1.3 (RFC 8446, now RFC 9846) sends the client's key share in ClientHello, cutting a full round trip.", correct: true },
       { label: "It skips server certificate verification", description: "TLS 1.3 still authenticates the server with its certificate chain." },
       { label: "It replaces TCP with DNS", description: "TLS 1.3 runs on top of a reliable transport such as TCP." }
     ]

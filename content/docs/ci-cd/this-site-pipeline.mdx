@@ -162,7 +162,7 @@ Releases never overlap and are never cancelled half-way. The `release` job uses 
   {
     question: "You merge a PR into main. What happens?",
     options: [
-      { label: "Vercel deploys main to production; CI and Quality Gates run checks", description: "Vercel's Git integration deploys every push to main. No workflow deploys.", correct: true },
+      { label: "Vercel deploys main to production", description: "Vercel deploys main to production; CI and Quality Gates run checks. Vercel's Git integration deploys every push to main. No workflow deploys.", correct: true },
       { label: "Nothing goes live until a vX.Y.Z tag is pushed", description: "The tag only creates the GitHub Release. Vercel already deployed main." },
       { label: "release.yml creates a GitHub Release", description: "release.yml runs only on a vX.Y.Z tag." }
     ]
@@ -170,7 +170,7 @@ Releases never overlap and are never cancelled half-way. The `release` job uses 
   {
     question: "Why does labs.yml check has_files before installing tools?",
     options: [
-      { label: "To skip tools and avoid empty-glob errors when no matching lab files exist", description: "Each job gates on steps.find.outputs.has_files.", correct: true },
+      { label: "To skip the job when there are no lab files", description: "To skip tools and avoid empty-glob errors when no matching lab files exist. Each job gates on steps.find.outputs.has_files.", correct: true },
       { label: "GitHub refuses bash without GITHUB_OUTPUT", description: "GITHUB_OUTPUT just passes the flag between steps." },
       { label: "To push images only when files exist", description: "labs.yml builds without pushing." }
     ]
@@ -178,7 +178,7 @@ Releases never overlap and are never cancelled half-way. The `release` job uses 
   {
     question: "Which job in this repo gets contents: write?",
     options: [
-      { label: "Only the release job in release.yml", description: "It needs it to create the GitHub Release.", correct: true },
+      { label: "Only the release job", description: "It needs it to create the GitHub Release.", correct: true },
       { label: "Every job, to be safe", description: "The default is read-only on purpose." },
       { label: "The inbox job", description: "It gets issues: write, not contents: write." }
     ]

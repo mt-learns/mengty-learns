@@ -273,16 +273,16 @@ What happened, and what do you do in the next 15 minutes?
   {
     question: "A Pod shows Last State: Terminated, Reason: OOMKilled, Exit Code: 137. What happened?",
     options: [
-      { label: "The container went over its memory limit and the kernel killed it with SIGKILL", description: "137 = 128 + 9 (SIGKILL), and OOMKilled names the cause.", correct: true },
-      { label: "The node ran out of disk", description: "Disk pressure leads to eviction, with a different reason (Evicted)." },
+      { label: "It went over its memory limit", description: "The container went over its memory limit and the kernel killed it with SIGKILL. 137 = 128 + 9 (SIGKILL), and OOMKilled names the cause.", correct: true },
+      { label: "The node ran out of disk space", description: "Disk pressure leads to eviction, with a different reason (Evicted)." },
       { label: "The liveness probe failed", description: "That also ends in SIGKILL after the grace period, but the reason isn't OOMKilled, and you'd see Unhealthy events." }
     ]
   },
   {
     question: "A Pod is Pending with 'pod has unbound immediate PersistentVolumeClaims'. What do you check next?",
     options: [
-      { label: "kubectl describe pvc and kubectl get storageclass", description: "The PVC's events say why it can't bind, such as a StorageClass that doesn't exist.", correct: true },
-      { label: "kubectl logs on the Pod", description: "The container never started, so there are no logs." },
+      { label: "The PVC and its StorageClass", description: "kubectl describe pvc and kubectl get storageclass. The PVC's events say why it can't bind, such as a StorageClass that doesn't exist.", correct: true },
+      { label: "The Pod's logs, with kubectl logs", description: "The container never started, so there are no logs." },
       { label: "The image tag", description: "Images are pulled only after the Pod is scheduled." }
     ]
   },
@@ -297,7 +297,7 @@ What happened, and what do you do in the next 15 minutes?
   {
     question: "Earlier topic: a Pod is Running 0/1 READY. What does the Service do?",
     options: [
-      { label: "Stops sending it traffic, because its EndpointSlice entry is ready=false", description: "Readiness controls traffic, not restarts.", correct: true },
+      { label: "Stops sending it traffic", description: "Stops sending it traffic, because its EndpointSlice entry is ready=false. Readiness controls traffic, not restarts.", correct: true },
       { label: "Restarts it", description: "Only a liveness failure restarts the container." },
       { label: "Keeps sending traffic until the Pod is deleted", description: "Services only route to ready endpoints by default." }
     ]

@@ -210,7 +210,7 @@ Test **real journeys** against **your** backend and database. Stub what you don'
       question: "How should the PR gate handle the partner bank API?",
       options: [
         { label: "Call the live partner sandbox on every PR", description: "Sandboxes go down, rate-limit and change answers, which makes the gate random." },
-        { label: "Stub it with page.route and check the real sandbox in a scheduled run", description: "The gate stays fast and repeatable, and you can test error paths too.", correct: true },
+        { label: "Stub it, and test the sandbox on a schedule", description: "Stub it with page.route and check the real sandbox in a scheduled run. The gate stays fast and repeatable, and you can test error paths too.", correct: true },
         { label: "Remove transfer tests from E2E", description: "Stubbing lets you keep the critical journey covered." },
       ],
     },
@@ -225,7 +225,7 @@ Test **real journeys** against **your** backend and database. Stub what you don'
     {
       question: "Mixed topic: where should the 'fee is 0.3%, rounded half-even' rule be tested?",
       options: [
-        { label: "In fast unit tests of the fee code, with edge amounts", description: "Rules with many cases belong low in the pyramid; E2E keeps one happy path.", correct: true },
+        { label: "In fast unit tests of the fee code", description: "Rules with many cases belong low in the pyramid; E2E keeps one happy path.", correct: true },
         { label: "In an E2E test for every amount", description: "Slow, flaky and hard to debug for a pure calculation." },
         { label: "Only in manual UAT", description: "Manual checks are not repeatable and don't run on every change." },
       ],

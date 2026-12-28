@@ -145,8 +145,8 @@ Split it into two stages. Stage `build` stays on the Maven JDK image and runs `m
   {
     question: "What does COPY --from=deps --chown=nextjs:nodejs /app/package.json ./ do?",
     options: [
-      { label: "Copies package.json from the deps stage and sets its owner in one layer", description: "No extra chown layer, and the non-root user owns the file.", correct: true },
-      { label: "Pulls package.json from Docker Hub", description: "--from=deps names an earlier stage in the same Dockerfile." },
+      { label: "Copies the file and sets its owner in one layer", description: "Copies package.json from the deps stage and sets its owner in one layer. No extra chown layer, and the non-root user owns the file.", correct: true },
+      { label: "Pulls package.json from an image on Docker Hub", description: "--from=deps names an earlier stage in the same Dockerfile." },
       { label: "Installs devDependencies in the runner stage", description: "COPY only copies files." }
     ]
   },
@@ -161,8 +161,8 @@ Split it into two stages. Stage `build` stays on the Maven JDK image and runs `m
   {
     question: "Why does the lab use USER 1001:1001 instead of USER nextjs?",
     options: [
-      { label: "Kubernetes runAsNonRoot can verify a numeric UID without reading /etc/passwd", description: "A name can't be checked, so the Pod would fail to start.", correct: true },
-      { label: "Node refuses to start as a named user", description: "Node doesn't care about the user name." },
+      { label: "Kubernetes can check that a number isn't root", description: "Kubernetes runAsNonRoot can verify a numeric UID without reading /etc/passwd. A name can't be checked, so the Pod would fail to start.", correct: true },
+      { label: "Node refuses to start as a user with a name", description: "Node doesn't care about the user name." },
       { label: "It enables layer caching", description: "USER doesn't affect caching." }
     ]
   }

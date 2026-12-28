@@ -184,8 +184,8 @@ List<BalanceRow> rows = jdbc.sql("""
     question: "A screen loads 100 transfers, then reads transfer.getFromAccount().getIban() for each. @ManyToOne is LAZY. How many queries run?",
     options: [
       { label: "Up to 101", description: "One for the list, then one per distinct account touched: N+1.", correct: true },
-      { label: "1", description: "Only with a join fetch, an entity graph or a DTO projection." },
-      { label: "2", description: "That's batch fetching (one IN query for the accounts), which you must turn on." }
+      { label: "Always 1", description: "Only with a join fetch, an entity graph or a DTO projection." },
+      { label: "Exactly 2", description: "That's batch fetching (one IN query for the accounts), which you must turn on." }
     ]
   },
   {
@@ -199,8 +199,8 @@ List<BalanceRow> rows = jdbc.sql("""
   {
     question: "With open-in-view off, a controller returns an entity and Jackson throws LazyInitializationException. What is the right fix? (Uses @Transactional boundaries.)",
     options: [
-      { label: "Build a DTO inside the @Transactional service method, fetching what the response needs", description: "The data is loaded in one planned query while the transaction is open.", correct: true },
-      { label: "Turn open-in-view back on", description: "It hides the problem and runs lazy SQL during JSON writing, holding the connection longer." },
+      { label: "Build a DTO inside the @Transactional method", description: "Build a DTO inside the @Transactional service method, fetching what the response needs. The data is loaded in one planned query while the transaction is open.", correct: true },
+      { label: "Turn open-in-view back on for this one endpoint", description: "It hides the problem and runs lazy SQL during JSON writing, holding the connection longer." },
       { label: "Make the relation EAGER", description: "Every other use case of the entity now pays for it too." }
     ]
   }

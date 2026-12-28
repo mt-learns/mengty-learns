@@ -250,24 +250,24 @@ With one database server and no replicas, there is no partition between copies: 
   {
     question: "Which statement of CAP is correct?",
     options: [
-      { label: "During a partition, a system can't be both available and linearizable", description: "This is what Gilbert and Lynch proved.", correct: true },
-      { label: "Every system must drop one of C, A or P forever", description: "P is a fault that happens; the choice applies only while it lasts." },
+      { label: "In a partition, a system can't be both available and linearizable", description: "This is what Gilbert and Lynch proved.", correct: true },
+      { label: "Every system must permanently give up one of C, A or P, whatever happens", description: "P is a fault that happens; the choice applies only while it lasts." },
       { label: "SQL databases are CP and NoSQL databases are AP", description: "It depends on configuration, not on the query language." }
     ]
   },
   {
     question: "PostgreSQL with synchronous_commit = on and a synchronous standby. Which PACELC trade-off is this, in normal times?",
     options: [
-      { label: "EC: each commit waits for the standby, so commits are slower but not lost on failover", description: "Consistency is chosen over latency.", correct: true },
-      { label: "EL: lowest latency", description: "Waiting for a standby adds a network round trip." },
+      { label: "EC: commits are slower, but not lost on failover", description: "EC: each commit waits for the standby, so commits are slower but not lost on failover. Consistency is chosen over latency.", correct: true },
+      { label: "EL: commits return at once, with the lowest latency", description: "Waiting for a standby adds a network round trip." },
       { label: "PA: available during partitions", description: "If the standby is unreachable, commits wait." }
     ]
   },
   {
     question: "Earlier topic (isolation): two transactions in ONE PostgreSQL server both read a balance of $100 and both debit $80. Which tool fixes it?",
     options: [
-      { label: "A row lock (SELECT ... FOR UPDATE) or a conditional UPDATE", description: "This is a lost update inside one database, not a replication problem.", correct: true },
-      { label: "A CP distributed database", description: "There is only one copy; CAP doesn't apply." },
+      { label: "A row lock or a conditional UPDATE", description: "This is a lost update inside one database, not a replication problem.", correct: true },
+      { label: "A distributed database that chooses CP", description: "There is only one copy; CAP doesn't apply." },
       { label: "Read-your-writes", description: "Each transaction sees its own write; the problem is two writers." }
     ]
   }

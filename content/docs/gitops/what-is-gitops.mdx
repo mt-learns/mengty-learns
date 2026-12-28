@@ -208,15 +208,15 @@ spec:
   {
     question: "How does pull-based GitOps reduce the damage of a compromised CI runner?",
     options: [
-      { label: "The runner has no cluster credentials; only the agent can write to the cluster", description: "An attacker on the runner can at most push to Git, where review and branch protection apply.", correct: true },
-      { label: "GitOps turns off Kubernetes RBAC", description: "RBAC stays on; the agent itself runs with a scoped service account." },
+      { label: "The runner has no cluster credentials", description: "The runner has no cluster credentials; only the agent can write to the cluster. An attacker on the runner can at most push to Git, where review and branch protection apply.", correct: true },
+      { label: "GitOps turns off Kubernetes RBAC for it", description: "RBAC stays on; the agent itself runs with a scoped service account." },
       { label: "GitOps skips image builds", description: "CI still builds and tests images." }
     ]
   },
   {
     question: "Which statement matches OpenGitOps principle 2?",
     options: [
-      { label: "Desired state is stored with immutability, versioning and full history; Git is one way", description: "The principle names properties, not a product.", correct: true },
+      { label: "Desired state is versioned and immutable", description: "Desired state is stored with immutability, versioning and full history; Git is one way. The principle names properties, not a product.", correct: true },
       { label: "Desired state must be stored in a Git repository", description: "That is the common choice, not the wording of the principle." },
       { label: "Desired state is stored in etcd", description: "etcd holds live cluster state, not the versioned desired state." }
     ]

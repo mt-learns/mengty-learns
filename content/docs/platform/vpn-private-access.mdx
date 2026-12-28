@@ -144,7 +144,7 @@ Host 10.30.*
   {
     question: "A WireGuard client connects and completes the handshake, small `curl` requests work, but large API responses hang indefinitely. What is the most likely cause?",
     options: [
-      { label: "MTU / Path MTU black hole caused by tunnel encapsulation overhead", description: "Lowering WireGuard MTU (e.g. to 1420 or 1280) and clamping MSS fixes fragmented packet drops.", correct: true },
+      { label: "The tunnel's MTU is too large", description: "MTU / Path MTU black hole caused by tunnel encapsulation overhead. Lowering WireGuard MTU (e.g. to 1420 or 1280) and clamping MSS fixes fragmented packet drops.", correct: true },
       { label: "Split-horizon DNS is disabled", description: "DNS failure prevents connecting at all, rather than hanging only on large payloads." },
       { label: "OIDC tokens expired mid-request", description: "Expired tokens return 401/403 immediately, not a TCP hang." }
     ]
@@ -152,7 +152,7 @@ Host 10.30.*
   {
     question: "Why should you use `ProxyJump bastion` instead of `ssh -A` (SSH agent forwarding) when hopping through a bastion?",
     options: [
-      { label: "ProxyJump tunnels the SSH connection end-to-end without exposing your local SSH agent socket on the bastion host", description: "With agent forwarding, a compromised bastion could use your forwarded agent to authenticate elsewhere.", correct: true },
+      { label: "The bastion never sees your SSH agent", description: "ProxyJump tunnels the SSH connection end-to-end without exposing your local SSH agent socket on the bastion host. With agent forwarding, a compromised bastion could use your forwarded agent to authenticate elsewhere.", correct: true },
       { label: "ProxyJump disables host key checking automatically", description: "ProxyJump preserves StrictHostKeyChecking for the target host." },
       { label: "ProxyJump works without TCP connectivity to the bastion", description: "ProxyJump still connects through the bastion over SSH." }
     ]
@@ -160,7 +160,7 @@ Host 10.30.*
   {
     question: "A user on MiniBank's VPN can open the treasury dashboard, which only treasury staff should see. Which fix follows zero trust?",
     options: [
-      { label: "Make the dashboard check OIDC group membership on every request", description: "Access is decided per request by identity, not by network location (NIST SP 800-207).", correct: true },
+      { label: "Check group membership on every request", description: "Make the dashboard check OIDC group membership on every request. Access is decided per request by identity, not by network location (NIST SP 800-207).", correct: true },
       { label: "Tell users not to open it", description: "A policy without enforcement is not a control." },
       { label: "Move the dashboard to another VPN subnet only", description: "Network segmentation helps, but anyone routed there still gets in without app-level checks." }
     ]

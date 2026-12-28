@@ -168,8 +168,8 @@ The constraint on its own, run on PostgreSQL 18.7: a second plain `INSERT` of `(
   {
     question: "The app retries with the same key but the user changed the amount from 25 to 30. What should the API do?",
     options: [
-      { label: "Refuse with 422: the key belongs to a different request", description: "The app needs a new key for a new intent.", correct: true },
-      { label: "Return the 25.00 receipt", description: "The user would think 30 was sent." },
+      { label: "Refuse with 422", description: "Refuse with 422: the key belongs to a different request. The app needs a new key for a new intent.", correct: true },
+      { label: "Return the 25.00 receipt again", description: "The user would think 30 was sent." },
       { label: "Send 30 as a new transfer", description: "Then the key no longer protects anything." }
     ]
   },
@@ -184,8 +184,8 @@ The constraint on its own, run on PostgreSQL 18.7: a second plain `INSERT` of `(
   {
     question: "Who should create the idempotency key?",
     options: [
-      { label: "The client, once per user intent, reused on every retry", description: "Only the client knows that two requests are the same intent.", correct: true },
-      { label: "The server, on each request", description: "A retry would get a new key, so it would pay again." },
+      { label: "The client, once per user intent", description: "The client, once per user intent, reused on every retry. Only the client knows that two requests are the same intent.", correct: true },
+      { label: "The server, on each new request", description: "A retry would get a new key, so it would pay again." },
       { label: "The load balancer", description: "It can't tell a retry from a new payment." }
     ]
   }

@@ -229,7 +229,7 @@ The HPA owns `spec.replicas` and changes it with load. Git also sets it, so the 
   {
     question: "An operator runs kubectl scale deployment/web --replicas=5 on a cluster where Git specifies replicas: 3 and Argo CD has selfHeal: true. What happens?",
     options: [
-      { label: "Argo CD detects OutOfSync drift and scales the Deployment back to 3 replicas", description: "With selfHeal enabled, the GitOps agent overwrites manual cluster changes with Git's state.", correct: true },
+      { label: "Argo CD scales the Deployment back to 3", description: "Argo CD detects OutOfSync drift and scales the Deployment back to 3 replicas. With selfHeal enabled, the GitOps agent overwrites manual cluster changes with Git's state.", correct: true },
       { label: "Argo CD opens a pull request updating Git to 5 replicas", description: "GitOps agents treat Git as the source of truth and reconcile the cluster to Git, not the reverse." },
       { label: "Kubernetes deletes the Deployment", description: "Self-heal reconciles the drifted field back to 3; it does not delete the resource." }
     ]
@@ -237,7 +237,7 @@ The HPA owns `spec.replicas` and changes it with load. Git also sets it, so the 
   {
     question: "Why might an application show OutOfSync even when no human ran kubectl edit?",
     options: [
-      { label: "A cluster controller such as HorizontalPodAutoscaler or an admission webhook mutated a field at runtime", description: "Configure ignoreDifferences for fields intentionally managed by in-cluster controllers.", correct: true },
+      { label: "An autoscaler or webhook changed a field", description: "A cluster controller such as HorizontalPodAutoscaler or an admission webhook mutated a field at runtime. Configure ignoreDifferences for fields intentionally managed by in-cluster controllers.", correct: true },
       { label: "Git automatically deleted the branch", description: "Git branches are not deleted by cluster controllers." },
       { label: "The container image ran out of memory", description: "OOMKilled affects Pod health, not manifest diff against Git." }
     ]
@@ -245,7 +245,7 @@ The HPA owns `spec.replicas` and changes it with load. Git also sets it, so the 
   {
     question: "During an incident you must change a live setting in a cluster with self-heal on. What is the safe order?",
     options: [
-      { label: "Pause auto-sync, apply the fix, commit the same change to Git, resume auto-sync", description: "The fix survives, and Git stays the record.", correct: true },
+      { label: "Pause sync, fix, commit to Git, resume sync", description: "Pause auto-sync, apply the fix, commit the same change to Git, resume auto-sync. The fix survives, and Git stays the record.", correct: true },
       { label: "kubectl edit quickly before the agent notices", description: "Self-heal reverts it on the next reconciliation." },
       { label: "Delete the Argo CD Application", description: "With cascade deletion this can remove the live resources too." }
     ]

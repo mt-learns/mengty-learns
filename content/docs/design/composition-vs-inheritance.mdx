@@ -313,15 +313,15 @@ My rule of thumb in TypeScript: use `extends` for `Error` subclasses and almost 
   {
     question: "InstrumentedHashSet extends HashSet and counts in both add and addAll. After addAll of 3 new items, getAddCount() returns 6. Why?",
     options: [
-      { label: "HashSet.addAll calls add for each item, so every item is counted twice", description: "addAll adds 3, then the parent's addAll calls the overridden add 3 times. This is the fragile base class problem.", correct: true },
-      { label: "HashSet stores each item twice", description: "A set stores each item once. The bug is in the counting, not the storage." },
+      { label: "HashSet.addAll calls add for each item", description: "HashSet.addAll calls add for each item, so every item is counted twice. addAll adds 3, then the parent's addAll calls the overridden add 3 times. This is the fragile base class problem.", correct: true },
+      { label: "HashSet stores each of the items twice", description: "A set stores each item once. The bug is in the counting, not the storage." },
       { label: "List.of creates duplicate items", description: "The list ABA, ACLEDA, Wing has 3 different items." }
     ]
   },
   {
     question: "Why does InstrumentedSet (a forwarding wrapper) count correctly?",
     options: [
-      { label: "It holds a Set and forwards calls, so the inner set's call to its own add never reaches the wrapper", description: "Composition hides the inner object's internals from the wrapper.", correct: true },
+      { label: "The inner set never calls the wrapper's add", description: "It holds a Set and forwards calls, so the inner set's call to its own add never reaches the wrapper. Composition hides the inner object's internals from the wrapper.", correct: true },
       { label: "It overrides fewer methods", description: "It overrides the same add and addAll. The difference is has-a instead of is-a." },
       { label: "Java skips overridden methods inside wrappers", description: "Java has no such rule. The inner HashSet simply calls its own add." }
     ]

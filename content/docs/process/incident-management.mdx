@@ -202,7 +202,7 @@ Technical explanation of the trigger and the underlying systemic gap.
   {
     question: "Which postmortem action item follows blameless SRE practice?",
     options: [
-      { label: "Add a CI smoke check verifying /api/search returns 200 before deploy (Owner: @mengty, Due: 2026-12-04)", description: "It fixes the system gap and has a clear owner, deliverable, and due date.", correct: true },
+      { label: "Add a CI smoke check, with an owner and a due date", description: "Add a CI smoke check verifying /api/search returns 200 before deploy (Owner: @mengty, Due: 2026-12-04). It fixes the system gap and has a clear owner, deliverable, and due date.", correct: true },
       { label: "Remind developers to double-check search routes before merging", description: "Reminders are not reliable controls and have no owner or verification." },
       { label: "Ban the author of the PR from deploying on Fridays", description: "Punitive rules blame people instead of fixing missing checks." }
     ]
@@ -210,7 +210,7 @@ Technical explanation of the trigger and the underlying systemic gap.
   {
     question: "During a MiniBank incident, 40 transfers to a partner timed out. What is the safe next step?",
     options: [
-      { label: "Mark them unknown, check each final status with the partner or reconciliation, and only then retry or refund", description: "A timeout may hide a success; blind retries or refunds can move money twice.", correct: true },
+      { label: "Check each status with the partner first", description: "Mark them unknown, check each final status with the partner or reconciliation, and only then retry or refund. A timeout may hide a success; blind retries or refunds can move money twice.", correct: true },
       { label: "Retry all 40 now with new idempotency keys", description: "New keys make the partner treat them as new transfers, so successful ones are paid twice." },
       { label: "Refund all 40 customers immediately", description: "If the partner already credited some, the bank loses that money." }
     ]

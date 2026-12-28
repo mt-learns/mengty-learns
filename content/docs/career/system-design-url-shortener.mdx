@@ -208,7 +208,7 @@ The `UNIQUE` constraint on the code column still catches the rare collision; on 
   {
     question: "The estimate gives about 33 clicks per second at campaign peak. Should you add a distributed cache?",
     options: [
-      { label: "No, one database handles this; revisit if a load test or real traffic says otherwise", description: "Complexity should follow the numbers.", correct: true },
+      { label: "No, one database can handle this load", description: "No, one database handles this; revisit if a load test or real traffic says otherwise. Complexity should follow the numbers.", correct: true },
       { label: "Yes, every URL shortener needs a cache", description: "That is true at the big-tech scale, not at tens of requests per second." },
       { label: "Yes, because the interviewer expects a cache", description: "Design decisions must be driven by the numbers, not expectations." }
     ]
@@ -216,7 +216,7 @@ The `UNIQUE` constraint on the code column still catches the rare collision; on 
   {
     question: "Why must an e-statement link open a login page instead of the statement?",
     options: [
-      { label: "Links can be guessed, forwarded or leaked; login ties access to the customer", description: "Defence in depth: the code is not the only protection.", correct: true },
+      { label: "Links can be guessed, forwarded or leaked", description: "Links can be guessed, forwarded or leaked; login ties access to the customer. Defence in depth: the code is not the only protection.", correct: true },
       { label: "Statements are too big to send through a redirect", description: "Size is not the issue; access control is." },
       { label: "Login pages load faster", description: "Speed has nothing to do with it." }
     ]
@@ -224,7 +224,7 @@ The `UNIQUE` constraint on the code column still catches the rare collision; on 
   {
     question: "Why use SecureRandom codes instead of an increasing counter in base62?",
     options: [
-      { label: "Counter codes are predictable: knowing one code reveals its neighbours", description: "Predictable codes let anyone walk through other customers' links.", correct: true },
+      { label: "One counter code reveals its neighbours", description: "Predictable codes let anyone walk through other customers' links.", correct: true },
       { label: "A counter runs out of codes sooner", description: "Both have the same number of possible codes for a given length." },
       { label: "SecureRandom codes are shorter", description: "Length is your choice in both cases." }
     ]

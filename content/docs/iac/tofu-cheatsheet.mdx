@@ -110,7 +110,7 @@ tofu force-unlock <LOCK_ID>
   {
     question: "What does tofu state rm aws_s3_bucket.logs do?",
     options: [
-      { label: "Removes the bucket from OpenTofu's state file while leaving the real S3 bucket untouched in AWS", description: "state rm only forgets the resource in state; use destroy to delete cloud resources.", correct: true },
+      { label: "Forgets the bucket, but doesn't delete it", description: "Removes the bucket from OpenTofu's state file while leaving the real S3 bucket untouched in AWS. state rm only forgets the resource in state; use destroy to delete cloud resources.", correct: true },
       { label: "Deletes the S3 bucket in AWS immediately", description: "state rm never calls cloud delete APIs." },
       { label: "Deletes main.tf from disk", description: "You must also remove the resource block from .tf files or the next plan will propose creating it." }
     ]
@@ -118,7 +118,7 @@ tofu force-unlock <LOCK_ID>
   {
     question: "A nightly job runs tofu plan -detailed-exitcode on production and gets exit code 2. What does it mean?",
     options: [
-      { label: "The plan has changes: drift or unapplied code", description: "0 = no changes, 1 = error, 2 = changes (seen on OpenTofu 1.13.11 after deleting a managed file).", correct: true },
+      { label: "The plan found changes", description: "The plan has changes: drift or unapplied code. 0 = no changes, 1 = error, 2 = changes (seen on OpenTofu 1.13.11 after deleting a managed file).", correct: true },
       { label: "The plan failed with an error", description: "Errors return 1." },
       { label: "The state is locked", description: "A lock error is an error, so exit code 1." }
     ]

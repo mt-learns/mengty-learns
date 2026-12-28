@@ -282,16 +282,16 @@ Note the `interest_run` check: a lock stops two runs **at the same time**, not a
   {
     question: "You call pg_advisory_lock(7) inside a transaction, then ROLLBACK. Is lock 7 still held?",
     options: [
-      { label: "Yes: session-level advisory locks ignore transaction rollback", description: "We saw lock 7 in pg_locks after ROLLBACK.", correct: true },
-      { label: "No: rollback releases all locks", description: "That is true for row locks and _xact_ advisory locks only." },
+      { label: "Yes: session-level locks ignore rollback", description: "We saw lock 7 in pg_locks after ROLLBACK.", correct: true },
+      { label: "No: a rollback releases every lock you hold", description: "That is true for row locks and _xact_ advisory locks only." },
       { label: "Only if autocommit is off", description: "Session locks stay until unlock or session end in any mode." }
     ]
   },
   {
     question: "Earlier topic (row locks): two transfers debit the same account at once. What should you lock?",
     options: [
-      { label: "The account row with SELECT ... FOR UPDATE", description: "One row is the resource; its lock ends with the transaction.", correct: true },
-      { label: "A Redis lock on the account id", description: "A lease outside the database can expire mid-transfer; no fencing." },
+      { label: "The account row, with SELECT ... FOR UPDATE", description: "One row is the resource; its lock ends with the transaction.", correct: true },
+      { label: "A Redis lock on the account id, with a short TTL", description: "A lease outside the database can expire mid-transfer; no fencing." },
       { label: "A session-level advisory lock", description: "Possible, but it can leak in a pool; the row lock is simpler." }
     ]
   }

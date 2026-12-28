@@ -292,7 +292,7 @@ Because the `Idempotency-Key` header has `@NotBlank`, Spring validates the whole
   {
     question: "Spot the bug: a service class has @Validated and a public method with @Positive BigDecimal amount. Another method of the same class calls it with -5 and no error appears. Why?",
     options: [
-      { label: "Method validation runs in a proxy; a self-call skips it", description: "Call it from another bean, or validate explicitly.", correct: true },
+      { label: "The self-call skips the proxy", description: "Method validation runs in a proxy; a self-call skips it. Call it from another bean, or validate explicitly.", correct: true },
       { label: "@Positive doesn't work on BigDecimal", description: "It does; BigDecimal is a supported type." },
       { label: "@Validated only works on controllers", description: "On any Spring bean class it enables method validation." }
     ]
@@ -300,7 +300,7 @@ Because the `Idempotency-Key` header has `@NotBlank`, Spring validates the whole
   {
     question: "Your domain exceptions extend ErrorResponseException so no handler is needed. What is the main cost?",
     options: [
-      { label: "The domain now depends on Spring web classes", description: "A plain domain exception mapped in one handler keeps the domain framework-free.", correct: true },
+      { label: "The domain now depends on Spring", description: "A plain domain exception mapped in one handler keeps the domain framework-free.", correct: true },
       { label: "The JSON is no longer RFC 9457", description: "ErrorResponseException carries a ProblemDetail, so the shape is the same." },
       { label: "It always returns 500", description: "It carries the status you give it." }
     ]

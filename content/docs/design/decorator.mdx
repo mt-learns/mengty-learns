@@ -466,7 +466,7 @@ Pay close attention to wrapper order. Putting `Cache` *outside* `Retry` means ca
   {
     question: "In a stack Logging(Cached(Retry(Fetch))), what happens on a cache hit for a GET request?",
     options: [
-      { label: "Logging runs, Cache returns the stored response, and Retry and Fetch are never called", description: "Outer decorators execute first; Cache short-circuits before delegating to Retry.", correct: true },
+      { label: "Logging runs; Retry and Fetch are never called", description: "Logging runs, Cache returns the stored response, and Retry and Fetch are never called. Outer decorators execute first; Cache short-circuits before delegating to Retry.", correct: true },
       { label: "Retry runs three times before Cache checks its map", description: "Retry is inside Cache, so it only runs on a cache miss." },
       { label: "Logging is skipped because Cache is in the middle", description: "Logging wraps Cache, so it still logs the request and response." }
     ]
@@ -474,7 +474,7 @@ Pay close attention to wrapper order. Putting `Cache` *outside* `Retry` means ca
   {
     question: "How does Decorator differ from Adapter?",
     options: [
-      { label: "Decorator preserves the exact same interface while adding behavior; Adapter translates to a different interface", description: "Because Decorator keeps the same interface, decorators can be stacked recursively.", correct: true },
+      { label: "Decorator keeps the interface; Adapter changes it", description: "Decorator preserves the exact same interface while adding behavior; Adapter translates to a different interface. Because Decorator keeps the same interface, decorators can be stacked recursively.", correct: true },
       { label: "Decorator requires class inheritance, whereas Adapter uses composition", description: "Both Object Adapter and Decorator rely on composition." },
       { label: "Adapter supports recursive stacking, whereas Decorator only wraps once", description: "It is the other way around: Decorator supports recursive stacking." }
     ]

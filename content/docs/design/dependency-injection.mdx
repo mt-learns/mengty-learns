@@ -197,7 +197,7 @@ In TypeScript, Pure DI is almost always enough. A 40-line `createApp(config)` fu
   {
     question: "Why is the Service Locator pattern widely considered an anti-pattern compared to constructor injection?",
     options: [
-      { label: "It hides dependencies inside the class body, turning missing bindings into runtime errors instead of compile-time type errors", description: "With constructor injection, TypeScript refuses to compile if a required collaborator is omitted.", correct: true },
+      { label: "It hides what a class needs until runtime", description: "It hides dependencies inside the class body, turning missing bindings into runtime errors instead of compile-time type errors. With constructor injection, TypeScript refuses to compile if a required collaborator is omitted.", correct: true },
       { label: "Service Locator cannot return interfaces", description: "It can return interfaces, but it hides which interfaces the class requires." },
       { label: "Constructor injection requires a third-party DI container library", description: "Constructor injection works natively with plain TypeScript constructors (Pure DI)." }
     ]
@@ -205,7 +205,7 @@ In TypeScript, Pure DI is almost always enough. A 40-line `createApp(config)` fu
   {
     question: "Which dependencies should you actually inject in TypeScript rather than import directly?",
     options: [
-      { label: "Impure I/O boundaries and swappable policies (databases, HTTP clients, clocks, queues)", description: "Injecting I/O boundaries lets tests use fast in-memory fakes; pure helper functions can be imported directly.", correct: true },
+      { label: "I/O and swappable policies, like clocks", description: "Impure I/O boundaries and swappable policies (databases, HTTP clients, clocks, queues). Injecting I/O boundaries lets tests use fast in-memory fakes; pure helper functions can be imported directly.", correct: true },
       { label: "Every pure utility function and constant in the codebase", description: "Injecting pure stateless helpers creates unnecessary boilerplate." },
       { label: "Only classes that use inheritance", description: "DI works best with composition and interfaces, not inheritance." }
     ]

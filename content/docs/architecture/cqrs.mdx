@@ -290,7 +290,7 @@ export async function getOrderDashboardQuery(
   {
     question: "Do you need Event Sourcing or two separate databases to practice CQRS?",
     options: [
-      { label: "No—CQRS only separates the write model from the read model; both can share one PostgreSQL database", description: "Single-database CQRS gives most of the architectural clarity with zero eventual consistency.", correct: true },
+      { label: "No—both models can share one PostgreSQL database", description: "No—CQRS only separates the write model from the read model; both can share one PostgreSQL database. Single-database CQRS gives most of the architectural clarity with zero eventual consistency.", correct: true },
       { label: "Yes—CQRS requires Kafka and two separate databases", description: "Separate stores are an optional scaling step, not a requirement of CQRS." },
       { label: "Yes—CQRS is just another name for Event Sourcing", description: "CQRS and Event Sourcing are distinct patterns that can be used independently." }
     ]
@@ -298,16 +298,16 @@ export async function getOrderDashboardQuery(
   {
     question: "What UX bug commonly appears when a team adopts async read projections in CQRS?",
     options: [
-      { label: "A user creates an order and refreshes the list page immediately, but doesn't see it yet due to eventual consistency", description: "Read projections lag behind the write database by milliseconds to seconds.", correct: true },
-      { label: "The database refuses all SELECT queries", description: "Queries still run; they just read slightly older projected data." },
+      { label: "A user creates an order, but the list doesn't show it yet", description: "A user creates an order and refreshes the list page immediately, but doesn't see it yet due to eventual consistency. Read projections lag behind the write database by milliseconds to seconds.", correct: true },
+      { label: "The database refuses all SELECT queries while a projection runs", description: "Queries still run; they just read slightly older projected data." },
       { label: "TypeScript fails to compile", description: "Eventual consistency is a runtime distributed-data behavior." }
     ]
   },
   {
     question: "Where does CQRS come from?",
     options: [
-      { label: "Bertrand Meyer's command-query separation, applied to whole models (Greg Young)", description: "Right. CQS splits methods; CQRS splits the models.", correct: true },
-      { label: "Event sourcing, of which it is a sub-pattern", description: "Wrong. They are often paired but are independent patterns." },
+      { label: "Command-query separation, applied to whole models", description: "Right. Bertrand Meyer's command-query separation, applied to whole models (Greg Young). CQS splits methods; CQRS splits the models.", correct: true },
+      { label: "Event sourcing, of which it is only a small sub-pattern", description: "Wrong. They are often paired but are independent patterns." },
       { label: "The GoF Command pattern", description: "Wrong. GoF Command wraps a request as an object; it says nothing about separate read models." }
     ]
   }

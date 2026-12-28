@@ -202,25 +202,25 @@ Moves between two accounts of the same customer can skip some steps (step-up, pe
   {
     question: "Two requests from the same customer, with different keys, would together exceed the daily limit. What stops both succeeding?",
     options: [
-      { label: "The customer row lock: the second waits, then sees the first transfer in its limit sum", description: "Without it, both could read the same 'used today' total.", correct: true },
-      { label: "The account row lock", description: "The two requests could use different source accounts." },
+      { label: "The lock on the customer row", description: "The customer row lock: the second waits, then sees the first transfer in its limit sum. Without it, both could read the same 'used today' total.", correct: true },
+      { label: "The lock on the account row", description: "The two requests could use different source accounts." },
       { label: "The idempotency key", description: "The keys are different, so they are two separate intents." }
     ]
   },
   {
     question: "Transfer A locks account 1 then 2; transfer B locks 2 then 1, at the same time. What happens?",
     options: [
-      { label: "A deadlock; PostgreSQL aborts one of them", description: "Locking in id order prevents the cycle.", correct: true },
-      { label: "Both wait forever", description: "PostgreSQL detects the cycle and aborts one after deadlock_timeout." },
+      { label: "A deadlock; one transfer is aborted", description: "A deadlock; PostgreSQL aborts one of them. Locking in id order prevents the cycle.", correct: true },
+      { label: "Both wait forever for each other", description: "PostgreSQL detects the cycle and aborts one after deadlock_timeout." },
       { label: "Both succeed in parallel", description: "Each needs a row the other holds." }
     ]
   },
   {
     question: "The API takes fromAccountId from the request body and debits it without checking the owner. What is this flaw called?",
     options: [
-      { label: "BOLA (Broken Object Level Authorization)", description: "Check that the caller owns the account, and answer 404 if not.", correct: true },
+      { label: "Broken object-level authorization (BOLA)", description: "Check that the caller owns the account, and answer 404 if not.", correct: true },
       { label: "A lost update", description: "That is a concurrency bug, not an access-control bug." },
-      { label: "CSRF", description: "CSRF tricks a logged-in browser; here the API trusts any id." }
+      { label: "Cross-site request forgery on the API (CSRF)", description: "CSRF tricks a logged-in browser; here the API trusts any id." }
     ]
   }
 ]} />

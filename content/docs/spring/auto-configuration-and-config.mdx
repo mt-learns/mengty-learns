@@ -226,7 +226,7 @@ It is enabled by `@ConfigurationPropertiesScan` on `MiniBankApplication`.
   {
     question: "You define your own DataSource bean. What does Boot do?",
     options: [
-      { label: "Uses yours and skips its own DataSource auto-configuration", description: "@ConditionalOnMissingBean makes it back off.", correct: true },
+      { label: "Uses yours and skips its own", description: "Uses yours and skips its own DataSource auto-configuration. @ConditionalOnMissingBean makes it back off.", correct: true },
       { label: "Fails with two DataSource beans", description: "The auto-configuration is conditional on a missing bean." },
       { label: "Wraps yours in its own pool", description: "It doesn't touch your bean." }
     ]
@@ -234,7 +234,7 @@ It is enabled by `@ConfigurationPropertiesScan` on `MiniBankApplication`.
   {
     question: "Spot the bug: a record with @ConfigurationProperties(\"minibank.step-up\") has @NotNull fields but no @Validated, and the app starts with the value missing. Why?",
     options: [
-      { label: "Without @Validated, Boot doesn't validate the bound properties", description: "Add @Validated so constraints run at startup.", correct: true },
+      { label: "Boot validates only with @Validated", description: "Without @Validated, Boot doesn't validate the bound properties. Add @Validated so constraints run at startup.", correct: true },
       { label: "@NotNull doesn't work on records", description: "It works on record components." },
       { label: "The prefix must be camelCase", description: "Kebab-case prefixes are the recommended form." }
     ]
@@ -242,8 +242,8 @@ It is enabled by `@ConfigurationPropertiesScan` on `MiniBankApplication`.
   {
     question: "A team puts business rules (fee tables, limits) into long YAML expressions. What is the main risk?",
     options: [
-      { label: "Config becomes untested code; rules belong in Java with tests, config only holds values", description: "Keep values in config and logic in code.", correct: true },
-      { label: "YAML can't hold numbers", description: "It can; bind them to BigDecimal." },
+      { label: "Business rules end up in untested config", description: "Config becomes untested code; rules belong in Java with tests, config only holds values. Keep values in config and logic in code.", correct: true },
+      { label: "YAML can't hold numbers with decimals", description: "It can; bind them to BigDecimal." },
       { label: "Spring Boot limits YAML size", description: "There is no such practical limit." }
     ]
   }

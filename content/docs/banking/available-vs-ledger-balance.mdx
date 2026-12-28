@@ -322,7 +322,7 @@ A simple wallet where every payment is final at once (no pre-auth, no cheques, n
   {
     question: "The hold-expiry job was down for a day. What did customers see with the schema on this page?",
     options: [
-      { label: "Correct available balances: the view ignores holds past expires_at", description: "The job only changes the status later.", correct: true },
+      { label: "Correct balances: the view ignores expired holds", description: "Correct available balances: the view ignores holds past expires_at. The job only changes the status later.", correct: true },
       { label: "Too little available money until the job ran", description: "Only if the query trusted the status column alone." },
       { label: "Negative ledger balances", description: "Holds don't change the ledger at all." }
     ]
@@ -338,8 +338,8 @@ A simple wallet where every payment is final at once (no pre-auth, no cheques, n
   {
     question: "Earlier topic: why does the capture post a balanced entry instead of only updating ledger_balance?",
     options: [
-      { label: "The stored balance is a cache; the ledger entries are the truth", description: "See double-entry ledger: balances are derived from postings.", correct: true },
-      { label: "PostgreSQL can't update a numeric column", description: "It can; the reason is auditability." },
+      { label: "The entries are the truth; the balance is a cache", description: "See double-entry ledger: balances are derived from postings.", correct: true },
+      { label: "PostgreSQL can't update a numeric column in place", description: "It can; the reason is auditability." },
       { label: "To make the hold expire", description: "Expiry is a separate status change." }
     ]
   }

@@ -28,7 +28,7 @@
 - [ ] `tested_with` + `verified`, and the commands actually ran
 - [ ] At least 1 `<Diagram>` or `<Flow>` on `concept` and `note` pages (`concept` pages require a `<Flow>`; `cheatsheet` and `decision` pages are exempt when tables/matrices are clearer)
 - [ ] Gotchas + production checklist (notes) or Pros/Cons + Relations (concepts)
-- [ ] 3–5 `cards` and a "Check yourself" `<Quiz>`
+- [ ] 3–5 `cards` and a "Check yourself" `<Quiz>`; the right option is not clearly the longest, and its detail goes in the description
 - [ ] `sources` with official docs and `related` with ≥ 2 slugs
 - [ ] Build, lint and link check green
 

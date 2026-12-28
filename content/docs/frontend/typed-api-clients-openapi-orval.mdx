@@ -173,15 +173,15 @@ console.log(formatBalance({ accountId: '001-000001', availableBalance: '1250', c
   {
     question: "What problem does generating the client with Orval solve?",
     options: [
-      { label: "Silent drift between the API and the frontend types", description: "Generated code follows the contract; mismatches fail the build.", correct: true },
-      { label: "Slow server rendering", description: "Orval runs at build time." },
+      { label: "API and frontend types drift apart", description: "Generated code follows the contract; mismatches fail the build.", correct: true },
+      { label: "Server rendering that is too slow", description: "Orval runs at build time." },
       { label: "CSS conflicts", description: "Unrelated." }
     ]
   },
   {
     question: "Do generated TypeScript types reject a wrong response at runtime?",
     options: [
-      { label: "No, types are erased after compile", description: "Use runtime validation for that.", correct: true },
+      { label: "No, types are erased", description: "Use runtime validation for that.", correct: true },
       { label: "Yes, always", description: "TypeScript has no runtime checks." },
       { label: "Only in development mode", description: "No mode adds runtime type checks." }
     ]

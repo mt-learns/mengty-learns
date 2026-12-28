@@ -256,7 +256,7 @@ class JwtDecoderConfig {
   {
     question: "An attacker steals a single-use refresh token R1 and uses it after the legitimate user already rotated R1 to R2. What should the authorization server do when R1 is presented again?",
     options: [
-      { label: "Revoke the entire token family (including R2) and require re-authentication", description: "Reuse of an already-rotated refresh token indicates token theft.", correct: true },
+      { label: "Revoke all of its tokens, including R2", description: "Revoke the entire token family (including R2) and require re-authentication. Reuse of an already-rotated refresh token indicates token theft.", correct: true },
       { label: "Return R2 again so the client stays logged in", description: "Re-issuing the active token hands access to the attacker." },
       { label: "Ignore the request and leave R2 active", description: "Leaving R2 active leaves the legitimate session potentially compromised." }
     ]
@@ -264,7 +264,7 @@ class JwtDecoderConfig {
   {
     question: "Which JWT verification mistake allows an attacker to forge a token by changing the header to alg: HS256 and signing with the server's public RSA key?",
     options: [
-      { label: "Not pinning an explicit algorithm allowlist on the verifier", description: "Without pinning algorithms (e.g. ['RS256']), the verifier uses the attacker-controlled alg header.", correct: true },
+      { label: "Not fixing the allowed algorithms", description: "Not pinning an explicit algorithm allowlist on the verifier. Without pinning algorithms (e.g. ['RS256']), the verifier uses the attacker-controlled alg header.", correct: true },
       { label: "Setting HttpOnly on the cookie", description: "HttpOnly protects cookies from JavaScript access and does not cause algorithm confusion." },
       { label: "Using a 10-minute exp claim", description: "Short expiration reduces exposure and is recommended by RFC 8725." }
     ]

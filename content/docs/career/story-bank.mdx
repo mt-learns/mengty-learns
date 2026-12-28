@@ -204,15 +204,15 @@ If two stories fit, pick the one with the clearer result. If none fit, say so an
   {
     question: "An interviewer asks a question that none of your stories fits. What should you do?",
     options: [
-      { label: "Say it does not match and offer the closest real story", description: "Honest and still gives the interviewer evidence.", correct: true },
-      { label: "Invent a story that fits", description: "Fabrication fails under follow-up questions and damages trust." },
+      { label: "Say so, and offer the closest real story", description: "Say it does not match and offer the closest real story. Honest and still gives the interviewer evidence.", correct: true },
+      { label: "Invent a story that fits the question well", description: "Fabrication fails under follow-up questions and damages trust." },
       { label: "Repeat the previous answer", description: "Does not answer the question and wastes the interviewer's time." }
     ]
   },
   {
     question: "Your lead asks you to fix customer data with a direct UPDATE in production during an incident. Which story ending shows the best judgement?",
     options: [
-      { label: "You ran a reviewed, approved script with a before-and-after record, and limited the harm while it waited", description: "Fast and controlled: urgency without losing the audit trail.", correct: true },
+      { label: "You ran a reviewed and approved script instead", description: "You ran a reviewed, approved script with a before-and-after record, and limited the harm while it waited. Fast and controlled: urgency without losing the audit trail.", correct: true },
       { label: "You refused and waited for the next release", description: "Safe on paper, but customers stayed harmed; no middle path." },
       { label: "You ran the UPDATE because the lead asked", description: "No review or audit record for a change to customer data." }
     ]

@@ -201,8 +201,8 @@ Give people time to think. In my experience, many teammates who use English as a
   {
     question: "Why is the phrase 'Let's table this feature' risky in an international team?",
     options: [
-      { label: "'Table' means postpone in US English but bring forward for discussion in UK English", description: "Opposite meanings cause real scheduling mistakes.", correct: true },
-      { label: "It is too short for Slack", description: "Length is not the problem; opposite regional meanings are." },
+      { label: "It has opposite meanings in the US and the UK", description: "'Table' means postpone in US English but bring forward for discussion in UK English. Opposite meanings cause real scheduling mistakes.", correct: true },
+      { label: "It is too short to be understood in a Slack message", description: "Length is not the problem; opposite regional meanings are." },
       { label: "It uses passive voice", description: "It is active voice, just regionally ambiguous." }
     ]
   },
@@ -210,15 +210,15 @@ Give people time to think. In my experience, many teammates who use English as a
     question: "How should you state a launch window for teammates across three countries?",
     options: [
       { label: "2026-12-04 at 09:00 UTC (16:00 ICT)", description: "ISO date plus explicit time zone removes all ambiguity.", correct: true },
-      { label: "12/04 at 9am", description: "Could mean April 12 or December 4 in an unknown timezone." },
+      { label: "12/04 at 9am, or 4pm for the others", description: "Could mean April 12 or December 4 in an unknown timezone." },
       { label: "Friday morning", description: "One team's Friday morning is another team's Thursday night." }
     ]
   },
   {
     question: "A local teammate comments on your PR: \"Maybe we could look at the error handling a little?\" What is the best reply?",
     options: [
-      { label: "\"Do you mean a failed call could leave the transfer half done? If so, I'll fix it before merge.\"", description: "Checks the real weight of soft (indirect) feedback.", correct: true },
-      { label: "Ignore it, because it says 'maybe'", description: "Indirect feedback can carry a serious concern." },
+      { label: "\"Do you mean a failed call could lose money? I'll fix it.\"", description: "\"Do you mean a failed call could leave the transfer half done? If so, I'll fix it before merge.\" Checks the real weight of soft (indirect) feedback.", correct: true },
+      { label: "Ignore it, because \"maybe\" means that it isn't important", description: "Indirect feedback can carry a serious concern." },
       { label: "\"Why didn't you just say it's wrong?\"", description: "It blames their style instead of clarifying the content." }
     ]
   }

@@ -432,15 +432,15 @@ In TypeScript codebases, I reach for Bridge when I catch myself naming classes l
   {
     question: "You have 3 Abstraction variants and 4 Implementation backends. Roughly how many concrete classes do you need with Bridge vs inheritance?",
     options: [
-      { label: "3 + 4 = 7 with Bridge, instead of 3 x 4 = 12 with inheritance", description: "Bridge separates the two dimensions via composition so each grows additively.", correct: true },
-      { label: "3 x 4 = 12 in both cases", description: "Avoiding the M x N Cartesian product is the main reason to use Bridge." },
+      { label: "3 + 4 = 7 with Bridge, 12 with inheritance", description: "Bridge separates the two dimensions via composition so each grows additively.", correct: true },
+      { label: "3 x 4 = 12 classes in both of the two cases", description: "Avoiding the M x N Cartesian product is the main reason to use Bridge." },
       { label: "1 class total using inheritance", description: "A single class would mix both dimensions and still require branching." }
     ]
   },
   {
     question: "Which OOP mechanism forms the 'bridge' between Abstraction and Implementation?",
     options: [
-      { label: "Composition: the Abstraction holds a reference to an Implementor interface", description: "Delegating to an injected interface lets you swap implementations without changing the abstraction.", correct: true },
+      { label: "Composition: it holds an Implementor reference", description: "Delegating to an injected interface lets you swap implementations without changing the abstraction.", correct: true },
       { label: "Multiple inheritance from two concrete base classes", description: "Wrong. Java and TypeScript classes can extend only one class, and Bridge replaces that inheritance with composition." },
       { label: "Global singleton state", description: "Wrong. Bridge passes the implementation into each abstraction object, so two statements can use different channels." }
     ]
@@ -448,7 +448,7 @@ In TypeScript codebases, I reach for Bridge when I catch myself naming classes l
   {
     question: "A FeeCalculator holds a FeeRule and you swap DomesticFee for InternationalFee at runtime. Is this Bridge or Strategy?",
     options: [
-      { label: "Strategy: one class swaps one algorithm, and there is no second class tree on the caller's side", description: "Right. The code shape looks like Bridge, but Strategy is about choosing an algorithm. Bridge splits two hierarchies that both grow.", correct: true },
+      { label: "Strategy: one class swaps one algorithm", description: "Right. Strategy: one class swaps one algorithm, and there is no second class tree on the caller's side. The code shape looks like Bridge, but Strategy is about choosing an algorithm. Bridge splits two hierarchies that both grow.", correct: true },
       { label: "Bridge, because the class holds an interface field", description: "Wrong. Holding an interface field is true for both patterns. Bridge needs two dimensions that grow independently." },
       { label: "Adapter, because FeeRule has a different interface", description: "Wrong. Nothing is being converted. Every FeeRule already has the interface the calculator expects." }
     ]

@@ -203,15 +203,15 @@ ORDER BY c.full_name;
   {
     question: "Spot the bug: SELECT * FROM customer WHERE id NOT IN (SELECT customer_id FROM account WHERE kind = 'INTERNAL') returns 0 rows. Why?",
     options: [
-      { label: "The subquery returns a NULL customer_id, so NOT IN is never true", description: "Comparing with NULL is unknown. Rewrite with NOT EXISTS.", correct: true },
-      { label: "There are no customers", description: "There are 3; NOT EXISTS returns all 3." },
+      { label: "The subquery returns a NULL", description: "The subquery returns a NULL customer_id, so NOT IN is never true. Comparing with NULL is unknown. Rewrite with NOT EXISTS.", correct: true },
+      { label: "There are no customers yet", description: "There are 3; NOT EXISTS returns all 3." },
       { label: "NOT IN can't use a subquery", description: "It can; the NULL is the problem." }
     ]
   },
   {
     question: "A LEFT JOIN to transfer has WHERE t.created_at > now() - interval '90 days'. What happens to customers with no transfers?",
     options: [
-      { label: "They disappear: their t.created_at is NULL, so WHERE drops them", description: "Move the condition into ON to keep them.", correct: true },
+      { label: "They disappear from the result", description: "They disappear: their t.created_at is NULL, so WHERE drops them. Move the condition into ON to keep them.", correct: true },
       { label: "They stay with NULL columns", description: "Only if the condition is in the ON clause." },
       { label: "The query fails", description: "It runs; it just acts like an inner join." }
     ]

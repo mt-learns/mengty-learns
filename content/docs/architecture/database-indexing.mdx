@@ -263,22 +263,22 @@ For "next page" queries, pair this index with [keyset pagination](/docs/sql/keys
     options: [
       { label: "WHERE account_id = 42 AND created_at > '2026-01-01'", description: "Equality on the leading column, then a range on the second: one contiguous range.", correct: true },
       { label: "WHERE created_at > '2026-01-01'", description: "Without the leading column it usually can't seek; skip scan only helps when account_id has few values." },
-      { label: "WHERE account_id::text = '42'", description: "A cast or function on the column stops a plain B-tree from matching, unless an expression index exists." }
+      { label: "WHERE account_id::text = '42' AND created_at > '2026-01-01'", description: "A cast or function on the column stops a plain B-tree from matching, unless an expression index exists." }
     ]
   },
   {
     question: "What does INCLUDE (amount) add to a B-tree index?",
     options: [
-      { label: "amount is stored in the leaf pages, so the query can use an Index Only Scan", description: "We saw Heap Fetches: 0 after VACUUM.", correct: true },
-      { label: "A unique constraint on amount", description: "INCLUDE columns are not part of uniqueness or sort order." },
+      { label: "The query can read amount from the index", description: "amount is stored in the leaf pages, so the query can use an Index Only Scan. We saw Heap Fetches: 0 after VACUUM.", correct: true },
+      { label: "A unique constraint on the amount column", description: "INCLUDE columns are not part of uniqueness or sort order." },
       { label: "Updates of amount become free", description: "Changing amount still changes the index entry." }
     ]
   },
   {
     question: "A statement page uses OFFSET 10000 LIMIT 20 on an indexed (account_id, created_at). Why is it still slow?",
     options: [
-      { label: "The database still walks and throws away 10,000 rows before returning 20", description: "Keyset pagination (WHERE created_at < last_seen) seeks straight to the page.", correct: true },
-      { label: "OFFSET disables indexes", description: "The index is used; the problem is the rows it must skip." },
+      { label: "The database still walks past 10,000 rows", description: "The database still walks and throws away 10,000 rows before returning 20. Keyset pagination (WHERE created_at < last_seen) seeks straight to the page.", correct: true },
+      { label: "OFFSET disables every index on the table", description: "The index is used; the problem is the rows it must skip." },
       { label: "LIMIT forces a sequential scan", description: "LIMIT often makes the planner prefer the index." }
     ]
   }

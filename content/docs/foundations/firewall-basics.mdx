@@ -189,7 +189,7 @@ Security group: inbound `443` from anywhere, `22` from the VPN range only. Prove
   {
     question: "MiniBank's VM runs ufw (default deny) and a cloud security group. Which layer still protects you if someone runs docker run -p 6379:6379 redis?",
     options: [
-      { label: "The security group, because it filters before traffic reaches the VM", description: "Docker's published-port rules can route around ufw's INPUT rules; the security group is outside the guest OS.", correct: true },
+      { label: "The security group, because it is outside the VM", description: "The security group, because it filters before traffic reaches the VM. Docker's published-port rules can route around ufw's INPUT rules; the security group is outside the guest OS.", correct: true },
       { label: "ufw, because default deny covers all ports", description: "Docker inserts its own forwarding rules, which ufw's INPUT chain does not see." },
       { label: "Redis itself, because it refuses remote clients", description: "Relying on app defaults is not a network control; check protected-mode and bind settings, but keep the port closed." }
     ]
@@ -197,7 +197,7 @@ Security group: inbound `443` from anywhere, `22` from the VPN range only. Prove
   {
     question: "You set UFW to default-deny incoming and allow only ports 22, 80, and 443. Your app makes an outbound HTTPS request to an external API. Why does the API's reply packet get through?",
     options: [
-      { label: "A stateful firewall tracks the outbound connection in conntrack and automatically permits matching return packets", description: "Established and related return traffic is allowed without opening inbound ephemeral ports.", correct: true },
+      { label: "The firewall remembers the outbound connection", description: "A stateful firewall tracks the outbound connection in conntrack and automatically permits matching return packets. Established and related return traffic is allowed without opening inbound ephemeral ports.", correct: true },
       { label: "UFW automatically opens port 443 inbound for every external API", description: "Inbound port 443 only affects connections initiated from outside to your server." },
       { label: "HTTPS responses bypass the Linux network stack", description: "All packets traverse the kernel; conntrack state permits the reply." }
     ]
@@ -205,7 +205,7 @@ Security group: inbound `443` from anywhere, `22` from the VPN range only. Prove
   {
     question: "You run Postgres in Docker with -p 5432:5432 on an Ubuntu VPS with UFW enabled (5432 not allowed in UFW). Why might Postgres still be reachable from the internet?",
     options: [
-      { label: "Docker's NAT/PREROUTING rules forward published 0.0.0.0 ports before UFW's INPUT chain", description: "Bind to 127.0.0.1:5432:5432 or don't publish the port, and enforce perimeter rules in a cloud security group.", correct: true },
+      { label: "Docker's rules run before UFW's INPUT chain", description: "Docker's NAT/PREROUTING rules forward published 0.0.0.0 ports before UFW's INPUT chain. Bind to 127.0.0.1:5432:5432 or don't publish the port, and enforce perimeter rules in a cloud security group.", correct: true },
       { label: "UFW never blocks TCP ports above 1024", description: "UFW default-deny blocks all ports unless explicitly allowed." },
       { label: "Postgres disables UFW automatically on startup", description: "Postgres has no control over UFW; Docker's netfilter rules cause the bypass." }
     ]

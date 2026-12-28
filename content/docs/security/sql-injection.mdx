@@ -329,7 +329,7 @@ const safeUsers = await db.query(
   {
     question: "Spot the bug: em.createQuery(\"select a from Account a where a.iban = '\" + iban + \"'\"). The app uses JPA everywhere. Is it safe?",
     options: [
-      { label: "No: string-built JPQL is injectable; use a :iban parameter", description: "JPA binds values only when you use parameters.", correct: true },
+      { label: "No: string-built JPQL is injectable", description: "JPA binds values only when you use parameters.", correct: true },
       { label: "Yes: JPA turns JPQL into safe SQL", description: "JPA translates whatever JPQL you build, including injected parts." },
       { label: "Yes, if the iban column has an index", description: "Indexes affect speed, not how input is parsed." }
     ]
@@ -337,7 +337,7 @@ const safeUsers = await db.query(
   {
     question: "You use an ORM for normal CRUD, but write one reporting endpoint with db.$queryRawUnsafe(`SELECT ... ORDER BY ${req.query.sort}`). Is it safe?",
     options: [
-      { label: "No—raw-query escape hatches with string interpolation are vulnerable to SQL injection", description: "Use a strict allowlist map for sort columns and bound parameters for values.", correct: true },
+      { label: "No—raw strings in a query can be injected", description: "No—raw-query escape hatches with string interpolation are vulnerable to SQL injection. Use a strict allowlist map for sort columns and bound parameters for values.", correct: true },
       { label: "Yes—ORMs automatically sanitize all template literals", description: "Escape hatches like $queryRawUnsafe execute raw SQL strings directly." },
       { label: "Yes—ORDER BY clauses cannot be injected", description: "Attackers can inject CASE/subquery payloads into ORDER BY to extract data." }
     ]
@@ -345,7 +345,7 @@ const safeUsers = await db.query(
   {
     question: "Why can't you pass a column name as a $1 bound parameter in SELECT * FROM users ORDER BY $1?",
     options: [
-      { label: "Bound parameters represent literal data values, not SQL identifiers", description: "In Postgres/SQL, ORDER BY $1 sorts by a constant string literal; use an allowlist map instead.", correct: true },
+      { label: "Parameters are values, not column names", description: "Bound parameters represent literal data values, not SQL identifiers. In Postgres/SQL, ORDER BY $1 sorts by a constant string literal; use an allowlist map instead.", correct: true },
       { label: "Databases forbid ORDER BY in prepared statements", description: "ORDER BY works in prepared statements; only the column identifier itself cannot be a parameter." },
       { label: "Prepared statements only support INSERT queries", description: "Prepared statements work for SELECT, INSERT, UPDATE, and DELETE." }
     ]

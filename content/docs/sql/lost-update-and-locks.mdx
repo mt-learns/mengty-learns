@@ -271,7 +271,7 @@ Support reports that on payday a few customers paid twice but were charged once.
   {
     question: "Two sessions run UPDATE account SET balance = balance - 50 WHERE id = 1 AND balance >= 50 on a balance of 60. What is the result?",
     options: [
-      { label: "One updates 1 row (balance 10); the other updates 0 rows", description: "The second waits for the row lock, then re-checks the WHERE on the new value.", correct: true },
+      { label: "One updates 1 row; the other updates 0", description: "The second waits for the row lock, then re-checks the WHERE on the new value.", correct: true },
       { label: "Both succeed and the balance is -40", description: "PostgreSQL re-evaluates the WHERE after the wait, so the second sees 10." },
       { label: "Both fail with a deadlock", description: "One row locked in one order can't form a cycle." }
     ]
@@ -279,7 +279,7 @@ Support reports that on payday a few customers paid twice but were charged once.
   {
     question: "Spot the bug: a service runs SELECT balance ... in Repeatable Read, then UPDATE account SET balance = :computed. It has no retry. What happens under load in PostgreSQL?",
     options: [
-      { label: "Some requests fail with SQLSTATE 40001 and the user sees an error", description: "Repeatable Read prevents the lost update by aborting the later writer. Without a retry loop that becomes a user-visible failure.", correct: true },
+      { label: "Some requests fail with SQLSTATE 40001", description: "Some requests fail with SQLSTATE 40001 and the user sees an error. Repeatable Read prevents the lost update by aborting the later writer. Without a retry loop that becomes a user-visible failure.", correct: true },
       { label: "Lost updates still happen silently", description: "That is Read Committed in PostgreSQL (or Repeatable Read in MySQL), not PostgreSQL's Repeatable Read." },
       { label: "The second session waits forever", description: "It waits only until the first commits, then gets 40001." }
     ]

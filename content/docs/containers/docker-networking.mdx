@@ -221,7 +221,7 @@ docker run -d --name api --network app-net -p 127.0.0.1:3000:3000 my-api:1.0
   {
     question: "Why is '-p 5432:5432' dangerous on a public VPS running UFW?",
     options: [
-      { label: "It binds 0.0.0.0 and Docker's NAT rules can expose the port publicly despite UFW default-deny", description: "Always bind internal services to 127.0.0.1 or don't publish them at all.", correct: true },
+      { label: "Docker's own rules can expose the port past UFW", description: "It binds 0.0.0.0 and Docker's NAT rules can expose the port publicly despite UFW default-deny. Always bind internal services to 127.0.0.1 or don't publish them at all.", correct: true },
       { label: "It automatically switches the container to the 'none' network", description: "-p publishes a bridge port; it does not use the 'none' driver." },
       { label: "It disables Docker's embedded DNS", description: "Port publishing does not disable 127.0.0.11 DNS." }
     ]
